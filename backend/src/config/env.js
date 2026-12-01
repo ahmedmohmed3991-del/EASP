@@ -5,6 +5,8 @@ require('dotenv').config();
 
 const env = {
   PORT: parseInt(process.env.PORT, 10) || 5000,
+  // Development credentials must not be exposed to the LAN by a default start.
+  API_HOST: process.env.API_HOST || (process.env.NODE_ENV === 'production' ? '0.0.0.0' : '127.0.0.1'),
   MONGO_URI: process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/easp',
   AI_SERVICE_URL: process.env.AI_SERVICE_URL || 'http://127.0.0.1:8000',
   NODE_ENV: process.env.NODE_ENV || 'development',
@@ -37,6 +39,10 @@ if (env.NODE_ENV === 'production') {
   if (env.ENCRYPTION_SECRET_KEY === '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef') {
     throw new Error('Configure a unique production encryption key');
   }
+  if (env.JWT_SECRET === env.JWT_REFRESH_SECRET) throw new Error('Access and refresh secrets must be different');
+  if (!process.env.AI_SERVICE_TOKEN || process.env.AI_SERVICE_TOKEN.length < 32) throw new Error('Configure a strong production AI service token');
+  const secrets = [env.JWT_SECRET, env.JWT_REFRESH_SECRET, env.ENCRYPTION_SECRET_KEY, process.env.AI_SERVICE_TOKEN];
+  if (new Set(secrets).size !== secrets.length) throw new Error('Production security keys must be independent');
 }
 
 module.exports = env;

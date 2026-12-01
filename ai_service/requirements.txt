@@ -3,6 +3,9 @@ fastapi==0.141.1
 uvicorn[standard]==0.53.0
 pydantic==2.13.5
 python-multipart==0.0.32
+pypdf==6.20.1
+defusedxml==0.7.1
+pillow==12.3.0
 numpy==2.4.6
 scipy==1.17.1
 pandas==3.0.6
@@ -12,3 +15,10 @@ shap==0.51.0
 faster-whisper==1.2.1
 torch==2.14.1
 torchaudio==2.11.0
+# Native OCR, Arabic model preparation and optional local similarity.
+onnx==1.22.0
+onnxruntime==1.30.0
+tokenizers==0.23.1
+transformers==5.19.0
+safetensors==0.8.0
+huggingface-hub==1.31.0

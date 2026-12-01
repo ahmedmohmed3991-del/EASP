@@ -50,7 +50,7 @@ async function getAIHealth(req, res) {
       ai_service: {
         reachable: false,
         url: env.AI_SERVICE_URL,
-        error: err.message
+        error: 'Health check unavailable'
       }
     });
   }

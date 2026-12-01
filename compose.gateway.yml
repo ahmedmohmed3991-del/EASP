@@ -1,0 +1,80 @@
+name: easp-gateway
+services:
+  mongodb:
+    image: mongo:7
+    restart: unless-stopped
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: easp
+      MONGO_INITDB_ROOT_PASSWORD: ${GATEWAY_MONGO_PASSWORD:?Run setup-gateway.ps1}
+    volumes:
+      - gateway_mongo:/data/db
+    healthcheck:
+      test: [CMD, mongosh, --eval, "db.adminCommand('ping')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  ai_service:
+    build:
+      context: ./ai_service
+      dockerfile: Dockerfile.gateway
+      args:
+        ENABLE_SIMILARITY: ${ENABLE_SIMILARITY:-false}
+    restart: unless-stopped
+    environment:
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:?Run setup-gateway.ps1}
+      ARABIC_NER_PATH: /opt/easp/arabic-ner
+      SIMILARITY_MODEL_PATH: /opt/easp/similarity-model
+    volumes:
+      - ./.gateway-runtime/arabic-ner:/opt/easp/arabic-ner:ro
+      - ./.gateway-runtime/similarity-model:/opt/easp/similarity-model:ro
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    volumes:
+      - gateway_models:/root/.ollama
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      PORT: 5000
+      API_HOST: 0.0.0.0
+      INCIDENT_WEBHOOK_URL: ${INCIDENT_WEBHOOK_URL:-}
+      INCIDENT_WEBHOOK_SECRET: ${INCIDENT_WEBHOOK_SECRET:-}
+      NODE_ENV: development
+      EASP_GATEWAY_ONLY: 'true'
+      GATEWAY_ADMIN_PASSWORD: ${GATEWAY_ADMIN_PASSWORD:?Run setup-gateway.ps1}
+      GATEWAY_ANALYST_PASSWORD: ${GATEWAY_ANALYST_PASSWORD:?Run setup-gateway.ps1}
+      GATEWAY_EMPLOYEE_PASSWORD: ${GATEWAY_EMPLOYEE_PASSWORD:?Run setup-gateway.ps1}
+      MONGO_URI: mongodb://easp:${GATEWAY_MONGO_PASSWORD}@mongodb:27017/easp_gateway?authSource=admin
+      JWT_SECRET: ${JWT_SECRET:?Run setup-gateway.ps1}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?Run setup-gateway.ps1}
+      ENCRYPTION_SECRET_KEY: ${ENCRYPTION_SECRET_KEY:?Run setup-gateway.ps1}
+      AI_SERVICE_URL: http://ai_service:8000
+      AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN}
+      LLM_BASE_URL: http://ollama:11434/v1
+      LLM_MODEL: ${LLM_MODEL:-qwen3.5:0.8b}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3080}
+    depends_on:
+      mongodb: { condition: service_healthy }
+      ai_service: { condition: service_healthy }
+    healthcheck:
+      test: [CMD, node, -e, "require('http').get('http://localhost:5000/health', r => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile.gateway
+    restart: unless-stopped
+    ports: ["${GATEWAY_BIND_ADDRESS:-127.0.0.1}:${GATEWAY_PORT:-3080}:80"]
+    depends_on:
+      backend: { condition: service_healthy }
+volumes:
+  gateway_mongo:
+  gateway_models:

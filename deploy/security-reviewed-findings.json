@@ -1,0 +1,52 @@
+[
+  {
+    "path": "ai_service/document_ocr.py",
+    "rule": "deploy.security-rules.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+    "line": 22,
+    "sha256": "ac9fcf58991ed347de62222dd78bcfe765842fdc8137658fcadd7da96a3b3b73",
+    "reason": "Trusted operator environment selects OCR executable; fixed argv, shell=False; image bytes on stdin. No API-controlled executable.",
+    "reviewer": "Codex local source review; not external certification",
+    "reviewed": "2026-10-22",
+    "expires": "2026-11-22"
+  },
+  {
+    "path": "ai_service/gateway_app.py",
+    "rule": "deploy.security-rules.python.django.security.injection.command.subprocess-injection.subprocess-injection",
+    "line": 82,
+    "sha256": "9d836a66d21bc673da64d384f85f69eb9932ef59a88f8506b96cb84ae3a59853",
+    "reason": "Fixed Python script, shell=False, document bytes on stdin; format is constrained by Pydantic Literal.",
+    "reviewer": "Codex local source review; not external certification",
+    "reviewed": "2026-10-22",
+    "expires": "2026-11-22"
+  },
+  {
+    "path": "ai_service/gateway_app.py",
+    "rule": "deploy.security-rules.python.django.security.injection.command.subprocess-injection.subprocess-injection",
+    "line": 100,
+    "sha256": "9d836a66d21bc673da64d384f85f69eb9932ef59a88f8506b96cb84ae3a59853",
+    "reason": "Fixed Python script, shell=False, document bytes on stdin; format is constrained by Pydantic Literal.",
+    "reviewer": "Codex local source review; not external certification",
+    "reviewed": "2026-10-22",
+    "expires": "2026-11-22"
+  },
+  {
+    "path": "deploy/baseline/measure-concurrency.py",
+    "rule": "deploy.security-rules.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+    "line": 22,
+    "sha256": "b464663c5b6467a8189c041576f058ae65d9f2f1b62949744ad2f9d1d988a6bc",
+    "reason": "Request URL is a literal loopback HTTP address, not API input. Local diagnostic only.",
+    "reviewer": "Codex local source review; not external certification",
+    "reviewed": "2026-10-22",
+    "expires": "2026-11-22"
+  },
+  {
+    "path": "deploy/security_scan.py",
+    "rule": "deploy.security-rules.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+    "line": 76,
+    "sha256": "8e50e8b48242bc7f8f628c494b775cf4104ebad3aee6917fe8f91fd9cbd6d7d0",
+    "reason": "Scanner executable is chosen by the trusted local operator. Fixed options and enumerated source paths, shell=False. Not exposed by API.",
+    "reviewer": "Codex local source review; not external certification",
+    "reviewed": "2026-10-22",
+    "expires": "2026-11-22"
+  }
+]

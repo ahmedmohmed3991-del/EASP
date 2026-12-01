@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useCallback } from 'react';
+import { useLocale } from '../components/Locale';
 import StatusRow from '../components/StatusRow.jsx';
 import { fetchBackendHealth, fetchAIHealth } from '../services/healthService.js';
 
@@ -9,6 +10,7 @@ const POLL_INTERVAL_MS = 10000;
 // live connectivity of Frontend / Backend / AI Service / Database,
 // derived from the actual backend health responses.
 export default function SystemStatusPage() {
+  const { t } = useLocale();
   const [loading, setLoading] = useState(true);
   const [lastChecked, setLastChecked] = useState(null);
   const [status, setStatus] = useState({
@@ -77,16 +79,17 @@ export default function SystemStatusPage() {
     <div className="page-pane">
       <section className="card">
         <div className="card-header">
-          <h2>System Status</h2>
+          <h2>{t('System health')}</h2>
           <button onClick={checkHealth} disabled={loading} className="refresh-btn">
-            {loading ? 'Checking...' : 'Refresh'}
+            {t(loading ? 'Checking...' : 'Refresh')}
           </button>
         </div>
 
-        <StatusRow label="Frontend" connected={status.frontend.connected} loading={false} detail={status.frontend.detail} />
-        <StatusRow label="Backend" connected={status.backend.connected} loading={loading} detail={status.backend.detail} />
-        <StatusRow label="AI Service" connected={status.aiService.connected} loading={loading} detail={status.aiService.detail} />
-        <StatusRow label="Database" connected={status.database.connected} loading={loading} detail={status.database.detail} />
+        <p className="health-summary" role="status">{t(!lastChecked ? 'Checking your workspace services…' : Object.values(status).every(service => service.connected) ? 'All checked services are reachable.' : 'Some services are unavailable. Check the details below or contact your administrator.')}</p>
+        <StatusRow label={t('Web interface')} connected={status.frontend.connected} loading={false} detail={status.frontend.detail} />
+        <StatusRow label={t('Application server')} connected={status.backend.connected} loading={loading} detail={status.backend.detail} />
+        <StatusRow label={t('Inspection service')} connected={status.aiService.connected} loading={loading} detail={status.aiService.detail} />
+        <StatusRow label={t('Data storage')} connected={status.database.connected} loading={loading} detail={status.database.detail} />
 
         <div className="last-checked">
           {lastChecked ? `Last checked: ${lastChecked.toLocaleTimeString()}` : ''}

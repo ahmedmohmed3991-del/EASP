@@ -1,0 +1,48 @@
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require(process.argv[2] || 'playwright');
+const root = path.resolve(__dirname, '../..');
+require(path.join(root, 'backend/node_modules/dotenv')).config({ path: path.join(root, '.env.gateway'), quiet: true });
+(async () => {
+  const browser = await chromium.launch({ executablePath: path.join(root, '.gateway-runtime/browser-test/chrome-win64/chrome.exe'), headless: true });
+  const page = await browser.newPage({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const errors = [], writes = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.on('request', r => { if (['POST', 'PATCH', 'DELETE'].includes(r.method())) writes.push(r.url()); });
+  try {
+    await page.goto('http://localhost:3080');
+    await page.locator('#login-email').fill('employee@easp.local'); await page.locator('#login-password').fill(process.env.GATEWAY_EMPLOYEE_PASSWORD);
+    await page.getByRole('button', { name: 'Sign In to Nuvora', exact: true }).click();
+    await page.getByRole('button', { name: 'Graduation demo', exact: true }).click();
+    await page.getByRole('button', { name: 'Inspect synthetic secret', exact: true }).click();
+    await page.getByText('Verified: the synthetic credential was blocked and was not sent to AI.', { exact: true }).waitFor({ timeout: 60000 });
+    await page.getByRole('button', { name: 'Next scenario', exact: true }).click();
+    await page.getByRole('button', { name: 'Load demo PDF', exact: true }).click();
+    await page.getByRole('button', { name: 'Preview PDF redactions', exact: true }).click();
+    await page.getByRole('button', { name: 'Download redacted PDF', exact: true }).waitFor({ timeout: 150000 });
+    const download = page.waitForEvent('download'); await page.getByRole('button', { name: 'Download redacted PDF', exact: true }).click();
+    const exported = await download; assert.equal(await exported.failure(), null);
+    await page.waitForFunction(() => document.querySelector('#demo-progress').value === 2);
+    await page.getByRole('button', { name: 'Next scenario', exact: true }).click();
+    await page.getByRole('button', { name: 'Use typed fallback', exact: true }).click();
+    await page.getByRole('button', { name: 'Send demo securely', exact: true }).click();
+    await page.waitForFunction(() => document.querySelector('#demo-progress').value === 3, undefined, { timeout: 150000 });
+    await page.getByRole('button', { name: 'Next scenario', exact: true }).click();
+    const before = writes.length;
+    await page.getByRole('button', { name: 'Start practice investigation', exact: true }).click();
+    assert.equal(await page.getByRole('button', { name: 'Resolve practice case', exact: true }).isDisabled(), true);
+    await page.getByRole('button', { name: 'Use sample note', exact: true }).click();
+    await page.getByRole('button', { name: 'Resolve practice case', exact: true }).click();
+    await page.getByRole('heading', { name: 'Walkthrough complete', exact: true }).waitFor();
+    assert.equal(writes.length, before, 'practice case must not mutate real incidents');
+    await page.screenshot({ path: path.join(root, 'docs/previews/graduation-demo.png'), fullPage: true });
+    page.once('dialog', d => d.accept()); await page.getByRole('button', { name: 'Reset demo', exact: true }).click();
+    assert.equal(await page.locator('#demo-progress').getAttribute('value'), '0'); assert.equal(writes.length, before);
+    await page.setViewportSize({ width: 375, height: 812 }); await page.getByRole('button', { name: 'التبديل إلى العربية' }).click();
+    await page.getByRole('button', { name: 'فحص السر الاصطناعي', exact: true }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1));
+    await page.screenshot({ path: path.join(root, 'docs/previews/graduation-demo-ar.png'), fullPage: true });
+    assert.deepEqual(errors, []);
+    console.log('Passed: live secret blocking, PDF export, protected chat fallback, isolated incident rehearsal, reset without writes, Arabic mobile.');
+  } finally { await browser.close(); }
+})().catch(e => { console.error(e); process.exitCode = 1; });

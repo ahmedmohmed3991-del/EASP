@@ -1,0 +1,7323 @@
+{
+  "created_at": "2026-10-20T18:59:01.543150+00:00",
+  "manifest_sha256": "cbddb56303e0aa5d5b06621ed21842a8505993224d75aa93ae4398a1a0440049",
+  "runner_sha256": "0ad7667bd6bedb25625185a585faf40f23c6a70d7c9156e324d2dfa2a7f05094",
+  "threshold": 0.5,
+  "training_performed": false,
+  "production_changed": false,
+  "limitations": [
+    "Curated demonstration subset, not a random/full ASVspoof benchmark",
+    "Related utterances share groups; no tuning or calibration on this subset",
+    "Checkpoint training overlap cannot be excluded",
+    "Not an Arabic/telephony generalization test",
+    "Conditions are paired perturbations, not independent new recordings.",
+    "Telephone means an 8 kHz resampling simulation, not a real codec or call.",
+    "Bandpass is a basic filter experiment, not source separation.",
+    "No threshold selection on these demonstration samples."
+  ],
+  "rows": [
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0784,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0784
+      ],
+      "elapsed_ms": 1077.3
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0785,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0785
+      ],
+      "elapsed_ms": 404.9
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9265,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9265
+      ],
+      "elapsed_ms": 464.1
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.8837,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8837
+      ],
+      "elapsed_ms": 461.6
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9173,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9173
+      ],
+      "elapsed_ms": 496.1
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.8903,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8903
+      ],
+      "elapsed_ms": 531.9
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0752,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0752
+      ],
+      "elapsed_ms": 643.0
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0767,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0767
+      ],
+      "elapsed_ms": 453.0
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9128,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9128
+      ],
+      "elapsed_ms": 511.5
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9073,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9073
+      ],
+      "elapsed_ms": 488.0
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9168,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9168
+      ],
+      "elapsed_ms": 763.5
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9057,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9057
+      ],
+      "elapsed_ms": 548.0
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0724,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0724
+      ],
+      "elapsed_ms": 763.3
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0805,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0805
+      ],
+      "elapsed_ms": 425.6
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9166,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9166
+      ],
+      "elapsed_ms": 655.8
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.8492,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8492
+      ],
+      "elapsed_ms": 684.7
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9123,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9123
+      ],
+      "elapsed_ms": 691.4
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9097,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9097
+      ],
+      "elapsed_ms": 343.1
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0735,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0717,
+        0.0735
+      ],
+      "elapsed_ms": 1968.5
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0805,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0805
+      ],
+      "elapsed_ms": 394.2
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.268,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.268
+      ],
+      "elapsed_ms": 566.1
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9136,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9136
+      ],
+      "elapsed_ms": 756.5
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.1273,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1273
+      ],
+      "elapsed_ms": 656.6
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.1638,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1638
+      ],
+      "elapsed_ms": 389.8
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0688,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0688
+      ],
+      "elapsed_ms": 820.0
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0712,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0712
+      ],
+      "elapsed_ms": 579.5
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.909,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.909
+      ],
+      "elapsed_ms": 433.9
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9102,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9102
+      ],
+      "elapsed_ms": 568.0
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.7017,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7017
+      ],
+      "elapsed_ms": 646.2
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.8982,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8982
+      ],
+      "elapsed_ms": 532.8
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0702,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0702
+      ],
+      "elapsed_ms": 705.3
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0799,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0799
+      ],
+      "elapsed_ms": 817.0
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9148,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9148
+      ],
+      "elapsed_ms": 376.6
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9117,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9117
+      ],
+      "elapsed_ms": 470.3
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.7588,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7588
+      ],
+      "elapsed_ms": 674.9
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9156,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9156
+      ],
+      "elapsed_ms": 352.0
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0756,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0756,
+        0.0752
+      ],
+      "elapsed_ms": 1846.5
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0799,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0799
+      ],
+      "elapsed_ms": 709.3
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9166,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9166
+      ],
+      "elapsed_ms": 621.6
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9024,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9024
+      ],
+      "elapsed_ms": 679.2
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.746,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.746
+      ],
+      "elapsed_ms": 782.2
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9175,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9175
+      ],
+      "elapsed_ms": 663.8
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0754,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0754,
+        0.0729
+      ],
+      "elapsed_ms": 1895.4
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0872,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0872
+      ],
+      "elapsed_ms": 649.4
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9113,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9113
+      ],
+      "elapsed_ms": 730.4
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.894,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.894
+      ],
+      "elapsed_ms": 508.1
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9248,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9248
+      ],
+      "elapsed_ms": 595.0
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.1831,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1831
+      ],
+      "elapsed_ms": 629.6
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0625,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0625
+      ],
+      "elapsed_ms": 756.0
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0775,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0775
+      ],
+      "elapsed_ms": 497.0
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9159,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9159
+      ],
+      "elapsed_ms": 916.6
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9092,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9092
+      ],
+      "elapsed_ms": 546.5
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9057,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9057
+      ],
+      "elapsed_ms": 631.1
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9187,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9187
+      ],
+      "elapsed_ms": 632.9
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0722,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0722
+      ],
+      "elapsed_ms": 641.0
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.079,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.079
+      ],
+      "elapsed_ms": 517.3
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.5648,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5648
+      ],
+      "elapsed_ms": 409.8
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9123,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9123
+      ],
+      "elapsed_ms": 656.5
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9166,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9166
+      ],
+      "elapsed_ms": 369.9
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "clean",
+      "success": true,
+      "score": 0.719,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.719
+      ],
+      "elapsed_ms": 362.9
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0686,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0686
+      ],
+      "elapsed_ms": 881.1
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0713,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0713
+      ],
+      "elapsed_ms": 529.4
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1278,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1278
+      ],
+      "elapsed_ms": 501.8
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0821,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0821
+      ],
+      "elapsed_ms": 466.7
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9091,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9091
+      ],
+      "elapsed_ms": 494.7
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0805,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0805
+      ],
+      "elapsed_ms": 523.8
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0643,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0643
+      ],
+      "elapsed_ms": 543.7
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0686,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0686
+      ],
+      "elapsed_ms": 456.2
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1757,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1757
+      ],
+      "elapsed_ms": 451.5
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.12,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.12
+      ],
+      "elapsed_ms": 412.7
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.585,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.585
+      ],
+      "elapsed_ms": 643.4
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9007,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9007
+      ],
+      "elapsed_ms": 521.1
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0691,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0691
+      ],
+      "elapsed_ms": 792.9
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0781,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0781
+      ],
+      "elapsed_ms": 436.7
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8868,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8868
+      ],
+      "elapsed_ms": 577.4
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0902,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0902
+      ],
+      "elapsed_ms": 555.5
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.3912,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.3912
+      ],
+      "elapsed_ms": 606.0
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8904,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8904
+      ],
+      "elapsed_ms": 349.0
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0631,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0627,
+        0.0631
+      ],
+      "elapsed_ms": 1789.2
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0751,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0751
+      ],
+      "elapsed_ms": 359.4
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0849,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0849
+      ],
+      "elapsed_ms": 538.1
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8955,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8955
+      ],
+      "elapsed_ms": 677.8
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0801,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0801
+      ],
+      "elapsed_ms": 618.7
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.2024,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.2024
+      ],
+      "elapsed_ms": 351.4
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0669,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0669
+      ],
+      "elapsed_ms": 745.6
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0665,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0665
+      ],
+      "elapsed_ms": 577.2
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.7894,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7894
+      ],
+      "elapsed_ms": 487.6
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8186,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8186
+      ],
+      "elapsed_ms": 569.4
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.5646,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5646
+      ],
+      "elapsed_ms": 529.6
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.5435,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5435
+      ],
+      "elapsed_ms": 505.0
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0646,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0646
+      ],
+      "elapsed_ms": 733.2
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0766,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0766
+      ],
+      "elapsed_ms": 855.8
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.2165,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.2165
+      ],
+      "elapsed_ms": 379.8
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.7858,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7858
+      ],
+      "elapsed_ms": 430.9
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8017,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8017
+      ],
+      "elapsed_ms": 744.1
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8825,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8825
+      ],
+      "elapsed_ms": 368.8
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0671,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0671,
+        0.0665
+      ],
+      "elapsed_ms": 1725.2
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0756,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0756
+      ],
+      "elapsed_ms": 711.0
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9099,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9099
+      ],
+      "elapsed_ms": 681.3
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1086,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1086
+      ],
+      "elapsed_ms": 807.8
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8459,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8459
+      ],
+      "elapsed_ms": 828.7
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8721,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8721
+      ],
+      "elapsed_ms": 748.7
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0676,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0676,
+        0.0634
+      ],
+      "elapsed_ms": 1981.6
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0771,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0771
+      ],
+      "elapsed_ms": 566.0
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.6665,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.6665
+      ],
+      "elapsed_ms": 702.7
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8965,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8965
+      ],
+      "elapsed_ms": 523.6
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1247,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1247
+      ],
+      "elapsed_ms": 643.9
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0771,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0771
+      ],
+      "elapsed_ms": 659.9
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0631,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0631
+      ],
+      "elapsed_ms": 807.6
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0685,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0685
+      ],
+      "elapsed_ms": 504.7
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.4128,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.4128
+      ],
+      "elapsed_ms": 699.4
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8964,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8964
+      ],
+      "elapsed_ms": 436.9
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.5466,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5466
+      ],
+      "elapsed_ms": 550.9
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.2619,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.2619
+      ],
+      "elapsed_ms": 617.9
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0647,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0647
+      ],
+      "elapsed_ms": 638.4
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0695,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0695
+      ],
+      "elapsed_ms": 484.6
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0939,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0939
+      ],
+      "elapsed_ms": 406.0
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9068,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9068
+      ],
+      "elapsed_ms": 522.5
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9001,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9001
+      ],
+      "elapsed_ms": 307.5
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0814,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0814
+      ],
+      "elapsed_ms": 301.0
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0682,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0682
+      ],
+      "elapsed_ms": 924.7
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0754,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0754
+      ],
+      "elapsed_ms": 487.1
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1013,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1013
+      ],
+      "elapsed_ms": 436.4
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0776,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0776
+      ],
+      "elapsed_ms": 387.5
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8779,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8779
+      ],
+      "elapsed_ms": 531.1
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0857,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0857
+      ],
+      "elapsed_ms": 498.2
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0632,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0632
+      ],
+      "elapsed_ms": 622.1
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0678,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0678
+      ],
+      "elapsed_ms": 462.6
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1399,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1399
+      ],
+      "elapsed_ms": 402.1
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0814,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0814
+      ],
+      "elapsed_ms": 387.2
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1074,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1074
+      ],
+      "elapsed_ms": 609.4
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8852,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8852
+      ],
+      "elapsed_ms": 515.3
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.065,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.065
+      ],
+      "elapsed_ms": 911.4
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0727,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0727
+      ],
+      "elapsed_ms": 447.3
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.5982,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5982
+      ],
+      "elapsed_ms": 733.2
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0816,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0816
+      ],
+      "elapsed_ms": 663.3
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1314,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1314
+      ],
+      "elapsed_ms": 748.1
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.7783,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7783
+      ],
+      "elapsed_ms": 448.7
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0596,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0592,
+        0.0596
+      ],
+      "elapsed_ms": 1704.5
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0699,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0699
+      ],
+      "elapsed_ms": 376.8
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0725,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0725
+      ],
+      "elapsed_ms": 556.4
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8246,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8246
+      ],
+      "elapsed_ms": 605.9
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0731,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0731
+      ],
+      "elapsed_ms": 638.1
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1268,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1268
+      ],
+      "elapsed_ms": 286.3
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0615,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0615
+      ],
+      "elapsed_ms": 664.6
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0618,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0618
+      ],
+      "elapsed_ms": 631.1
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.5687,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5687
+      ],
+      "elapsed_ms": 479.3
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.2253,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.2253
+      ],
+      "elapsed_ms": 518.8
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.2684,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.2684
+      ],
+      "elapsed_ms": 611.5
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.3335,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.3335
+      ],
+      "elapsed_ms": 542.3
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0648,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0648
+      ],
+      "elapsed_ms": 792.9
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0744,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0744
+      ],
+      "elapsed_ms": 826.2
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1169,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1169
+      ],
+      "elapsed_ms": 435.9
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.5714,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5714
+      ],
+      "elapsed_ms": 445.6
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1005,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1005
+      ],
+      "elapsed_ms": 941.0
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.7967,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7967
+      ],
+      "elapsed_ms": 442.3
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0647,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0647,
+        0.0645
+      ],
+      "elapsed_ms": 1871.2
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0745,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0745
+      ],
+      "elapsed_ms": 598.8
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9012,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9012
+      ],
+      "elapsed_ms": 561.4
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0905,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0905
+      ],
+      "elapsed_ms": 648.3
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.7524,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7524
+      ],
+      "elapsed_ms": 646.8
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.2009,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.2009
+      ],
+      "elapsed_ms": 623.1
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0661,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0661,
+        0.0621
+      ],
+      "elapsed_ms": 1805.5
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0672,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0672
+      ],
+      "elapsed_ms": 567.7
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.126,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.126
+      ],
+      "elapsed_ms": 782.8
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8831,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8831
+      ],
+      "elapsed_ms": 426.4
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0955,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0955
+      ],
+      "elapsed_ms": 491.1
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0729,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0729
+      ],
+      "elapsed_ms": 503.0
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0598,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0598
+      ],
+      "elapsed_ms": 641.8
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0662,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0662
+      ],
+      "elapsed_ms": 552.5
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.3318,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.3318
+      ],
+      "elapsed_ms": 822.7
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8485,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8485
+      ],
+      "elapsed_ms": 408.2
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.3195,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.3195
+      ],
+      "elapsed_ms": 462.5
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1024,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1024
+      ],
+      "elapsed_ms": 502.6
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0624,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0624
+      ],
+      "elapsed_ms": 489.0
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.066,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.066
+      ],
+      "elapsed_ms": 365.5
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0806,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0806
+      ],
+      "elapsed_ms": 309.7
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9043,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9043
+      ],
+      "elapsed_ms": 514.6
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8747,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8747
+      ],
+      "elapsed_ms": 317.9
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.078,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.078
+      ],
+      "elapsed_ms": 307.5
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0763,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0763
+      ],
+      "elapsed_ms": 757.2
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0773,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0773
+      ],
+      "elapsed_ms": 404.8
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9214,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9214
+      ],
+      "elapsed_ms": 545.2
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.8278,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8278
+      ],
+      "elapsed_ms": 521.6
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9171,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9171
+      ],
+      "elapsed_ms": 496.9
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.8798,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8798
+      ],
+      "elapsed_ms": 424.7
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0729,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0729
+      ],
+      "elapsed_ms": 538.3
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.076,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.076
+      ],
+      "elapsed_ms": 345.0
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.915,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.915
+      ],
+      "elapsed_ms": 370.7
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9205,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9205
+      ],
+      "elapsed_ms": 380.9
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9181,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9181
+      ],
+      "elapsed_ms": 571.2
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.879,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.879
+      ],
+      "elapsed_ms": 345.2
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.072,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.072
+      ],
+      "elapsed_ms": 672.6
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0814,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0814
+      ],
+      "elapsed_ms": 368.0
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.919,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.919
+      ],
+      "elapsed_ms": 560.8
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.7009,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.7009
+      ],
+      "elapsed_ms": 555.7
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9113,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9113
+      ],
+      "elapsed_ms": 530.8
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9093,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9093
+      ],
+      "elapsed_ms": 395.9
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0721,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0707,
+        0.0721
+      ],
+      "elapsed_ms": 1810.8
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0814,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0814
+      ],
+      "elapsed_ms": 374.6
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.4147,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.4147
+      ],
+      "elapsed_ms": 568.3
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9143,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9143
+      ],
+      "elapsed_ms": 760.1
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.1306,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1306
+      ],
+      "elapsed_ms": 788.2
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.1467,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1467
+      ],
+      "elapsed_ms": 301.2
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.069,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.069
+      ],
+      "elapsed_ms": 609.2
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0711,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0711
+      ],
+      "elapsed_ms": 506.8
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9169,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9169
+      ],
+      "elapsed_ms": 435.2
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9159,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9159
+      ],
+      "elapsed_ms": 466.4
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.5917,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5917
+      ],
+      "elapsed_ms": 488.6
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9027,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9027
+      ],
+      "elapsed_ms": 442.3
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0709,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0709
+      ],
+      "elapsed_ms": 676.4
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0775,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0775
+      ],
+      "elapsed_ms": 675.9
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9112,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9112
+      ],
+      "elapsed_ms": 346.5
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9048,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9048
+      ],
+      "elapsed_ms": 424.4
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.6998,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.6998
+      ],
+      "elapsed_ms": 862.3
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9164,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9164
+      ],
+      "elapsed_ms": 420.6
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.073,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.073,
+        0.0726
+      ],
+      "elapsed_ms": 1874.3
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0775,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0775
+      ],
+      "elapsed_ms": 645.3
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9167,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9167
+      ],
+      "elapsed_ms": 483.1
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.8865,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8865
+      ],
+      "elapsed_ms": 614.9
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.5058,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5058
+      ],
+      "elapsed_ms": 757.4
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.919,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.919
+      ],
+      "elapsed_ms": 698.8
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0742,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0742,
+        0.0711
+      ],
+      "elapsed_ms": 1566.4
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0838,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0838
+      ],
+      "elapsed_ms": 500.1
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9108,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9108
+      ],
+      "elapsed_ms": 604.7
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.8827,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.8827
+      ],
+      "elapsed_ms": 423.9
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9123,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9123
+      ],
+      "elapsed_ms": 559.7
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.1356,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.1356
+      ],
+      "elapsed_ms": 569.8
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0643,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0643
+      ],
+      "elapsed_ms": 710.5
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0772,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0772
+      ],
+      "elapsed_ms": 536.1
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9185,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9185
+      ],
+      "elapsed_ms": 697.7
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9098,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9098
+      ],
+      "elapsed_ms": 466.5
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9133,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9133
+      ],
+      "elapsed_ms": 510.5
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9224,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9224
+      ],
+      "elapsed_ms": 488.4
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0694,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0694
+      ],
+      "elapsed_ms": 521.6
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0756,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.0756
+      ],
+      "elapsed_ms": 391.0
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.5373,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5373
+      ],
+      "elapsed_ms": 338.3
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9116,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9116
+      ],
+      "elapsed_ms": 539.9
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9172,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.9172
+      ],
+      "elapsed_ms": 436.4
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "xlsr",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.5537,
+      "error": null,
+      "checkpoint_sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+      "window_scores": [
+        0.5537
+      ],
+      "elapsed_ms": 474.2
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 211.4
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.093,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.3
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 64.5
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.5
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.5
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 64.3
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 60.7
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.6058,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.1
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 80.0
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 62.9
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.4
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.7424,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 65.8
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 66.3
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0052,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 64.1
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 66.6
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.8073,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 66.9
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9865,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 67.9
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0091,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.9
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.4987,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 129.5
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0052,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.4
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 66.4
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.5226,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.3
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.4
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 63.9
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0835,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 140.9
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 65.5
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 65.8
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 61.3
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9082,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 62.4
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9942,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 63.4
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.1131,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 130.4
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0005,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 131.1
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 66.2
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 60.9
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0235,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 136.8
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 68.6
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.5,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 134.4
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0005,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 129.8
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 64.5
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 61.2
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9517,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 155.5
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.1
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.5053,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 203.7
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.021,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.9
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.0
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 61.6
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.6
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.2
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0005,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.4
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0008,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.6
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9995,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 146.2
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.2285,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.9
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.997,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.9
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9991,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.8
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 82.7
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.1445,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.3
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.4452,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.7
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 88.7
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.4
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "clean",
+      "success": true,
+      "score": 0.9636,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.8
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 142.3
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0234,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.3
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.167,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 80.4
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0134,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.5
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.2
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.893,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 81.6
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 84.4
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.078,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 86.6
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1075,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 80.6
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1374,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 92.9
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.9
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.7095,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.9
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 90.2
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 84.7
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0268,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.1
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0035,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.4
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0024,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.3
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.0
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0021,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 142.9
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.0
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0108,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.9
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.2
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9773,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 82.7
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9915,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.5
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 150.8
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.0
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0529,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.9
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.5965,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.6
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0023,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.0
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0006,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.5
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0009,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 146.3
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0003,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 142.2
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9994,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 81.5
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.8173,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 87.6
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0021,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 158.3
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0054,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.2
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.4069,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 129.7
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 139.2
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.6985,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.7
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9897,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.7
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.6335,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 137.5
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9996,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.2
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0036,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 201.6
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0029,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 64.7
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.8
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9985,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.3
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.5
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.4
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 89.7
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 88.4
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.3096,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 193.0
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 91.7
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0019,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 88.4
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.1286,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 96.4
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 89.9
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0008,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 80.8
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 89.1
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.0
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.9502,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 66.9
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20",
+      "success": true,
+      "score": 0.0012,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 81.9
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0377,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 169.7
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.7475,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 80.4
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 118.7
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9781,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 119.3
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 130.6
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9996,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 110.3
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0003,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 199.7
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9996,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 124.3
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9988,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 120.9
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.3632,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 108.1
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9995,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 83.8
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.963,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 81.6
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.6
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 119.8
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0905,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 143.7
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1349,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 97.2
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0013,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 82.4
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.2
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 172.0
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0003,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 102.8
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0279,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 118.6
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 93.1
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9866,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 87.6
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9968,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 102.6
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 164.8
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 86.7
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.2953,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 98.9
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9116,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 98.6
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0028,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 103.5
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0017,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 114.3
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0017,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 265.1
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0056,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 190.3
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 102.2
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9959,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 98.7
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0049,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 199.3
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9973,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 94.6
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.6285,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 181.9
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0085,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 172.5
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9454,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 83.4
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 95.2
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9986,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 189.6
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.8
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.4128,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 249.3
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0006,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.9
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.4
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.3
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.3
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.6
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.3
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0036,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.1
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.3085,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 171.9
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0004,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.4
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0052,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.6
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.1805,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 68.4
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 83.3
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0016,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.7
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0002,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 88.5
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 84.5
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.8777,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 98.8
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "noise20_bandpass",
+      "success": true,
+      "score": 0.0052,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 95.9
+    },
+    {
+      "id": "asv-demo-00-target",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0006,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 186.9
+    },
+    {
+      "id": "asv-demo-00-source",
+      "group": 0,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.6728,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 87.9
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "group": 0,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 87.8
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "group": 0,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.0
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "group": 0,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 82.4
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "group": 0,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 88.4
+    },
+    {
+      "id": "asv-demo-01-target",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0001,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 82.0
+    },
+    {
+      "id": "asv-demo-01-source",
+      "group": 1,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.5
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "group": 1,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 87.7
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "group": 1,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.5
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "group": 1,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.9
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "group": 1,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9986,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 67.6
+    },
+    {
+      "id": "asv-demo-02-target",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0006,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.8
+    },
+    {
+      "id": "asv-demo-02-source",
+      "group": 2,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9023,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.0
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "group": 2,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.0
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "group": 2,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9924,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.3
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "group": 2,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9995,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 69.3
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "group": 2,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9619,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.2
+    },
+    {
+      "id": "asv-demo-03-target",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.7089,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 154.8
+    },
+    {
+      "id": "asv-demo-03-source",
+      "group": 3,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9023,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.5
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "group": 3,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 80.9
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "group": 3,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.688,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.9
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "group": 3,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 87.4
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "group": 3,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 84.9
+    },
+    {
+      "id": "asv-demo-04-target",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9889,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 136.3
+    },
+    {
+      "id": "asv-demo-04-source",
+      "group": 4,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0003,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.0
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "group": 4,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 83.8
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "group": 4,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.6
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "group": 4,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.0
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "group": 4,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9955,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 90.4
+    },
+    {
+      "id": "asv-demo-05-target",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.6523,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 167.5
+    },
+    {
+      "id": "asv-demo-05-source",
+      "group": 5,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.129,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 157.0
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "group": 5,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.5
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "group": 5,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 71.1
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "group": 5,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9097,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 159.6
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "group": 5,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 67.7
+    },
+    {
+      "id": "asv-demo-06-target",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.5048,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 148.7
+    },
+    {
+      "id": "asv-demo-06-source",
+      "group": 6,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.129,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 179.7
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "group": 6,
+      "attack": "A13",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 85.6
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "group": 6,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.0
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "group": 6,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 144.1
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "group": 6,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.8
+    },
+    {
+      "id": "asv-demo-07-target",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.6762,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 227.1
+    },
+    {
+      "id": "asv-demo-07-source",
+      "group": 7,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9738,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.4
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "group": 7,
+      "attack": "A14",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.6
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "group": 7,
+      "attack": "A17",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.6
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "group": 7,
+      "attack": "A07",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 70.0
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "group": 7,
+      "attack": "A10",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 73.1
+    },
+    {
+      "id": "asv-demo-08-target",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.003,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 75.8
+    },
+    {
+      "id": "asv-demo-08-source",
+      "group": 8,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0024,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 68.7
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "group": 8,
+      "attack": "A15",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9999,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 159.6
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "group": 8,
+      "attack": "A18",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9966,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.0
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "group": 8,
+      "attack": "A08",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9997,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.5
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "group": 8,
+      "attack": "A11",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9998,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.5
+    },
+    {
+      "id": "asv-demo-09-target",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 79.8
+    },
+    {
+      "id": "asv-demo-09-source",
+      "group": 9,
+      "attack": null,
+      "label": "bonafide",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.9684,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 78.6
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "group": 9,
+      "attack": "A16",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.2624,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 76.0
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "group": 9,
+      "attack": "A19",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 77.6
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "group": 9,
+      "attack": "A09",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 1.0,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 74.5
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "group": 9,
+      "attack": "A12",
+      "label": "spoof",
+      "model": "rawnet2",
+      "condition": "telephone",
+      "success": true,
+      "score": 0.988,
+      "error": null,
+      "checkpoint_sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+      "window_scores": null,
+      "elapsed_ms": 72.7
+    }
+  ],
+  "summary": {
+    "xlsr/clean": {
+      "tp": 36,
+      "tn": 20,
+      "fp": 0,
+      "fn": 4,
+      "errors": 0,
+      "accuracy_on_success": 0.9333333333333333,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.1,
+      "total": 60
+    },
+    "xlsr/noise20": {
+      "tp": 22,
+      "tn": 20,
+      "fp": 0,
+      "fn": 18,
+      "errors": 0,
+      "accuracy_on_success": 0.7,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.45,
+      "total": 60
+    },
+    "xlsr/noise20_bandpass": {
+      "tp": 14,
+      "tn": 20,
+      "fp": 0,
+      "fn": 26,
+      "errors": 0,
+      "accuracy_on_success": 0.5666666666666667,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.65,
+      "total": 60
+    },
+    "xlsr/telephone": {
+      "tp": 36,
+      "tn": 20,
+      "fp": 0,
+      "fn": 4,
+      "errors": 0,
+      "accuracy_on_success": 0.9333333333333333,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.1,
+      "total": 60
+    },
+    "rawnet2/clean": {
+      "tp": 36,
+      "tn": 17,
+      "fp": 3,
+      "fn": 4,
+      "errors": 0,
+      "accuracy_on_success": 0.8833333333333333,
+      "false_positive_rate": 0.15,
+      "miss_rate": 0.1,
+      "total": 60
+    },
+    "rawnet2/noise20": {
+      "tp": 19,
+      "tn": 20,
+      "fp": 0,
+      "fn": 21,
+      "errors": 0,
+      "accuracy_on_success": 0.65,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.525,
+      "total": 60
+    },
+    "rawnet2/noise20_bandpass": {
+      "tp": 23,
+      "tn": 17,
+      "fp": 3,
+      "fn": 17,
+      "errors": 0,
+      "accuracy_on_success": 0.6666666666666666,
+      "false_positive_rate": 0.15,
+      "miss_rate": 0.425,
+      "total": 60
+    },
+    "rawnet2/telephone": {
+      "tp": 39,
+      "tn": 9,
+      "fp": 11,
+      "fn": 1,
+      "errors": 0,
+      "accuracy_on_success": 0.8,
+      "false_positive_rate": 0.55,
+      "miss_rate": 0.025,
+      "total": 60
+    }
+  },
+  "completed": true
+}

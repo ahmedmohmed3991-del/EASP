@@ -1,0 +1,13 @@
+{
+  "source": "https://huggingface.co/Gustking/wav2vec2-large-xlsr-deepfake-audio-classification",
+  "source_revision": "f7050b586236dc910d1157f430def2d0647b02b4",
+  "source_file": "model.safetensors",
+  "sha256": "8bff7244579a5c0f22f9994848c7eee2e038a07358bfebfbe75b38bd11d39b90",
+  "verified_local_identity_date": "2026-10-20",
+  "import": "User-supplied D:/ai_service.rar",
+  "labels": {"0": "real", "1": "fake"},
+  "preprocessing": "16 kHz mono; upstream feature extractor normalization; complete 5-second windows plus overlapping final tail",
+  "aggregation": "Maximum window fake softmax score; threshold 0.5; not locally calibrated",
+  "license_declared_by_publisher": "apache-2.0",
+  "legacy_models": "RawNet2 retained for explicit rollback. CNN remains inactive because its training labels are unverified."
+}

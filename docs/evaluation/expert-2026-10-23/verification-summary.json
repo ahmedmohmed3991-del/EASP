@@ -1,0 +1,42 @@
+{
+  "date": "2026-10-23",
+  "backend_tests": 86,
+  "security_header_checks": 10,
+  "frontend_tests": 21,
+  "python_tests": 48,
+  "security_gate_tests": 4,
+  "total": 169,
+  "arabic_coverage": {
+    "samples": 200,
+    "expected": 422,
+    "fully_covered": 216,
+    "recall": 0.5118483412322274
+  },
+  "exact_text_disjointness_verified": true,
+  "final_detector_hashes_verified": true,
+  "new_voice_inference": false,
+  "real_voice_training": false,
+  "live_database_or_browser_test": false,
+  "github_ci_run": false,
+  "published": false,
+  "worktree_contains_prior_uncommitted_changes": true,
+  "sha256": {
+    "backend/src/middleware/auth.js": "894e3d0a1e0c82ba281a11556d08ce7bf8c5a964728b0796e60cb8531f0f8a3f",
+    "backend/src/routes/mfa.js": "4926f2aad20eaad083bf2650f2bc7c86473914d1e57bc271b4dee29d49530078",
+    "backend/src/services/mfaService.js": "6ddfb983bc1b2bb0a9d8005a6d49bfc547a9ea7f35521fbb41caee120db557b6",
+    "backend/tests/securityExpert.test.js": "1d1cfa7270492658d01d3680a83c0dae39a653bdc1dcf88d35a127be0394fd65",
+    "backend/package.json": "3240081ccf2c4c83fbe0c3c36f9c83d6c2c8442a1f63282883f33f02518c97c7",
+    "backend/package-lock.json": "5cf77a34a4da933046a2a16a8b15409c11f859d8c608893a6d0fd99c92bddee7",
+    "frontend/src/pages/ProtectionScopePage.jsx": "f396b1a0e2cd6bb728c24462b3637506dd004baf70e392858fd14ef513e37e4c",
+    "frontend/src/components/ProtectionEvidence.jsx": "037b32cb946d645e0252aa2a160c85bd5396c4fd243c9b779e4f41dade8fde00",
+    "frontend/src/locales/expert-upgrades.ar.json": "2ac9f77eb12289707010e6cb3d22b188bfb045c790076bea9a70488256e50dca",
+    "frontend/tests/protectionEvidence.test.js": "ef890c058d004f7a2c6d4ace03c0a3684b100f1f58d68f08ce01153928d19579",
+    "ai_service/evaluate_arabic_holdout.py": "f409b8928ff6dd4661ae66a13e1304616e3a144fc5e78a5c49494d33671b2c71",
+    "ai_service/evaluate_voice_holdout.py": "20564659b0cb3c87f8846180e26136b31a016311ab96b6a9815a9945540cb610",
+    "ai_service/dlp/recognizers.py": "90263939ad79fe1b3ee9540fd9092d3d79ec174493c406709708820a6013b6e0",
+    "ai_service/tests/test_arabic_holdout.py": "b8504cfc729c2506d82d4b31d17c9b4872debd1ce4d57fe4c242d3ec847a2d70",
+    "ai_service/tests/test_credential_context.py": "4351ae79627f49bebdc96418de040e314c49f5b856ab0a4b9c3bce885b266990",
+    "ai_service/tests/test_voice_holdout.py": "4b57e8c535dbdc87bad2c500f38ab4f3decacbe5a01c4d9943c8388f62d50eb8",
+    ".github/workflows/dlp-quality.yml": "9007a1ff4e8968671d5364de4803fd7fe2b3686e62d5f0a6d0faf132a8663eb3"
+  }
+}

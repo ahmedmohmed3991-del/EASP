@@ -1,0 +1,83 @@
+const fs = require('node:fs');
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { chromium } = require(process.argv[2] || 'playwright');
+const root = path.resolve(__dirname, '../..');
+require(path.join(root, 'backend/node_modules/dotenv')).config({ path: path.join(root, '.env.gateway'), quiet: true });
+(async () => {
+  const browser = await chromium.launch({ executablePath: path.join(root, '.gateway-runtime/browser-test/chrome-win64/chrome.exe'), headless: true });
+  const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: 'reduce', acceptDownloads: true });
+  const page = await context.newPage(), errors = [];
+  const created = []; let employeeToken;
+  page.on('response', async response => { if (response.request().method() === 'POST' && response.url().endsWith('/api/v1/conversations') && response.status() === 201) { const body = await response.json(); created.push(body.data._id); } });
+  page.on('pageerror', e => errors.push(e.message));
+  const screenshots = path.join(root, 'docs/previews');
+  async function login(role) {
+    await page.goto('http://localhost:3080');
+    await page.locator('#login-email').fill(role === 'ADMIN' ? 'admin@easp.local' : 'employee@easp.local');
+    await page.locator('#login-password').fill(process.env[`GATEWAY_${role}_PASSWORD`]);
+    await page.getByRole('button', { name: 'Sign In to Nuvora', exact: true }).click();
+    await page.locator('#secure-message').waitFor();
+  }
+  try {
+    await login('EMPLOYEE');
+    employeeToken = await page.evaluate(() => localStorage.getItem('easp_jwt_token'));
+    await page.locator('#secure-message').fill('Our project mascot is an otter. Reply with one short sentence.');
+    await page.getByRole('button', { name: 'Send securely', exact: true }).click();
+    await page.getByRole('button', { name: 'Copy reply', exact: true }).waitFor({ timeout: 150000 });
+    await page.getByRole('button', { name: 'New conversation', exact: true }).click();
+    await page.locator('.conversation-list button').filter({ hasText: 'Our project mascot' }).first().click();
+    await page.getByRole('button', { name: 'Copy reply', exact: true }).waitFor();
+    await page.locator('#secure-message').fill('Which animal did we choose as our mascot?');
+    await page.getByRole('button', { name: 'Send securely', exact: true }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.gateway-exchange').length === 2, undefined, { timeout: 150000 });
+    assert.match(await page.locator('.gateway-exchange').last().innerText(), /otter/i);
+    await page.locator('.decision-details summary').last().click();
+    await page.screenshot({ path: path.join(screenshots, 'upgrade-conversations.png'), fullPage: true });
+    page.once('dialog', dialog => dialog.accept());
+    await page.getByRole('button', { name: 'Delete conversation', exact: true }).click();
+    await page.waitForFunction(() => document.querySelectorAll('.gateway-exchange').length === 0);
+    await page.getByRole('button', { name: 'Documents', exact: true }).click();
+    await page.locator('#protected-file').setInputFiles(path.join(root, 'ai_service/tests/fixtures/upgrade-contact.pdf'));
+    await page.getByRole('button', { name: 'Preview PDF redactions', exact: true }).click();
+    await page.getByRole('button', { name: 'Download redacted PDF', exact: true }).waitFor({ timeout: 120000 });
+    assert.ok(await page.locator('.pdf-preview-grid svg rect').count() > 0);
+    await page.getByLabel('Top (%)', { exact: true }).fill('80');
+    await page.getByRole('button', { name: 'Add area', exact: true }).click();
+    await page.getByRole('button', { name: 'Remove area', exact: true }).waitFor();
+    await page.screenshot({ path: path.join(screenshots, 'upgrade-pdf-preview.png'), fullPage: true });
+    const pendingDownload = page.waitForEvent('download', { timeout: 120000 });
+    await page.getByRole('button', { name: 'Download redacted PDF', exact: true }).click();
+    const download = await pendingDownload;
+    const downloadPath = path.join(root, '.gateway-runtime/upgrades-browser-export.pdf');
+    await download.saveAs(downloadPath);
+    console.log('PDF download:', download.suggestedFilename(), 'bytes:', fs.statSync(downloadPath).size, 'error:', await download.failure());
+    assert.equal(fs.readFileSync(downloadPath).subarray(0, 5).toString(), '%PDF-');
+    await page.getByRole('button', { name: 'التبديل إلى العربية' }).click();
+    await page.setViewportSize({ width: 375, height: 812 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Arabic mobile overflow');
+    await page.screenshot({ path: path.join(screenshots, 'upgrade-pdf-ar-mobile.png'), fullPage: true });
+    await page.setViewportSize({ width: 812, height: 375 });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'Landscape overflow');
+    await context.clearCookies(); await page.evaluate(() => localStorage.clear());
+    await page.setViewportSize({ width: 1440, height: 1000 });
+    await login('ADMIN');
+    await page.getByRole('button', { name: 'Evaluation lab', exact: true }).click();
+    await page.getByRole('button', { name: 'Run evaluation', exact: true }).click();
+    await page.getByRole('button', { name: 'Download measured results', exact: true }).waitFor({ timeout: 120000 });
+    await page.waitForFunction(() => document.body.innerText.includes('Latest run: COMPLETED'), undefined, { timeout: 120000 });
+    await page.screenshot({ path: path.join(screenshots, 'upgrade-evaluation.png'), fullPage: true });
+    await page.getByRole('button', { name: 'Incident desk', exact: true }).click();
+    await page.getByText('Response deadlines, notifications and related cases', { exact: true }).click();
+    await page.getByRole('button', { name: 'Save response settings', exact: true }).waitFor();
+    await page.screenshot({ path: path.join(screenshots, 'upgrade-incidents.png'), fullPage: true });
+    assert.deepEqual(errors, []);
+    console.log('Verified actual model memory, reload/delete, PDF review/download, Arabic/mobile/landscape, evaluation and incident operations.');
+  } catch (error) {
+    await page.screenshot({ path: path.join(screenshots, 'upgrade-browser-failure.png'), fullPage: true });
+    throw error;
+  } finally {
+    for (const id of created) await context.request.delete('http://localhost:3080/api/v1/conversations/' + id, { headers: { Authorization: 'Bearer ' + employeeToken } }).catch(() => {});
+    await browser.close();
+  }
+})().catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -131,9 +131,9 @@ test('legacy audit hashes verify; v2 detects identity/details tampering and retr
 });
 
 test('expired refresh tokens and inactive refresh accounts are rejected', async t => {
-  const expired = jwt.sign({ userId: user._id }, env.JWT_REFRESH_SECRET, { expiresIn: -1 });
+  const expired = jwt.sign({ userId: user._id, purpose: 'refresh' }, env.JWT_REFRESH_SECRET, { expiresIn: -1 });
   assert.equal((await post('auth/refresh', { refreshToken: expired })).status, 401);
-  const token = jwt.sign({ userId: user._id }, env.JWT_REFRESH_SECRET);
+  const token = jwt.sign({ userId: user._id, purpose: 'refresh' }, env.JWT_REFRESH_SECRET);
   t.mock.method(User, 'findById', () => ({ select: async () => ({ ...user, isActive: false, refreshToken: token }) }));
   assert.equal((await post('auth/refresh', { refreshToken: token })).status, 401);
 });

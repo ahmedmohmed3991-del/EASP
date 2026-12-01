@@ -9,7 +9,7 @@ export default function AudioAnalysisResults({ result }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '1rem' }}>
               <div>
                 <span style={{ fontSize: '0.8rem', textTransform: 'uppercase', letterSpacing: '0.05em', color: 'var(--text-muted)' }}>
-                  Unified Security Verdict & Policy Decision
+                  Unified Security Verdict &amp; Policy Decision
                 </span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginTop: '0.25rem' }}>
                   <span className={`pill-badge pill-${result.policyAction?.toLowerCase()}`} style={{ fontSize: '1.1rem', padding: '0.35rem 1rem' }}>
@@ -22,7 +22,7 @@ export default function AudioAnalysisResults({ result }) {
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Fused Deepfake & Coercion Risk</span>
+                <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Fused Deepfake &amp; Coercion Risk</span>
                 <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--accent-primary)' }}>
                   {(result.riskScore * 100).toFixed(1)}%
                 </div>
@@ -46,14 +46,14 @@ export default function AudioAnalysisResults({ result }) {
             <div className="glass-card">
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
                 <h3 style={{ fontSize: '1.05rem', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Icon name="shield" /> Model 1: RawNet2 Synthetics
+                  <Icon name="shield" /> Experimental voice model analysis
                 </h3>
-                <span className="pill-badge pill-info" style={{ fontSize: '0.7rem' }}>ASVspoof</span>
+                <span className="pill-badge pill-info" style={{ fontSize: '0.7rem' }}>Voice model</span>
               </div>
               
               <div style={{ marginBottom: '1rem' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.25rem' }}>
-                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>AI Spoof Probability:</span>
+                  <span style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>Experimental spoof score:</span>
                   <span style={{ fontWeight: 600, color: (result.voiceAnalysis?.spoofScore || 0) > 0.5 ? 'var(--danger-color)' : 'var(--success-color)' }}>
                     {((result.voiceAnalysis?.spoofScore || 0) * 100).toFixed(1)}%
                   </span>
@@ -70,9 +70,9 @@ export default function AudioAnalysisResults({ result }) {
 
               <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 <div>
-                  <strong>Authenticity Verdict:</strong>{' '}
+                  <strong>Model prediction:</strong>{' '}
                   <span style={{ fontWeight: 600, color: result.voiceAnalysis?.isSynthetic ? 'var(--danger-color)' : 'var(--success-color)' }}>
-                    {result.voiceAnalysis?.isSynthetic ? 'SYNTHETIC / AI DEEPFAKE' : 'REAL HUMAN VOICE'}
+                    {result.voiceAnalysis?.isSynthetic ? 'Flagged as synthetic' : 'Not flagged as synthetic'}
                   </span>
                 </div>
                 <div><strong>Inference Mode:</strong> {result.voiceAnalysis?.inferenceMode || 'DSP Acoustic Analysis'}</div>
@@ -89,7 +89,7 @@ export default function AudioAnalysisResults({ result }) {
             <div className="glass-card" style={{ borderTop: `3px solid ${result.acousticProfile?.pitch_in_range === false ? 'var(--danger-color)' : 'var(--accent-primary)'}` }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: '0.75rem' }}>
                 <h3 style={{ fontSize: '1.05rem', margin: 0, display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                  <Icon name="voice" /> Model 2: Gender & Acoustic AI Risk
+                  <Icon name="voice" /> Pitch and acoustic measurements
                 </h3>
                 <span className="pill-badge pill-accent" style={{ fontSize: '0.7rem' }}>
                   YIN F₀ Pitch
@@ -257,7 +257,7 @@ export default function AudioAnalysisResults({ result }) {
             {/* MODEL 3: Speech Transcription & Social Engineering */}
             <div className="glass-card">
               <h3 style={{ fontSize: '1.05rem', marginBottom: '1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-                <Icon name="prompt" /> Model 3: Speech & Vishing NLP
+                <Icon name="prompt" /> Model 3: Speech &amp; Vishing NLP
               </h3>
 
               <div style={{ marginBottom: '1rem' }}>
@@ -280,7 +280,7 @@ export default function AudioAnalysisResults({ result }) {
 
               <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '0.5rem' }}>
-                  <span>Vishing / Coercion Threat Score:</span>
+                  <span>Social keyword indicator score:</span>
                   <span style={{ fontWeight: 600, color: (result.nlpAnalysis?.socialEngineeringScore || 0) > 0.5 ? 'var(--danger-color)' : 'var(--success-color)' }}>
                     {((result.nlpAnalysis?.socialEngineeringScore || 0) * 100).toFixed(1)}%
                   </span>

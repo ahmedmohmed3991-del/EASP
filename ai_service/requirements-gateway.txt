@@ -1,0 +1,9 @@
+# Production gateway profile. Audit this separately from optional voice/research runtimes.
+fastapi==0.143.0
+uvicorn==0.54.0
+pypdf==6.20.1
+defusedxml==0.7.1
+pillow==12.3.0
+pypdfium2==4.30.0
+onnxruntime==1.20.1
+tokenizers==0.23.1

@@ -7,14 +7,18 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "node tests/security.test.js && node --test tests/regressions.test.js"
+    "test": "node tests/security.test.js && node --test tests/regressions.test.js tests/gateway.test.js tests/governance.test.js tests/confidential.test.js tests/endpoints.test.js tests/features.test.js tests/upgrades.test.js tests/production.test.js tests/conversationNames.test.js tests/dlpTransport.test.js tests/securityExpert.test.js",
+    "check:production": "node ../deploy/production/check-readiness.cjs",
+    "test:integration": "node scripts/verify-live.cjs",
+    "test:features:live": "node --test tests/features.live.test.js",
+    "test:upgrades:live": "node --test tests/upgrades.live.test.js"
   },
   "dependencies": {
-    "axios": "^1.7.4",
+    "axios": "^1.20.0",
     "bcryptjs": "^3.0.3",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
-    "express": "^4.19.2",
+    "express": "^4.22.3",
     "express-rate-limit": "^8.7.0",
     "form-data": "^4.0.6",
     "helmet": "^8.3.0",

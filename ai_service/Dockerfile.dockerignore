@@ -1,0 +1,24 @@
+# Legacy image needs only its source and verified/active model assets.
+# Dockerfile-specific rules leave the gateway's model-free context unchanged.
+**
+!requirements.txt
+!app.py
+!boundary.py
+!dlp/
+!dlp/**
+!audio/
+!audio/**
+!voice_deepfake/
+!voice_deepfake/**
+!social_engineering/
+!social_engineering/**
+!risk_engine/
+!risk_engine/**
+!models/
+!models/rawnet2_asvspoof.pth
+!models/rawnet2-provenance.json
+!models/xgboost_risk_engine.json
+**/__pycache__
+**/*.pyc
+**/.env
+**/.env.*

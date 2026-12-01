@@ -1,0 +1,14 @@
+{
+  "source": "https://raw.githubusercontent.com/asvspoof-challenge/2021/main/LA/Baseline-RawNet2/model.py",
+  "source_sha256": "7a333890360140c2fe0ef043ac0377c5c791a7f8196591df49c2f3eaa88da426",
+  "input": "sin(arange(64600)*0.07)*0.1 + cos(arange(64600)*0.013)*0.04, float32",
+  "expected_probabilities": [
+    0.0006592614226974547,
+    0.9993407130241394
+  ],
+  "local_probabilities": [
+    0.0006592818535864353,
+    0.9993407130241394
+  ],
+  "max_absolute_error": 2.043088898062706e-08
+}

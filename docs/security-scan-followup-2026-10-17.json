@@ -1,0 +1,47 @@
+{
+  "date": "2026-10-17",
+  "scanned": 208,
+  "findings": [
+    {
+      "rule": "gateway-runtime.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+      "path": "ai_service/document_ocr.py",
+      "line": 22,
+      "severity": "ERROR"
+    },
+    {
+      "rule": "gateway-runtime.python.django.security.injection.command.subprocess-injection.subprocess-injection",
+      "path": "ai_service/gateway_app.py",
+      "line": 82,
+      "severity": "ERROR"
+    },
+    {
+      "rule": "gateway-runtime.python.django.security.injection.command.subprocess-injection.subprocess-injection",
+      "path": "ai_service/gateway_app.py",
+      "line": 100,
+      "severity": "ERROR"
+    },
+    {
+      "rule": "gateway-runtime.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "path": "deploy/baseline/measure-concurrency.py",
+      "line": 22,
+      "severity": "WARNING"
+    },
+    {
+      "rule": "gateway-runtime.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "path": "deploy/baseline/prepare-evaluation.py",
+      "line": 104,
+      "severity": "WARNING"
+    },
+    {
+      "rule": "gateway-runtime.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+      "path": "deploy/security_scan.py",
+      "line": 38,
+      "severity": "ERROR"
+    }
+  ],
+  "errors": [],
+  "container_runtime_verified": false,
+  "frontend_tests_passed": 12,
+  "frontend_build_passed": true,
+  "jsx_compilation_equivalent": true
+}

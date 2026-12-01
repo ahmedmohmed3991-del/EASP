@@ -1,4 +1,23 @@
-# EASP Dataset Tracking & Licensing Verification Sheet (T-P00-002 / T-P00-003)
+# EASP dataset acquisition status and candidate catalog
+
+## Current acquisition status on 13 October 2026
+
+The catalog below originated as a planning sheet. Intended splits and uses do not establish acquisition, training or calibration. There is no acquired SMS/Enron/CoNLL corpus or verified training split in the current workspace. The referenced `tests/ai_evaluation/voice_eval.py` is not implemented.
+
+| Source | Current status | Evidence |
+| --- | --- | --- |
+| Sitr Arabic/Gulf PII | Publisher test/validation files acquired at revision `9635384c7e241c57258ac8db73120deba3f34223`; 120 test and 40 development texts frozen | `docs/evaluation/pii-frozen.json`; publisher declares Apache-2.0 and fictitious identifiers |
+| Official ASVspoof LA sample page | 60 curated samples with labels from official table headings acquired; not the full challenge corpus | `docs/evaluation/voice-frozen.json`; official page states Open Data Commons Attribution License |
+| Four built-in WAVs | Available without a verified independent label manifest | Filenames are not ground-truth labels |
+| Existing PII/OCR fixtures | Available synthetic regression examples | Not independently held out from detector development |
+| AI4Privacy PII200k | Current card/license inspected; no data acquired during this cycle | Current source uses custom terms; the older Apache-2.0 catalog claim below is superseded |
+| WaveFake, SMS, Enron, CoNLL | Candidate sources only; no verified local acquisition/split/evaluation manifest | Verify publisher terms and create manifests before use |
+
+Sitr is synthetic and lacks person-name labels. ASVspoof samples are curated and may overlap checkpoint training. Scripts and frozen hashes are under `deploy/baseline/prepare-evaluation.py` and `docs/evaluation/`.
+
+## Historical candidate catalog
+
+The proposed descriptions, licenses, splits and paths below are retained for traceability. Current acquisition status above takes precedence; verify terms before acquiring additional datasets.
 
 **Platform**: Enterprise AI Security Platform (EASP)  
 **Track**: AI / Data Science (AI 4 Lead)  

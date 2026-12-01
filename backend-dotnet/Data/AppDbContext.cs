@@ -10,6 +10,7 @@ namespace EASP.API.Data
         public DbSet<User> Users { get; set; }
         public DbSet<AuditLog> AuditLogs { get; set; }
         public DbSet<Incident> Incidents { get; set; }
+        public DbSet<Analysis> Analyses { get; set; }
         public DbSet<Policy> Policies { get; set; }
         public DbSet<TokenMapping> TokenMappings { get; set; }
 
@@ -36,9 +37,26 @@ namespace EASP.API.Data
             // Incidents
             modelBuilder.Entity<Incident>(e =>
             {
+                e.HasIndex(i => i.IncidentId).IsUnique();
+                e.HasIndex(i => i.AnalysisId);
+                e.HasIndex(i => i.Disposition);
+                e.Property(i => i.Disposition).HasDefaultValue("UNRESOLVED");
+                e.Property(i => i.EvidenceJson).HasDefaultValue("{}");
                 e.HasIndex(i => i.Status);
                 e.HasIndex(i => i.CreatedAt);
                 e.HasIndex(i => i.Severity);
+            });
+
+            modelBuilder.Entity<Analysis>(e =>
+            {
+                e.HasIndex(a => a.AnalysisId).IsUnique();
+                e.HasIndex(a => a.CreatedAt);
+                e.HasIndex(a => a.UserId);
+                e.HasIndex(a => a.IncidentId);
+                e.Property(a => a.ContributingFactorsJson).HasDefaultValue("{}");
+                e.Property(a => a.FindingsJson).HasDefaultValue("{}");
+                e.Property(a => a.EvidenceJson).HasDefaultValue("{}");
+                e.Property(a => a.ProcessingMetadataJson).HasDefaultValue("{}");
             });
 
             // Policies

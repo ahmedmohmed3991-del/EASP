@@ -15,7 +15,7 @@ function requestLogger(req, res, next) {
     // Only log non-sensitive summaries
     if (process.env.NODE_ENV !== 'test') {
       console.log(
-        `[REQ] ${new Date().toISOString()} | ${req.method} ${req.originalUrl || req.url} | Status: ${res.statusCode} | Duration: ${duration}ms | IP: ${clientIp} | ${authStatus}`
+        `[REQ] ${new Date().toISOString()} | ${req.method} ${(req.originalUrl || req.url).split('?')[0]} | Status: ${res.statusCode} | Duration: ${duration}ms | IP: ${clientIp} | ${authStatus}`
       );
     }
   });

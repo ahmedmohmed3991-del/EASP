@@ -59,7 +59,7 @@ router.get('/', async (req, res) => {
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Failed to retrieve audit records: ' + err.message
+      error: 'Audit records unavailable. Please try again later.'
     });
   }
 });
@@ -75,7 +75,7 @@ router.get('/verify', async (req, res) => {
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Audit chain verification failed: ' + err.message
+      error: 'Audit verification unavailable. Please try again later.'
     });
   }
 });

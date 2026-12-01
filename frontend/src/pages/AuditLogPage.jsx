@@ -32,7 +32,7 @@ export default function AuditLogPage({ currentUser }) {
       const res = await auditApi.verifyChain();
       setVerificationResult(res.data);
     } catch (err) {
-      alert(`Verification error: ${err.message}`);
+      setError(`Verification error: ${err.message}`);
     } finally {
       setVerifying(false);
     }

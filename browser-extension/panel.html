@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nuvora protection</title><link rel="stylesheet" href="panel.css"></head>
+<body><header><span>NUVORA / AI DATA PROTECTION</span><h1>AI, with your data protected.</h1><p>Content submitted here goes through your security gateway.</p></header>
+<form id="login"><label for="gateway">Gateway address</label><input id="gateway" type="url" value="http://localhost:3080" required>
+<label for="email">Email</label><input id="email" type="email" autocomplete="username" required>
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+<label for="otp">Authenticator or recovery code (if enabled)</label><input id="otp" autocomplete="one-time-code" maxlength="40">
+<button>Connect and sign in</button></form>
+<section id="workspace" hidden><div class="row"><strong id="account"></strong><button id="logout" class="secondary">Sign out</button></div>
+<div class="connection-card"><strong id="connection-status" role="status">Connection not checked</strong><small id="connection-detail">Check that your configured AI model is ready.</small><button id="check-connection" class="secondary">Check connection</button></div><label for="starter">Start a task</label><select id="starter"><option value="">Choose a task</option><option value="Summarize the following notes into clear bullet points:
+
+">Summarize notes</option><option value="Draft a professional email using these details:
+
+">Draft an email</option><option value="Explain this topic clearly with a practical example:
+
+">Explain a topic</option></select><label for="answer-style">Response style</label><select id="answer-style"><option value="balanced">Balanced</option><option value="brief">Brief</option><option value="detailed">Detailed</option></select><label for="message">Message or selected page text</label><textarea id="message" rows="7" maxlength="20000" dir="auto"></textarea>
+<div class="row"><button id="selection" class="secondary">Import selected text</button><button id="check-draft" class="secondary">Check before sending</button><button id="send">Send securely</button></div>
+<p class="hint">Each submission is independent. All sends receive a fresh inspection; previews do not authorize delivery.</p><button id="clear-workspace" class="secondary">Clear workspace</button><hr><h2>Document protection</h2><label for="file">TXT, CSV, PDF, DOCX, PNG or JPEG</label><input id="file" type="file" accept=".txt,.csv,.pdf,.docx,.png,.jpg,.jpeg">
+<p class="hint">Maximum 2 MB / 18,000 characters. Arabic/English OCR supports scanned PDFs (up to 6 pages) and images; low-confidence OCR is rejected.</p>
+<label for="instruction">Document task</label><textarea id="instruction" rows="2" maxlength="1500">Summarize this document.</textarea>
+<div class="row"><button id="scan" class="secondary">Scan only</button><button id="document-send" disabled>Send protected text</button></div>
+<article id="result" hidden><h2 id="decision"></h2><p id="reason"></p><small id="request"></small><p id="protection-proof" class="proof"></p><button id="receipt" hidden class="secondary">Download scan receipt</button><h3 id="preview-label" hidden>Protected text</h3><pre id="preview" dir="auto"></pre><button id="download" hidden class="secondary">Download protected text</button><button id="copy-protected" hidden class="secondary">Copy protected text</button><h3 id="reply-label" hidden>AI reply</h3><pre id="reply" dir="auto"></pre></article></section>
+<section><h2>Browser destination policy</h2><p id="destination-status">Destination blocking is off until you enable it.</p><button id="sync-destinations" class="secondary">Refresh destination policy</button><button id="enable-destinations">Enable destination blocking</button><button id="disable-destinations" class="secondary">Disable destination blocking</button><p id="approved-destinations" class="hint"></p></section>
+<section><h2>Website submission protection</h2><label for="website">Supported website</label><select id="website"><option value="demo">Local demonstration</option><option value="chatgpt">ChatGPT</option><option value="claude">Claude</option><option value="gemini">Gemini</option></select><button id="enable-website">Enable website protection</button><button id="disable-website" class="secondary">Disable website protection</button><p id="website-status" class="hint">Sign in, enable a supported website, then reload its tab. Nuvora stops supported submissions for inspection and requires your confirmation. Direct attachments are stopped; use Document protection.</p></section>
+<p id="status" role="status" aria-live="polite"></p><p id="error" role="alert"></p>
+<footer>The panel inspects content you submit here. Website protection inspects supported send actions only on sites you enable; a site can still read text while you type. Optional destination blocking covers administrator-listed domains with granted access. Original files are never sent to AI.</footer><script src="destination-rules.js"></script><script src="panel.js"></script></body></html>

@@ -176,7 +176,7 @@ router.get('/', authorizeRoles('Analyst', 'Administrator'), async (req, res) => 
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Failed to retrieve metrics: ' + err.message
+      error: 'Metrics unavailable. Please try again later.'
     });
   }
 });

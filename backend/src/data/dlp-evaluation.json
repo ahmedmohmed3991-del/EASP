@@ -1,0 +1,41 @@
+{
+  "dataset": "synthetic-egypt-dlp",
+  "samples": 32,
+  "generatedAt": "2026-10-10T14:03:42.192656+00:00",
+  "contextualArabicConfigured": true,
+  "latencyMs": {
+    "median": 15.85,
+    "p95": 28.65,
+    "maximum": 1182.92
+  },
+  "languageGroups": [
+    {
+      "language": "Arabic present",
+      "samples": 21,
+      "tp": 16,
+      "fp": 0,
+      "fn": 0
+    },
+    {
+      "language": "English / other",
+      "samples": 11,
+      "tp": 7,
+      "fp": 0,
+      "fn": 1
+    }
+  ],
+  "true_positives": 23,
+  "false_positives": 0,
+  "missed_entities": 1,
+  "precision": 1.0,
+  "recall": 0.9583,
+  "failures": [
+    {
+      "sample": "challenge-unlabeled-id",
+      "challenge": true,
+      "false_positives": 0,
+      "missed_entities": 1
+    }
+  ],
+  "limits": "Small synthetic suite, not a production accuracy estimate. Includes unsupported free-form/single-token names and unlabeled IDs."
+}

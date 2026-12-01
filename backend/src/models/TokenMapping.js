@@ -75,7 +75,7 @@ TokenMappingSchema.methods.decryptValue = function () {
   const iv = Buffer.from(this.iv, 'hex');
   const authTag = Buffer.from(this.authTag, 'hex');
 
-  const decipher = crypto.createDecipheriv(ALGORITHM, key, iv);
+  const decipher = crypto.createDecipheriv(ALGORITHM, key, iv, { authTagLength: 16 });
   decipher.setAuthTag(authTag);
 
   let decrypted = decipher.update(this.encryptedValue, 'hex', 'utf8');

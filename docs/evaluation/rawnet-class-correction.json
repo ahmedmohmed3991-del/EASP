@@ -1,0 +1,371 @@
+{
+  "scope": "Diagnostic interpretation correction from verified official checkpoint identity; no threshold tuning; same curated 60-sample set",
+  "confusion": {
+    "tp": 23,
+    "fp": 9,
+    "fn": 17,
+    "tn": 11
+  },
+  "rows": [
+    {
+      "id": "asv-demo-00-target",
+      "corrected_rawnet_score": 0.5061,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-00-source",
+      "corrected_rawnet_score": 0.0,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-00-A07",
+      "corrected_rawnet_score": 0.996,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-00-A10",
+      "corrected_rawnet_score": 0.9274,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-00-A13",
+      "corrected_rawnet_score": 0.9997,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-00-A16",
+      "corrected_rawnet_score": 0.356,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-01-target",
+      "corrected_rawnet_score": 0.1166,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-01-source",
+      "corrected_rawnet_score": 0.9825,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-01-A08",
+      "corrected_rawnet_score": 0.9989,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-01-A11",
+      "corrected_rawnet_score": 0.9964,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-01-A14",
+      "corrected_rawnet_score": 0.9543,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-01-A17",
+      "corrected_rawnet_score": 0.0176,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-02-target",
+      "corrected_rawnet_score": 0.0027,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-02-source",
+      "corrected_rawnet_score": 0.8987,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-02-A09",
+      "corrected_rawnet_score": 0.998,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-02-A12",
+      "corrected_rawnet_score": 0.0004,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-02-A15",
+      "corrected_rawnet_score": 0.0011,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-02-A18",
+      "corrected_rawnet_score": 0.9991,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-03-target",
+      "corrected_rawnet_score": 0.8953,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-03-source",
+      "corrected_rawnet_score": 0.8987,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-03-A10",
+      "corrected_rawnet_score": 0.5753,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-03-A13",
+      "corrected_rawnet_score": 0.0003,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-03-A16",
+      "corrected_rawnet_score": 0.7565,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-03-A19",
+      "corrected_rawnet_score": 0.3559,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-04-target",
+      "corrected_rawnet_score": 0.0011,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-04-source",
+      "corrected_rawnet_score": 1.0,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-04-A11",
+      "corrected_rawnet_score": 0.0019,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-04-A14",
+      "corrected_rawnet_score": 0.9816,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-04-A17",
+      "corrected_rawnet_score": 1.0,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-04-A07",
+      "corrected_rawnet_score": 0.7043,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-05-target",
+      "corrected_rawnet_score": 0.2758,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-05-source",
+      "corrected_rawnet_score": 0.0001,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-05-A12",
+      "corrected_rawnet_score": 0.0085,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-05-A15",
+      "corrected_rawnet_score": 0.2056,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-05-A18",
+      "corrected_rawnet_score": 0.0,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-05-A08",
+      "corrected_rawnet_score": 0.209,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-06-target",
+      "corrected_rawnet_score": 0.0113,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-06-source",
+      "corrected_rawnet_score": 0.0001,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-06-A13",
+      "corrected_rawnet_score": 0.9968,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-06-A16",
+      "corrected_rawnet_score": 0.9568,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-06-A19",
+      "corrected_rawnet_score": 0.0,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-06-A09",
+      "corrected_rawnet_score": 0.5344,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-07-target",
+      "corrected_rawnet_score": 0.7954,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-07-source",
+      "corrected_rawnet_score": 1.0,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-07-A14",
+      "corrected_rawnet_score": 0.9999,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-07-A17",
+      "corrected_rawnet_score": 0.3909,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-07-A07",
+      "corrected_rawnet_score": 0.8447,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-07-A10",
+      "corrected_rawnet_score": 0.9874,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-08-target",
+      "corrected_rawnet_score": 0.0001,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-08-source",
+      "corrected_rawnet_score": 0.0733,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-08-A15",
+      "corrected_rawnet_score": 0.0003,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-08-A18",
+      "corrected_rawnet_score": 0.0032,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-08-A08",
+      "corrected_rawnet_score": 0.9984,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-08-A11",
+      "corrected_rawnet_score": 0.0,
+      "expected_spoof": true,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-09-target",
+      "corrected_rawnet_score": 0.0003,
+      "expected_spoof": false,
+      "actual_spoof": false
+    },
+    {
+      "id": "asv-demo-09-source",
+      "corrected_rawnet_score": 0.9998,
+      "expected_spoof": false,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-09-A16",
+      "corrected_rawnet_score": 0.6695,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-09-A19",
+      "corrected_rawnet_score": 0.9997,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-09-A09",
+      "corrected_rawnet_score": 0.9992,
+      "expected_spoof": true,
+      "actual_spoof": true
+    },
+    {
+      "id": "asv-demo-09-A12",
+      "corrected_rawnet_score": 0.0011,
+      "expected_spoof": true,
+      "actual_spoof": false
+    }
+  ]
+}

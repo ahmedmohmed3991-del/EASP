@@ -1,146 +1,67 @@
-// EASP Policy Management Routes - Phase 5 / Phase 11
-// Admin-controlled policy rule CRUD for the EASP Policy Engine.
-
 const express = require('express');
 const Policy = require('../models/Policy');
 const AuditLog = require('../models/AuditLog');
 const { authenticateJWT } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/rbac');
 const { apiLimiter } = require('../middleware/rateLimiter');
-
+const rules = require('../services/policyRules');
+const ai = require('../services/aiServiceClient');
+const contract = require('../services/aiContract');
+const { checkedDlp } = require('../services/gatewayService');
+const risk = require('../services/riskEngine');
 const router = express.Router();
-
-router.use(apiLimiter);
-router.use(authenticateJWT);
-
-// GET /api/v1/policies - List all policies (Analyst & Admin)
-router.get('/', authorizeRoles('Analyst', 'Administrator'), async (req, res) => {
-  try {
-    const rawPolicies = await Policy.find().sort({ priority: 1 });
-    const mappedPolicies = rawPolicies.map(p => ({
-      _id: p._id,
-      policyId: p.name.toUpperCase().replace(/\s+/g, '_'),
-      name: p.name,
-      description: p.description,
-      action: p.action,
-      priority: p.priority,
-      conditions: {
-        voiceRiskThreshold: p.minRiskScore,
-        socialEngThreshold: p.minRiskScore,
-        dlpSeverityThreshold: p.requireDlpRedaction ? 'HIGH' : 'ANY'
-      },
-      minRiskScore: p.minRiskScore,
-      maxRiskScore: p.maxRiskScore,
-      requireDlpRedaction: p.requireDlpRedaction,
-      isActive: p.isActive,
-      createdAt: p.createdAt
-    }));
-
-    res.status(200).json({
-      status: 'success',
-      data: {
-        policies: mappedPolicies
-      }
-    });
-  } catch (err) {
-    res.status(500).json({ status: 'error', error: err.message });
-  }
+router.use(authenticateJWT, apiLimiter, authorizeRoles('Analyst', 'Administrator'));
+router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+router.get('/', async (req, res) => {
+  try { res.json({ status: 'success', data: { policies: await Policy.find().sort({ priority: 1, name: 1 }) } }); }
+  catch { res.status(503).json({ status: 'error', error: 'Policy store unavailable' }); }
 });
 
-// POST /api/v1/policies - Create or update policy rule (Administrator only)
-router.post('/', authorizeRoles('Administrator'), async (req, res) => {
+router.post('/simulate', async (req, res) => {
+  const { text, role = 'Employee', source = 'CHAT', destination = 'local', draft, replacingId } = req.body;
+  let validated = false;
   try {
-    const { policyId, name, description, action, priority, conditions, minRiskScore, maxRiskScore, requireDlpRedaction } = req.body;
-    const policyName = name || policyId;
-    let policy = await Policy.findOne({ name: policyName });
-    let statusCode = 201;
-
-    const minRisk = minRiskScore !== undefined ? minRiskScore : (conditions?.voiceRiskThreshold ?? 0.0);
-    const maxRisk = maxRiskScore !== undefined ? maxRiskScore : 1.0;
-    const dlpRedact = requireDlpRedaction !== undefined ? requireDlpRedaction : (conditions?.dlpSeverityThreshold === 'HIGH');
-
-    const updateData = {
-      name: policyName,
-      description: description || `Policy rule for ${policyName}`,
-      action: action || 'BLOCK',
-      priority: Number(priority) || 10,
-      minRiskScore: minRisk,
-      maxRiskScore: maxRisk,
-      requireDlpRedaction: dlpRedact,
-      isActive: req.body.isActive !== undefined ? req.body.isActive : true
-    };
-
-    if (policy) {
-      Object.assign(policy, updateData);
-      await policy.save();
-      statusCode = 200;
-    } else {
-      policy = new Policy(updateData);
-      await policy.save();
+    if (typeof text !== 'string' || !text.trim() || text.length > 20000 || !rules.ROLES.slice(1).includes(role) || !rules.SOURCES.slice(1).includes(source) || !rules.DESTINATIONS.slice(1).includes(destination) ||
+        Object.keys(req.body).some(key => !['text', 'role', 'source', 'destination', 'draft', 'replacingId'].includes(key)) ||
+        (replacingId !== undefined && (typeof replacingId !== 'string' || !/^[a-f\d]{24}$/i.test(replacingId)))) throw new Error('Invalid simulation settings');
+    const candidate = draft ? rules.validateRule(draft) : null;
+    validated = true;
+    const dlp = checkedDlp(await ai.scanDlp(text, req.user.id), text);
+    const confidentialHits = await require('../services/confidentialDetection').inspect(text);
+    if (confidentialHits.length) return res.json({ status: 'success', data: { action: 'BLOCK', policyName: 'Confidential content protection', riskScore: 1,
+      reason: 'Registered confidential content cannot be shared.', entityTypes: [...new Set(confidentialHits.map(h => h.entity_type))], protectedText: null, persisted: false, forwarded: false } });
+    let assessment = { fusedRisk: dlp.sensitivity_score, level: 'LOW' };
+    if (!dlp.entities.some(e => e.category === 'CREDENTIAL')) {
+      const nlp = await ai.classifyNlp(text);
+      if (!nlp.success || !contract.nlp(nlp.data)) return res.status(503).json({ status: 'error', error: 'Inspection unavailable' });
+      assessment = risk.calculateRisk({ socialScore: nlp.data.social_engineering_score, dlpScore: dlp.sensitivity_score, isVoiceApplicable: false });
     }
-
-    await AuditLog.logEvent({
-      eventType: 'POLICY_DECISION',
-      userId: req.user.id,
-      username: req.user.username,
-      userRole: req.user.role,
-      actionTaken: 'INFO',
-      riskScore: 0.0,
-      riskLevel: 'LOW',
-      details: {
-        action: statusCode === 201 ? 'POLICY_CREATED' : 'POLICY_UPDATED',
-        policyId: policy._id,
-        policyName: policy.name
-      }
-    });
-
-    res.status(statusCode).json({ status: 'success', data: policy });
-  } catch (err) {
-    res.status(500).json({ status: 'error', error: err.message });
+    const policies = await Policy.find().sort({ priority: 1 });
+    const simulated = policies.filter(p => !(candidate && (p._id?.toString() === replacingId || p.name === candidate.name)));
+    if (candidate) simulated.push(candidate);
+    const decision = rules.decide(simulated, { userRole: role, source, destination, riskScore: assessment.fusedRisk, dlpFindings: dlp.entities });
+    res.json({ status: 'success', data: { ...decision, riskScore: assessment.fusedRisk, entityTypes: [...new Set(dlp.entities.map(e => e.entity_type))],
+      protectedText: ['BLOCK', 'ESCALATE'].includes(decision.action) ? null : dlp.redacted_text, persisted: false, forwarded: false } });
+  } catch (error) {
+    res.status(error.statusCode || (validated ? 503 : 400)).json({ status: 'error', error: validated ? 'Inspection or policy store unavailable' : 'Invalid simulation or policy settings' });
   }
 });
 
-// PUT /api/v1/policies/:id - Update policy rule (Administrator only)
-router.put('/:id', authorizeRoles('Administrator'), async (req, res) => {
+async function save(req, res) {
+  let data;
+  try { data = rules.validateRule(req.body); } catch { return res.status(400).json({ status: 'error', error: 'Invalid policy fields or risk range' }); }
   try {
-    const policy = await Policy.findByIdAndUpdate(req.params.id, req.body, { new: true });
-    if (!policy) {
-      return res.status(404).json({ status: 'error', error: 'Policy not found' });
-    }
-
-    await AuditLog.logEvent({
-      eventType: 'POLICY_DECISION',
-      userId: req.user.id,
-      username: req.user.username,
-      userRole: req.user.role,
-      actionTaken: 'INFO',
-      riskScore: 0.0,
-      riskLevel: 'LOW',
-      details: {
-        action: 'POLICY_UPDATED',
-        policyId: policy._id,
-        policyName: policy.name
-      }
-    });
-
-    res.status(200).json({ status: 'success', data: policy });
-  } catch (err) {
-    res.status(500).json({ status: 'error', error: err.message });
-  }
-});
-
-// DELETE /api/v1/policies/:id - Delete policy rule (Administrator only)
-router.delete('/:id', authorizeRoles('Administrator'), async (req, res) => {
-  try {
-    const policy = await Policy.findByIdAndDelete(req.params.id);
-    if (!policy) {
-      return res.status(404).json({ status: 'error', error: 'Policy not found' });
-    }
-
-    res.status(200).json({ status: 'success', message: 'Policy removed successfully' });
-  } catch (err) {
-    res.status(500).json({ status: 'error', error: err.message });
-  }
-});
-
+    if (req.params.id && !/^[a-f\d]{24}$/i.test(req.params.id)) return res.status(400).json({ status: 'error', error: 'Invalid policy ID' });
+    const previous = req.params.id ? await Policy.findById(req.params.id) : null;
+    if (req.params.id && !previous) return res.status(404).json({ status: 'error', error: 'Policy not found' });
+    // Record the change intent before changing enforcement. No sample text is logged.
+    await AuditLog.logEvent({ eventType: 'POLICY_DECISION', userId: req.user.id, username: req.user.username, userRole: req.user.role,
+      actionTaken: 'INFO', details: { action: previous ? 'POLICY_UPDATE_REQUESTED' : 'POLICY_CREATE_REQUESTED', policyName: data.name, settings: data } });
+    const policy = previous ? await Policy.findByIdAndUpdate(req.params.id, { $set: data }, { new: true, runValidators: true }) : await Policy.create(data);
+    res.status(previous ? 200 : 201).json({ status: 'success', data: policy });
+  } catch (error) { res.status(error.code === 11000 ? 409 : 503).json({ status: 'error', error: error.code === 11000 ? 'Policy name already exists' : 'Policy update unavailable' }); }
+}
+router.post('/', authorizeRoles('Administrator'), save);
+router.put('/:id', authorizeRoles('Administrator'), save);
+// Disable rules through validated updates; retain their history instead of deleting them.
 module.exports = router;

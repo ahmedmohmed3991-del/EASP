@@ -6,6 +6,7 @@
 const Policy = require('../models/Policy');
 const AuditLog = require('../models/AuditLog');
 const Incident = require('../models/Incident');
+const { decide } = require('./policyRules');
 
 async function evaluatePolicy({
   userId = null,
@@ -15,8 +16,11 @@ async function evaluatePolicy({
   riskScore = 0.0,
   riskLevel = 'LOW',
   dlpFindings = [],
+  injectionFindings = [],
   contributingFactors = {},
-  source = 'PROMPT_SCAN'
+  source = 'PROMPT_SCAN',
+  destination = 'local',
+  deferIncident = false
 }) {
   // Query all active policies sorted by priority (lowest number = highest priority)
   const policies = await Policy.find({
@@ -24,27 +28,11 @@ async function evaluatePolicy({
     $or: [{ targetRole: 'All' }, { targetRole: userRole }]
   }).sort({ priority: 1 });
 
-  let selectedPolicy = null;
-  let enforcedAction = 'BLOCK';
-  let requireDlpRedaction = false;
-
-  for (const policy of policies) {
-    if (riskScore >= policy.minRiskScore && riskScore <= policy.maxRiskScore) {
-      selectedPolicy = policy;
-      enforcedAction = policy.action;
-      requireDlpRedaction = policy.requireDlpRedaction;
-      break;
-    }
-  }
-
-  // Override: If sensitive DLP findings exist and no coercive social engineering attack, enforce REDACT
-  const socialThreat = (contributingFactors && contributingFactors.social_engineering) || 0.0;
-  if (dlpFindings && dlpFindings.length > 0 && socialThreat < 0.70 && !['BLOCK', 'ESCALATE'].includes(enforcedAction)) {
-    enforcedAction = 'REDACT';
-    requireDlpRedaction = true;
-  }
-
-  if (requireDlpRedaction && enforcedAction === 'ALLOW') enforcedAction = 'REDACT';
+  const decision = injectionFindings.length ? { action: 'BLOCK', policyName: 'Prompt injection protection',
+    requireDlpRedaction: true, reason: 'Prompt injection signals are always blocked', policyId: null }
+    : decide(policies, { userRole, source, destination, riskScore, dlpFindings });
+  const enforcedAction = decision.action, requireDlpRedaction = decision.requireDlpRedaction;
+  const selectedPolicy = policies.find(p => p.name === decision.policyName);
 
   // 1. Immutable Audit Logging with SHA-256 hash chaining
   const auditEntry = await AuditLog.logEvent({
@@ -58,7 +46,8 @@ async function evaluatePolicy({
     riskLevel,
     details: {
       source,
-      policyName: selectedPolicy ? selectedPolicy.name : 'Default Fallback Policy',
+      policyName: decision.policyName,
+      injectionFindings,
       dlpCount: dlpFindings ? dlpFindings.length : 0,
       contributingFactors
     }
@@ -66,7 +55,7 @@ async function evaluatePolicy({
 
   // 2. Incident Generation for ESCALATE, BLOCK, or HIGH risk events
   let incident = null;
-  if (enforcedAction === 'BLOCK' || enforcedAction === 'ESCALATE' || riskLevel === 'HIGH') {
+  if (!deferIncident && (enforcedAction === 'BLOCK' || enforcedAction === 'ESCALATE' || riskLevel === 'HIGH')) {
     const severity = riskScore >= 0.85 ? 'CRITICAL' : riskScore >= 0.70 ? 'HIGH' : 'MEDIUM';
     incident = await Incident.create({
       title: `Security Policy Triggered: [${enforcedAction}] on ${source}`,
@@ -92,8 +81,11 @@ async function evaluatePolicy({
   }
 
   return {
+    policyFingerprint: require('crypto').createHash('sha256').update(JSON.stringify(policies.map(p => typeof p.toObject === 'function' ? p.toObject() : p))).digest('hex'),
+    policyId: decision.policyId,
+    reason: decision.reason,
     action: enforcedAction,
-    policyName: selectedPolicy ? selectedPolicy.name : 'Default Fallback Policy',
+    policyName: decision.policyName,
     riskScore,
     riskLevel,
     requireDlpRedaction,

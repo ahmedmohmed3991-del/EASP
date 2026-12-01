@@ -1,0 +1,180 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nuvora — نتائج تقييم الصوت وتجهيز التدريب</title><style>body{margin:0;background:#edf2f5;color:#173047;font:17px/1.9 "Segoe UI",Tahoma,sans-serif}main{max-width:1050px;margin:30px auto;padding:40px;background:white;border-radius:12px}h1,h2{color:#006e70}h2{margin-top:35px;border-top:1px solid #d8e2e8;padding-top:22px}table{border-collapse:collapse;width:100%;font-size:15px;display:block;overflow:auto}th,td{padding:12px;border:1px solid #d8e2e8;text-align:right}th{background:#e5f2f0}code{direction:ltr;unicode-bidi:isolate;font-size:13px;overflow-wrap:anywhere}pre{direction:ltr;text-align:left;background:#f0f4f6;padding:16px;overflow:auto}a{color:#006e91}@media(max-width:650px){main{margin:10px;padding:20px}body{font-size:16px}}@media print{body{background:white}main{margin:0;padding:0}table{display:table}h2{break-after:avoid}}</style><main><h1>تقييم موديولات الصوت وتجهيز التدريب — 20 أكتوبر 2026</h1>
+<h2>النتيجة التنفيذية</h2>
+<p>تم تشغيل الموديلين الفعليين XLS-R وRawNet2 على 60 تسجيلًا موثق التصنيف، في أربع حالات، بإجمالي <strong>480 عملية استدلال ناجحة</strong>. أضيفت <strong>120 عملية تحليل صوتي</strong> لقياس أثر موديول الخصائص الصوتية منفردًا ومع XLS-R. لم تتغير ملفات تشغيل الصوت أو الأوزان أو واجهة Voice Feedback.</p>
+<p>الإضافة الحديثة XLS-R أفضل من RawNet2 على النسخ الأصلية في هذه المجموعة. لكن الضوضاء تضعف الاثنين. فلترة الصوت البسيطة ليست تحسينًا مضمونًا: أضرت بـXLS-R في التجربة. موديول الخصائص الصوتية لم يضف قرارات صحيحة فوق XLS-R في التسجيلات الأصلية.</p>
+<p>هذه نتائج محلية محدودة، وليست ضمانًا لكشف أي صوت. العينات من صفحة العرض الرسمية لـASVspoof، وليست عينة عشوائية أو مجموعة عربية. احتمال تداخلها مع بيانات تدريب الأوزان الأصلية لا يمكن استبعاده. لم نستخدمها لتدريب أو اختيار عتبة قرار.</p>
+<h2>دور الموديولات الموجودة</h2>
+<table>
+<thead>
+<tr>
+<th>المكوّن</th>
+<th>دوره الفعلي</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>XLS-R</td>
+<td>مصنف عصبي للصوت الحقيقي/المزيف؛ الاختيار الافتراضي عند وجود ملفاته</td>
+</tr>
+<tr>
+<td>RawNet2</td>
+<td>مصنف بديل للمقارنة والرجوع إليه؛ ليس مدموجًا تلقائيًا مع XLS-R</td>
+</tr>
+<tr>
+<td>Spectrogram CNN</td>
+<td>كود وأوزان بحثية موجودة، لكن غير مستخدمة في القرار الفعال؛ توثيق تعيين الفئات غير محسوم</td>
+</tr>
+<tr>
+<td>SpeakerFrequencyProfiler</td>
+<td>يحسب طبقة الصوت وتغيرها وخصائص طيفية وقواعد اشتباه؛ يستقبل أيضًا درجة المصنف العصبي</td>
+</tr>
+<tr>
+<td>Whisper</td>
+<td>يحوّل الكلام إلى نص؛ لا يثبت أن الصوت حقيقي</td>
+</tr>
+<tr>
+<td>Social engineering</td>
+<td>يفحص نص الكلام بقواعد لاكتشاف طلبات أو أساليب مشبوهة</td>
+</tr>
+<tr>
+<td>DLP</td>
+<td>يكشف البيانات الحساسة داخل النص الناتج</td>
+</tr>
+</tbody>
+</table>
+<p>اسم معامل <code>rawnet2_spoof_score</code> في موديول الخصائص الصوتية تاريخي: المسار الحالي يمرر إليه نتيجة المصنف المختار، وقد تكون XLS-R. تحليل الطبقة الصوتية ليس تحققًا مستقلًا من هوية المتحدث.</p>
+<h2>المقارنة المقاسة</h2>
+<p>في كل صف 20 تسجيلًا حقيقيًا و40 مزيفًا. العتبة ثابتة 0.5، وإعدادات الموديل المستخدمة هي الموجودة في المشروع.</p>
+<table>
+<thead>
+<tr>
+<th>الحالة</th>
+<th>الموديل</th>
+<th style="text-align:right">صحيح من 60</th>
+<th style="text-align:right">حقيقي اتصنف مزيف</th>
+<th style="text-align:right">مزيف فات الكشف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>التسجيلات الأصلية</td>
+<td>XLS-R</td>
+<td style="text-align:right">56 — 93.3%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">4/40</td>
+</tr>
+<tr>
+<td>التسجيلات الأصلية</td>
+<td>RawNet2</td>
+<td style="text-align:right">53 — 88.3%</td>
+<td style="text-align:right">3/20</td>
+<td style="text-align:right">4/40</td>
+</tr>
+<tr>
+<td>ضوضاء بيضاء عند 20 dB SNR</td>
+<td>XLS-R</td>
+<td style="text-align:right">42 — 70.0%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">18/40</td>
+</tr>
+<tr>
+<td>ضوضاء بيضاء عند 20 dB SNR</td>
+<td>RawNet2</td>
+<td style="text-align:right">39 — 65.0%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">21/40</td>
+</tr>
+<tr>
+<td>الضوضاء نفسها ثم فلتر 80–7500 Hz</td>
+<td>XLS-R</td>
+<td style="text-align:right">34 — 56.7%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">26/40</td>
+</tr>
+<tr>
+<td>الضوضاء نفسها ثم الفلتر</td>
+<td>RawNet2</td>
+<td style="text-align:right">40 — 66.7%</td>
+<td style="text-align:right">3/20</td>
+<td style="text-align:right">17/40</td>
+</tr>
+<tr>
+<td>خفض معدل العينات إلى 8 kHz ثم إعادته</td>
+<td>XLS-R</td>
+<td style="text-align:right">56 — 93.3%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">4/40</td>
+</tr>
+<tr>
+<td>خفض معدل العينات إلى 8 kHz ثم إعادته</td>
+<td>RawNet2</td>
+<td style="text-align:right">48 — 80.0%</td>
+<td style="text-align:right">11/20</td>
+<td style="text-align:right">1/40</td>
+</tr>
+</tbody>
+</table>
+<p>النسخ المعدلة مشتقة من التسجيلات نفسها، فلا تمثل 240 تسجيلًا مستقلًا. تجربة 8 kHz ليست محاكاة كاملة لمكالمة أو ضغط واتساب. الفلتر ليس فصل متحدثين أو عزل مصادر صوتية.</p>
+<h2>هل موديول الخصائص الصوتية يرفع الدقة؟</h2>
+<p>اختُبر على النسخ الأصلية، باستخدام عتبته الحالية 0.45:</p>
+<table>
+<thead>
+<tr>
+<th>التكوين</th>
+<th style="text-align:right">صحيح من 60</th>
+<th style="text-align:right">حقيقي اتصنف مزيف</th>
+<th style="text-align:right">مزيف فات الكشف</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>الخصائص الصوتية وحدها</td>
+<td style="text-align:right">21 — 35.0%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">39/40</td>
+</tr>
+<tr>
+<td>الخصائص الصوتية مع درجة XLS-R</td>
+<td style="text-align:right">56 — 93.3%</td>
+<td style="text-align:right">0/20</td>
+<td style="text-align:right">4/40</td>
+</tr>
+</tbody>
+</table>
+<p>النتيجة المجمعة تساوي XLS-R وحده هنا؛ لأن القواعد تستعين بدرجته. لا يوجد في هذه المجموعة دليل على زيادة الدقة بسبب موديول الخصائص الصوتية. لا ينبغي استخدام درجاته كنسب احتمالية معايرة أو إثبات أن الصوت طبيعي.</p>
+<h2>ما تم تجهيزه للتدريب</h2>
+<p>أضيف مسار تجريبي منفصل لتدريب طبقات التصنيف الخاصة بـXLS-R مع تجميد المرمّز الصوتي الكبير. يحفظ ملف رأس تصنيف مستقلًا، ولا يستبدل الموديل المستخدم في التطبيق.</p>
+<ul>
+<li>يلزم ملف بيانات مصرح باستخدامها، مع دليل التصنيف والمصدر واللغة وبصمة كل ملف.</li>
+<li>يتطلب فصل <code>train</code> و<code>validation</code> و<code>test</code>؛ وكل قسم يحتوي الحقيقي والمزيف.</li>
+<li>يمنع تكرار الملفات، وتسرب المتحدث أو الجملة الأصلية بين الأقسام.</li>
+<li>يرفض استخدام عينات عرض ASVspoof المحلية المحجوزة كتدريب.</li>
+<li>يقرأ WAV بصورة صارمة، ويرفض الصوت الصامت أو غير الصالح.</li>
+<li>يدعم اختياريًا ضوضاء 20 dB وخفض معدل العينات على التدريب فقط.</li>
+<li>يختار أفضل دورة من نتائج validation، ثم يقيس test مرة للنسخة المختارة ويقارنها بالأصل.</li>
+<li>لا ينشر النسخة تلقائيًا. حفظ رأس جديد ليس إثبات تحسن، ويحتاج قرارًا مبنيًا على بيانات اختبار مستقلة.</li>
+</ul>
+<p>حسب اختيار المستخدم، استخدمنا المتاح للتقييم وجهزنا التدريب. <strong>لم يُدرّب موديل الصوت الحقيقي</strong>؛ لا توجد حاليًا مجموعة تدريب محلية مستقلة وموثقة كافية. اختبار دورة التدريب يستخدم موديلًا صغيرًا وأصواتًا مصطنعة داخل اختبار برمجي فقط، ولا يمثل تدريب كاشف التزييف أو نتيجة دقة.</p>
+<h2>التشغيل</h2>
+<p>من مجلد <code>ai_service</code> وباستخدام بيئة المشروع:</p>
+<pre><code class="language-powershell">.\venv\Scripts\python.exe evaluate_voice_robustness.py --output ..\docs\evaluation\voice-robustness-new.json
+.\venv\Scripts\python.exe evaluate_voice_acoustics.py --neural-report ..\docs\evaluation\voice-robustness-new.json --output ..\docs\evaluation\voice-acoustics-new.json
+.\venv\Scripts\python.exe train_voice_head.py --manifest PATH_TO_MANIFEST --output NEW_EXPERIMENT_DIRECTORY --validate-only
+.\venv\Scripts\python.exe train_voice_head.py --manifest PATH_TO_MANIFEST --output NEW_EXPERIMENT_DIRECTORY --epochs 3 --augment
+</code></pre>
+<p>صيغة الملف: كائن JSON يحتوي <code>purpose: &quot;voice-training&quot;</code> ومصفوفة <code>samples</code>. كل عنصر يتطلب:</p>
+<p><code>id</code>, <code>path</code> (نسبيًا إلى الملف)، <code>sha256</code>, <code>split</code>, <code>label</code> (<code>bonafide</code> أو <code>spoof</code>)، <code>speaker_id</code>, <code>utterance_id</code>, <code>source</code>, <code>language</code>, <code>label_evidence</code>, <code>training_permitted: true</code>.</p>
+<p>في الاستنساخ، يجب أن يعكس <code>speaker_id</code> هوية المتحدث الأصلي/المستهدف؛ تغيير اسم ملف النسخة المزيفة لا يجعلها متحدثًا مستقلًا. تقسيم مولدات التزييف والمصادر واللغات يحتاج مراجعة تصميم البيانات أيضًا؛ فحص المعرفات وحده لا يثبت استقلالها.</p>
+<h2>الملفات والأدلة</h2>
+<p>نجح 14 اختبارًا آليًا، تشمل الاختبارات الجديدة واختبارات تعيين فئات الموديلات وتغطية نوافذ XLS-R. اختبار دورة التدريب شغّل التحسين والحفظ واستعادة الرأس وتقييم النسخة على موديل صغير، وتحقق أن المرمّز المجمد لم يتغير. لم تُختبر جلسة تدريب فعلية طويلة على XLS-R. تمت مطابقة بصمة أداة التقييم مع التقرير، والتحقق من ثبات تسعة ملفات تشغيل وربط صوت مسجلة قبل العمل.</p>
+<ul>
+<li><code>docs/evaluation/voice-robustness-2026-10-20.json</code>: جميع درجات الموديلين، بصمات الأوزان، زمن التنفيذ والملخص.</li>
+<li><code>docs/evaluation/voice-acoustics-2026-10-20.json</code>: نتائج مقارنة الخصائص الصوتية.</li>
+<li><code>ai_service/evaluate_voice_robustness.py</code> و<code>evaluate_voice_acoustics.py</code>: أدوات التقييم المنفصلة.</li>
+<li><code>ai_service/voice_training_data.py</code> و<code>train_voice_head.py</code>: فحص بيانات التدريب ومسار النسخة التجريبية.</li>
+<li><code>ai_service/tests/test_voice_experiments.py</code>: فحص القياسات والضوضاء وتسرب البيانات ودورة التدريب على بديل صغير.</li>
+</ul>
+<p>وثيقة ناشر XLS-R تصفه كموديل لتصنيف التزييف وتعرض مقاييس على ASVspoof؛ هذه ليست بديلًا لقياس المشروع المحلي: <a href="https://huggingface.co/Gustking/wav2vec2-large-xlsr-deepfake-audio-classification">بطاقة الموديل</a>.</p>
+<h2>القرار المبني على التجربة</h2>
+<p>الإبقاء على XLS-R الحالي، وعدم تفعيل الفلتر التجريبي أو دمج قواعد طبقة الصوت باعتبارها تحسين دقة مثبتًا. الأولوية التالية للبيانات العربية والمصرية، تسجيلات الهاتف والضغط والضوضاء، ومولدات غير موجودة في التدريب؛ ثم مقارنة تدريب الرأس المقترح بالأصل، وقياس الإنذارات الخاطئة والحالات الفائتة لكل فئة. اختبارات اليوم لا تبرر تعديل الأوزان أو العتبات في التطبيق.</p>
+</main></html>

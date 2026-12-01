@@ -1,0 +1,756 @@
+{
+  "threshold": 0.45,
+  "scope": "Clean demonstration clips only; no speaker-identity validation.",
+  "manifest_sha256": "cbddb56303e0aa5d5b06621ed21842a8505993224d75aa93ae4398a1a0440049",
+  "module_sha256": "f7bcca74dbf4681a7128007de2bdc00ca299d1279d68ed46cf9d4e3f39873eff",
+  "summary": {
+    "acoustic_only": {
+      "tp": 1,
+      "tn": 20,
+      "fp": 0,
+      "fn": 39,
+      "errors": 0,
+      "accuracy_on_success": 0.35,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.975,
+      "total": 60
+    },
+    "acoustic_with_xlsr": {
+      "tp": 36,
+      "tn": 20,
+      "fp": 0,
+      "fn": 4,
+      "errors": 0,
+      "accuracy_on_success": 0.9333333333333333,
+      "false_positive_rate": 0.0,
+      "miss_rate": 0.1,
+      "total": 60
+    }
+  },
+  "rows": {
+    "acoustic_only": [
+      {
+        "id": "asv-demo-00-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-00-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-00-A07",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-00-A10",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-00-A13",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-00-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-01-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-01-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-01-A08",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-01-A11",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-01-A14",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-01-A17",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-02-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-02-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.33
+      },
+      {
+        "id": "asv-demo-02-A09",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-02-A12",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-02-A15",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-02-A18",
+        "label": "spoof",
+        "success": true,
+        "score": 0.23
+      },
+      {
+        "id": "asv-demo-03-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-03-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.33
+      },
+      {
+        "id": "asv-demo-03-A10",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-03-A13",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-03-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-03-A19",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-04-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-04-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-04-A11",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-04-A14",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-04-A17",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-04-A07",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-05-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-05-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-05-A12",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-05-A15",
+        "label": "spoof",
+        "success": true,
+        "score": 0.33
+      },
+      {
+        "id": "asv-demo-05-A18",
+        "label": "spoof",
+        "success": true,
+        "score": 0.63
+      },
+      {
+        "id": "asv-demo-05-A08",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-06-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-06-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-06-A13",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-06-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-06-A19",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-06-A09",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-07-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-07-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-07-A14",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-07-A17",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-07-A07",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-07-A10",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-08-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-08-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-08-A15",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-08-A18",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-08-A08",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-08-A11",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-09-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-09-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-09-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-09-A19",
+        "label": "spoof",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-09-A09",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-09-A12",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      }
+    ],
+    "acoustic_with_xlsr": [
+      {
+        "id": "asv-demo-00-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-00-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-00-A07",
+        "label": "spoof",
+        "success": true,
+        "score": 0.926
+      },
+      {
+        "id": "asv-demo-00-A10",
+        "label": "spoof",
+        "success": true,
+        "score": 0.884
+      },
+      {
+        "id": "asv-demo-00-A13",
+        "label": "spoof",
+        "success": true,
+        "score": 0.917
+      },
+      {
+        "id": "asv-demo-00-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.89
+      },
+      {
+        "id": "asv-demo-01-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-01-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-01-A08",
+        "label": "spoof",
+        "success": true,
+        "score": 0.913
+      },
+      {
+        "id": "asv-demo-01-A11",
+        "label": "spoof",
+        "success": true,
+        "score": 0.907
+      },
+      {
+        "id": "asv-demo-01-A14",
+        "label": "spoof",
+        "success": true,
+        "score": 0.917
+      },
+      {
+        "id": "asv-demo-01-A17",
+        "label": "spoof",
+        "success": true,
+        "score": 0.906
+      },
+      {
+        "id": "asv-demo-02-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-02-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.33
+      },
+      {
+        "id": "asv-demo-02-A09",
+        "label": "spoof",
+        "success": true,
+        "score": 0.917
+      },
+      {
+        "id": "asv-demo-02-A12",
+        "label": "spoof",
+        "success": true,
+        "score": 0.849
+      },
+      {
+        "id": "asv-demo-02-A15",
+        "label": "spoof",
+        "success": true,
+        "score": 0.912
+      },
+      {
+        "id": "asv-demo-02-A18",
+        "label": "spoof",
+        "success": true,
+        "score": 0.91
+      },
+      {
+        "id": "asv-demo-03-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-03-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.33
+      },
+      {
+        "id": "asv-demo-03-A10",
+        "label": "spoof",
+        "success": true,
+        "score": 0.08
+      },
+      {
+        "id": "asv-demo-03-A13",
+        "label": "spoof",
+        "success": true,
+        "score": 0.914
+      },
+      {
+        "id": "asv-demo-03-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-03-A19",
+        "label": "spoof",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-04-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-04-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.04
+      },
+      {
+        "id": "asv-demo-04-A11",
+        "label": "spoof",
+        "success": true,
+        "score": 0.909
+      },
+      {
+        "id": "asv-demo-04-A14",
+        "label": "spoof",
+        "success": true,
+        "score": 0.91
+      },
+      {
+        "id": "asv-demo-04-A17",
+        "label": "spoof",
+        "success": true,
+        "score": 0.702
+      },
+      {
+        "id": "asv-demo-04-A07",
+        "label": "spoof",
+        "success": true,
+        "score": 0.898
+      },
+      {
+        "id": "asv-demo-05-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-05-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-05-A12",
+        "label": "spoof",
+        "success": true,
+        "score": 0.915
+      },
+      {
+        "id": "asv-demo-05-A15",
+        "label": "spoof",
+        "success": true,
+        "score": 0.912
+      },
+      {
+        "id": "asv-demo-05-A18",
+        "label": "spoof",
+        "success": true,
+        "score": 0.759
+      },
+      {
+        "id": "asv-demo-05-A08",
+        "label": "spoof",
+        "success": true,
+        "score": 0.916
+      },
+      {
+        "id": "asv-demo-06-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-06-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-06-A13",
+        "label": "spoof",
+        "success": true,
+        "score": 0.917
+      },
+      {
+        "id": "asv-demo-06-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.902
+      },
+      {
+        "id": "asv-demo-06-A19",
+        "label": "spoof",
+        "success": true,
+        "score": 0.746
+      },
+      {
+        "id": "asv-demo-06-A09",
+        "label": "spoof",
+        "success": true,
+        "score": 0.917
+      },
+      {
+        "id": "asv-demo-07-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-07-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-07-A14",
+        "label": "spoof",
+        "success": true,
+        "score": 0.911
+      },
+      {
+        "id": "asv-demo-07-A17",
+        "label": "spoof",
+        "success": true,
+        "score": 0.894
+      },
+      {
+        "id": "asv-demo-07-A07",
+        "label": "spoof",
+        "success": true,
+        "score": 0.925
+      },
+      {
+        "id": "asv-demo-07-A10",
+        "label": "spoof",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-08-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-08-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-08-A15",
+        "label": "spoof",
+        "success": true,
+        "score": 0.916
+      },
+      {
+        "id": "asv-demo-08-A18",
+        "label": "spoof",
+        "success": true,
+        "score": 0.909
+      },
+      {
+        "id": "asv-demo-08-A08",
+        "label": "spoof",
+        "success": true,
+        "score": 0.906
+      },
+      {
+        "id": "asv-demo-08-A11",
+        "label": "spoof",
+        "success": true,
+        "score": 0.919
+      },
+      {
+        "id": "asv-demo-09-target",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-09-source",
+        "label": "bonafide",
+        "success": true,
+        "score": 0.05
+      },
+      {
+        "id": "asv-demo-09-A16",
+        "label": "spoof",
+        "success": true,
+        "score": 0.565
+      },
+      {
+        "id": "asv-demo-09-A19",
+        "label": "spoof",
+        "success": true,
+        "score": 0.912
+      },
+      {
+        "id": "asv-demo-09-A09",
+        "label": "spoof",
+        "success": true,
+        "score": 0.917
+      },
+      {
+        "id": "asv-demo-09-A12",
+        "label": "spoof",
+        "success": true,
+        "score": 0.719
+      }
+    ]
+  }
+}

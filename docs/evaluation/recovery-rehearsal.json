@@ -1,0 +1,19 @@
+{
+  "source_recovered_directory": ".gateway-runtime\\delivery-rehearsal\\recovered-source-154504",
+  "database_scope": "two fresh disposable databases",
+  "checks": {
+    "source_api_started": true,
+    "fresh_seed_and_login": true,
+    "secret_blocked_before_provider": true,
+    "pii_redacted_before_provider": true,
+    "inspection_failure_stops_forwarding": true,
+    "tamper_rejected_before_restore": true,
+    "encrypted_native_snapshot_restored": true
+  },
+  "collections": 18,
+  "documents": 24,
+  "backup": ".gateway-runtime\\delivery-rehearsal\\synthetic-b70bce087345c71c.easpnative",
+  "backup_sha256": "19ed39a5d4acc0aec3c1e4be3a01e635a790ae40026dd6a6777fb45c7d9d5fd5",
+  "scope": "Recovered source with fresh locked Node dependencies; shared prepared inspection environment. Deterministic local provider tests delivery. Native BSON/JSON snapshot, not the Docker mongodump backup format or a clean-machine installation.",
+  "status": "passed"
+}

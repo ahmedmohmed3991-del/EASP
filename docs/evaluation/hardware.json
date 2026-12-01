@@ -1,0 +1,16 @@
+{
+  "Cpu": {
+    "Name": "12th Gen Intel(R) Core(TM) i5-12450H",
+    "NumberOfCores": 8,
+    "NumberOfLogicalProcessors": 12
+  },
+  "Memory": {
+    "TotalPhysicalMemory": 16890519552
+  },
+  "InspectionProcessAfterLoad": {
+    "ProcessName": "python",
+    "WorkingSet64": 395239424,
+    "PeakWorkingSet64": 1170300928
+  },
+  "Scope": "Point-in-time after load check; peak is process lifetime, not isolated benchmark peak"
+}

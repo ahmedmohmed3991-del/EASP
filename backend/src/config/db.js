@@ -21,7 +21,7 @@ async function connectDB() {
     await mongoose.connect(env.MONGO_URI, {
       serverSelectionTimeoutMS: 5000
     });
-    console.log(`[MongoDB] Connected: ${env.MONGO_URI}`);
+    console.log('[MongoDB] Connected');
   } catch (err) {
     console.error(`[MongoDB] Connection failed: ${err.message}`);
   } finally {

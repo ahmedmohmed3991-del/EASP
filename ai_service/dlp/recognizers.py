@@ -7,7 +7,37 @@ Comprehensive regex-based and structured pattern recognizers for:
 """
 
 import re
+from datetime import date
 from typing import List, Dict, Any
+
+# One code point per digit: retain exact offsets in the original Unicode text.
+DIGIT_TRANSLATION = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+ARABIC_WORD = r'[\u0621-\u063A\u0641-\u064A][\u0621-\u063A\u0641-\u064A\u064B-\u065F\u0670\u0640]*'
+
+
+def egyptian_mobile_valid(value: str) -> bool:
+    digits = re.sub(r'\D', '', value.translate(DIGIT_TRANSLATION))
+    if digits.startswith('0020'):
+        digits = digits[4:]
+    elif digits.startswith('20'):
+        digits = digits[2:]
+    elif digits.startswith('0'):
+        digits = digits[1:]
+    return len(digits) == 10 and digits[:2] in {'10', '11', '12', '15'}
+
+
+def egyptian_id_candidate(value: str) -> bool:
+    """Structural privacy candidate, not proof of a valid or issued identity."""
+    digits = re.sub(r'\D', '', value.translate(DIGIT_TRANSLATION))
+    if len(digits) != 14 or digits[0] not in '23':
+        return False
+    if digits[7:9] not in {'01', '02', '03', '04', '11', '12', '13', '14', '15', '16', '17', '18', '19', '21', '22', '23', '24', '25', '26', '27', '28', '29', '31', '32', '33', '34', '35', '88'}:
+        return False
+    try:
+        born = date((1900 if digits[0] == '2' else 2000) + int(digits[1:3]), int(digits[3:5]), int(digits[5:7]))
+        return born <= date.today() and digits[9:13] != '0000'
+    except ValueError:
+        return False
 
 
 def luhn_checksum_valid(number_str: str) -> bool:
@@ -24,6 +54,15 @@ def luhn_checksum_valid(number_str: str) -> bool:
         else:
             checksum += d
     return checksum % 10 == 0
+
+
+def iban_valid(value: str) -> bool:
+    compact = re.sub(r"\s", "", value).upper()
+    if not 15 <= len(compact) <= 34:
+        return False
+    rearranged = compact[4:] + compact[:4]
+    numeric = "".join(str(ord(c) - 55) if c.isalpha() else c for c in rearranged)
+    return numeric.isdigit() and int(numeric) % 97 == 1
 
 
 RECOGNIZER_PATTERNS = [
@@ -59,7 +98,7 @@ RECOGNIZER_PATTERNS = [
     {
         "type": "PRIVATE_KEY_HEADER",
         "category": "CREDENTIAL",
-        "regex": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+        "regex": re.compile(r"-----BEGIN (?P<kind>(?:RSA |EC |OPENSSH |ENCRYPTED )?PRIVATE KEY)-----[\s\S]*?(?:-----END (?P=kind)-----|\Z)"),
         "score": 1.00,
         "severity": "CRITICAL"
     },
@@ -68,7 +107,7 @@ RECOGNIZER_PATTERNS = [
     {
         "type": "CREDIT_CARD",
         "category": "FINANCIAL",
-        "regex": re.compile(r"\b(?:4[0-9]{12}(?:[0-9]{3})?|5[1-5][0-9]{14}|3[47][0-9]{13}|3(?:0[0-5]|[68][0-9])[0-9]{11}|6(?:011|5[0-9]{2})[0-9]{12})\b"),
+        "regex": re.compile(r"(?<!\d)(?:[0-9][ -]?){12,18}[0-9](?![ -]?\d)"),
         "score": 0.90,
         "severity": "HIGH",
         "validator": luhn_checksum_valid
@@ -76,9 +115,10 @@ RECOGNIZER_PATTERNS = [
     {
         "type": "IBAN_CODE",
         "category": "FINANCIAL",
-        "regex": re.compile(r"\b[A-Z]{2}[0-9]{2}[A-Z0-9]{4}[0-9]{7}([A-Z0-9]?){0,16}\b"),
+        "regex": re.compile(r"\b[A-Z]{2}[0-9]{2}[A-Z0-9]{11,30}\b"),
         "score": 0.88,
-        "severity": "HIGH"
+        "severity": "HIGH",
+        "validator": iban_valid
     },
 
     # 3. Personal Identifiable Information (PII)
@@ -112,6 +152,86 @@ RECOGNIZER_PATTERNS = [
     }
 ]
 
+# Context-bound assignments; do not treat the standalone word 'password' as a secret.
+RECOGNIZER_PATTERNS.append({
+    "type": "PASSWORD_ASSIGNMENT", "category": "CREDENTIAL", "severity": "CRITICAL", "score": 0.95,
+    "regex": re.compile(r'''(?i)\b(?:password|passwd|pwd|api[_-]?key|client[_-]?secret|secret[_-]?key)\s*[:=]\s*(?:"[^"\r\n]{4,}"|'[^'\r\n]{4,}'|[^\s,;]{4,})''')
+})
+
+# Explicit credential fields and Arabic possessive/code contexts. Keep the value
+# span separate and avoid treating discussion of passwords as an actual secret.
+RECOGNIZER_PATTERNS.extend([
+    {'type': 'JWT_TOKEN', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95,
+     # Privacy candidate only: this does not validate JSON, signatures or issuance.
+     'regex': re.compile(r'(?<![A-Za-z0-9_.-])eyJ[A-Za-z0-9_-]{8,}\.eyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{16,}(?![A-Za-z0-9_-])')},
+    {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
+     'regex': re.compile(r'''(?i)(?<!\w)(?:access[_ -]?token|refresh[_ -]?token|otp|pin|verification[_ -]?code)[ \t]*[:=：][ \t]*(?P<value>[A-Za-z0-9_./+*=-]{4,})(?!\w)''')},
+    {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
+     'regex': re.compile(r'''(?<!\w)(?:كلمة[ \t]+(?:المرور|السر))[ \t]+(?:حقي|الخاصة[ \t]+بي|هي)[ \t]+(?P<value>[A-Za-z0-9_./+*=-]{4,})(?!\w)''')},
+    {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
+     'regex': re.compile(r'''(?<!\w)(?:(?:رمز|كود)[ \t]+(?:التحقق|الدخول)|(?:الرمز|الرقم)[ \t]+السري|دخلت[ \t]+الرمز|طالب[ \t]+رمز)(?:[ \t]*[:=：][ \t]*|[ \t]+(?:هو[ \t]+)?)(?P<value>[0-9]{4,8})(?![\w])''')}
+])
+
+# Context is required for names and national IDs: these are privacy candidates,
+# not identity verification or general Arabic named-entity recognition.
+RECOGNIZER_PATTERNS.extend([
+    {
+        'type': 'ARABIC_PERSON_NAME', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.80,
+        'group': 'value',
+        'regex': re.compile(
+            rf'''(?i)(?<!\w)(?:الاسم(?:[ \t]+(?:الكامل|بالكامل))?|اسم[ \t]+(?:العميل|الموظف|المريض)|full[ \t]+name|customer[ \t]+name|my[ \t]+name[ \t]+is)(?:[ \t]*[:=：][ \t]*|[ \t]+)["']?(?P<value>{ARABIC_WORD}(?:[ \t]+{ARABIC_WORD}){{1,5}})(?=[ \t]*(?:["',،;؛.\r\n]|$))'''
+        )
+    },
+    {
+        'type': 'EGYPT_NATIONAL_ID', 'category': 'PII', 'severity': 'HIGH', 'score': 0.92,
+        'group': 'value',
+        'regex': re.compile(
+            r'(?i)(?<!\w)(?:الرقم[ \t]+القومي|رقم[ \t]+قومي|(?:egyptian[ \t]+)?national[ \t]+id(?:[ \t]+number)?)(?:[ \t]*[:=：][ \t]*|[ \t]+)(?P<value>[0-9](?:[ -]?[0-9]){13})(?![ -]?[0-9])'
+        )
+    },
+    {
+        'type': 'EGYPT_MOBILE_NUMBER', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.90,
+        'regex': re.compile(r'(?<![\w+])(?:\+20[ -]?|0020[ -]?|0)1[0125](?:[ -]?[0-9]){8}(?![ -]?[0-9])'),
+        'validator': egyptian_mobile_valid
+    },
+    {
+        'type': 'PASSWORD_ASSIGNMENT', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95,
+        'regex': re.compile(r'''(?<!\w)(?:كلمة[ \t]+المرور|كلمة[ \t]+السر|مفتاح[ \t]+(?:API|الواجهة))[ \t]*[:=：][ \t]*(?:"[^"\r\n]{4,}"|'[^'\r\n]{4,}'|[^\s,;،]{4,})''', re.IGNORECASE)
+    }
+])
+
+
+RECOGNIZER_PATTERNS.append({
+    'type': 'ARABIC_ADDRESS', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.85, 'group': 'value',
+    'regex': re.compile(r'(?:(?:يسكن|يقيم)[ \t]+في|عنوانه|عنوانها|عنواني|العنوان)[ \t]*[:：=]?[ \t]*(?P<value>[0-9٠-٩۰-۹]{1,5}[ \t]+(?:شارع|ش\.)[ \t]+[\u0621-\u064a]+(?:[ \t]+[\u0621-\u064a]+){0,5})')
+})
+
+
+RECOGNIZER_PATTERNS.extend([
+    {'type': 'EGYPT_NATIONAL_ID', 'category': 'PII', 'severity': 'HIGH', 'score': 0.88,
+     'regex': re.compile(r'(?<![\w])(?:[23][0-9]{13})(?![\w])'), 'validator': egyptian_id_candidate},
+    {'type': 'ARABIZI_PERSON_NAME', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.80, 'group': 'value',
+     'regex': re.compile(r"(?i)(?<!\w)(?:esmi|esmy|esm[ \t]+el[ \t]*(?:3ameel|3amil|mowazaf))[ \t]*[:=][ \t]*(?P<value>[a-z][a-z23789']{1,25}(?:[ \t]+[a-z][a-z23789']{1,25}){1,4})(?=[ \t]*(?:[,;.\r\n]|$))")},
+    {'type': 'ARABIZI_ADDRESS', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.82, 'group': 'value',
+     'regex': re.compile(r'(?i)(?<!\w)(?:3enwani|3enwany|el[ \t]*3enwan|address)[ \t]*[:=][ \t]*(?P<value>[0-9]{1,5}[ \t]+(?:share3|shari3|sh\.|street)[ \t]+[a-z0-9]+(?:[ \t]+[a-z0-9]+){0,5})(?=[ \t]*(?:[,;.\r\n]|$))')},
+    {'type': 'PASSWORD_ASSIGNMENT', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95,
+     'regex': re.compile(r'(?i)(?<!\w)(?:el[ \t]*password|el[ \t]*pass|kelmet[ \t]+el[ \t]*ser)[ \t]*[:=][ \t]*[^\s,;]{4,}')}
+])
+
+# Explicit Arabic password labels without punctuation are common in support
+# messages. Require a digit/symbol in an ASCII value so ordinary discussion
+# such as "كلمة المرور مهمة" is not treated as a disclosed credential.
+RECOGNIZER_PATTERNS.extend([
+    {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95,
+     'group': 'value',
+     'regex': re.compile(r'(?<!\w)كلم[ةه][ \t]+(?:المرور|السر)[ \t]*(?P<value>(?=[A-Za-z0-9_./+*!@#$%=-]*[0-9_./+*!@#$%=-])[A-Za-z0-9_./+*!@#$%=-]{4,})(?![\w])')},
+    {'type': 'DATABASE_CONNECTION', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.98,
+     'regex': re.compile(r'''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|mssql|sqlserver)://[^\s/@:]+:[^\s/@]+@[^\s<>"']+''')},
+    {'type': 'DATABASE_CONNECTION', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.98,
+     'regex': re.compile(r'(?i)(?<!\w)(?:server|data source|host)[ \t]*=[ \t]*[^;\r\n]{1,255};(?:[ \t]*(?:database|initial catalog|user id|uid|username|port|password|pwd|ssl mode|encrypt|trustservercertificate)[ \t]*=[^;\r\n]{0,256};?){1,12}'),
+     'validator': lambda value: bool(re.search(r'(?i)(?:^|;)[ \t]*(?:password|pwd)[ \t]*=[ \t]*[^;\s]', value))}
+])
+
 
 def scan_patterns(text: str) -> List[Dict[str, Any]]:
     """
@@ -122,19 +242,22 @@ def scan_patterns(text: str) -> List[Dict[str, Any]]:
     if not text:
         return matches
 
+    normalized = text.translate(DIGIT_TRANSLATION)
     for pattern_def in RECOGNIZER_PATTERNS:
-        for match in pattern_def["regex"].finditer(text):
-            span_text = match.group(0)
+        for match in pattern_def["regex"].finditer(normalized):
+            group = pattern_def.get('group', 0)
+            start, end = match.span(group)
+            span_text = text[start:end]
 
             # Run validator if specified
-            if "validator" in pattern_def and not pattern_def["validator"](span_text):
+            if "validator" in pattern_def and not pattern_def["validator"](span_text.translate(DIGIT_TRANSLATION)):
                 continue
 
             matches.append({
                 "entity_type": pattern_def["type"],
                 "category": pattern_def["category"],
-                "start": match.start(),
-                "end": match.end(),
+                "start": start,
+                "end": end,
                 "text": span_text,
                 "confidence": pattern_def["score"],
                 "severity": pattern_def["severity"]

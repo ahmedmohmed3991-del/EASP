@@ -1,0 +1,207 @@
+
+> easp-backend@0.1.0 test
+> node tests/security.test.js && node --test tests/regressions.test.js tests/gateway.test.js tests/governance.test.js tests/confidential.test.js tests/endpoints.test.js tests/features.test.js tests/upgrades.test.js tests/production.test.js tests/conversationNames.test.js tests/dlpTransport.test.js tests/securityExpert.test.js
+
+=== Running Security Headers & CORS Allow-List Validation Tests ===
+
+Test server running at http://127.0.0.1:58383
+
+[PASS] parseAllowedOrigins: correctly parses comma-separated origins
+[PASS] parseAllowedOrigins: handles empty or invalid strings safely
+[REQ] 2026-10-23T00:17:19.784Z | GET / | Status: 200 | Duration: 4ms | IP: ::ffff:127.0.0.1 | [ANONYMOUS]
+[PASS] Helmet: Root endpoint (GET /) includes all security headers
+[REQ] 2026-10-23T00:17:19.790Z | GET /health | Status: 200 | Duration: 0ms | IP: ::ffff:127.0.0.1 | [ANONYMOUS]
+[PASS] Helmet: Health route (GET /health) includes security headers
+[REQ] 2026-10-23T00:17:19.792Z | GET / | Status: 200 | Duration: 1ms | IP: ::ffff:127.0.0.1 | [ANONYMOUS]
+[PASS] CORS: Configured origin (http://localhost:5173) is accepted with credentials
+[REQ] 2026-10-23T00:17:19.793Z | GET / | Status: 200 | Duration: 0ms | IP: ::ffff:127.0.0.1 | [ANONYMOUS]
+[PASS] CORS: Configured origin (http://localhost:3000) is accepted with credentials
+[REQ] 2026-10-23T00:17:19.794Z | GET / | Status: 200 | Duration: 0ms | IP: ::ffff:127.0.0.1 | [ANONYMOUS]
+[PASS] CORS: Requests without Origin header are permitted
+[PASS] CORS: Unauthorized origin (http://malicious-attacker.com) is rejected with 403
+[PASS] CORS: Preflight OPTIONS request for allowed origin returns 204 with allowed methods/headers
+[PASS] CORS: Preflight OPTIONS request for unauthorized origin is rejected with 403
+
+=== Test Results: 10/10 tests passed ===
+✔ confidential phrases match normalized whole tokens without retaining originals (4.3707ms)
+✔ document fingerprints match copied excerpts but not unrelated or short text (1.1569ms)
+✔ Arabic references preserve code-point positions with preceding emoji (16.5793ms)
+✔ invalid or excessively large reference inputs are rejected (3.6322ms)
+[REQ] 2026-10-23T00:17:21.139Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 200 | Duration: 22ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ renaming is owner-scoped, expiry-scoped and stores an authenticated encrypted name (91.8609ms)
+[REQ] 2026-10-23T00:17:21.186Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.220Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.228Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.255Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 400 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.295Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 400 | Duration: 9ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.311Z | PATCH /api/v1/conversations/507f1f77bcf86cd799439012 | Status: 404 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ renaming rejects invalid input and unavailable conversations (138.772ms)
+[REQ] 2026-10-23T00:17:21.318Z | GET /api/v1/conversations | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.331Z | GET /api/v1/conversations | Status: 200 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.337Z | GET /api/v1/conversations | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ search finds renamed conversations and preserves old automatic titles (26.143ms)
+✔ DLP failures retain only fixed diagnoses and discard upstream content (2.4928ms)
+✔ malformed successful responses fail closed; valid responses retain data (0.6898ms)
+✔ classification respects reference/credential priority and cannot downgrade them (2.1601ms)
+[REQ] 2026-10-23T00:17:21.184Z | POST /api/v1/endpoints/heartbeat | Status: 401 | Duration: 33ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.215Z | POST /api/v1/endpoints/scan | Status: 401 | Duration: 16ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.222Z | POST /api/v1/endpoints/heartbeat | Status: 401 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ revoked devices and disabled owners cannot heartbeat or scan (118.5323ms)
+[REQ] 2026-10-23T00:17:21.228Z | GET /api/v1/endpoints/devices | Status: 401 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.242Z | POST /api/v1/endpoints/devices | Status: 403 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ device credentials cannot read SOC APIs and employees cannot enroll devices (18.9892ms)
+[REQ] 2026-10-23T00:17:21.251Z | POST /api/v1/endpoints/claim | Status: 201 | Duration: 2ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.253Z | POST /api/v1/endpoints/claim | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ single-use enrollment refuses a competing or repeated claim (29.4563ms)
+[REQ] 2026-10-23T00:17:21.284Z | POST /api/v1/endpoints/scan | Status: 200 | Duration: 7ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.299Z | POST /api/v1/endpoints/scan | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.318Z | POST /api/v1/endpoints/scan | Status: 409 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ scan retries are idempotent, changed bytes are rejected and fingerprints are withheld (47.0273ms)
+✔ confidential endpoint inspection logs metadata only and persistence outages withhold verdicts (2.9897ms)
+✔ TOTP matches RFC 6238 SHA1 vectors including counters beyond 2038 (3.4668ms)
+✔ OTP accepts bounded clock skew and refuses reuse and malformed codes (1.3918ms)
+✔ encrypted values are authenticated, randomized and bound to their account/context (1.9069ms)
+✔ injection signals cover Arabic, Unicode hiding and role spoofing without returning raw matches (3.5955ms)
+✔ encrypted storage rejects truncated authentication tags (11.4826ms)
+✔ decorative Arabic and invisible characters cannot hide known injection commands (0.4104ms)
+✔ evaluation excludes unavailable measurements and reports misses and false alarms (0.5314ms)
+✔ educational mentions of an override phrase do not block a standalone explanation (0.3086ms)
+✔ educational wording cannot exempt commands or additional attack content (0.4549ms)
+✔ incident exports omit free-text secrets and escape HTML while preserving chain status (2.6971ms)
+✔ classified DLP failures block delivery and withhold uninspected replies (17.3424ms)
+✔ confidential input, output and reference outages prevent release (14.2968ms)
+✔ website inspection applies external policy without model calls or original retention (1.8876ms)
+✔ document preview redacts without calling provider or retaining token originals (3.3402ms)
+✔ document preview still blocks credentials and opens an incident (1.435ms)
+✔ actual delivered payload and persisted activity omit matched plaintext (1.1961ms)
+✔ credentials, BLOCK and ESCALATE never reach the provider (1.5986ms)
+✔ obfuscated Arabic injection stops before inspection or model delivery (6.8482ms)
+✔ failed incident persistence prevents delivery and does not expose sensitive errors (1.6832ms)
+✔ gateway policy blocks open one case without duplicating the policy engine case (2.1187ms)
+✔ scanner, token persistence and audit outages fail closed before delivery (4.5411ms)
+✔ unsafe and unscanned provider output is never released (1.9059ms)
+✔ provider errors never expose a provider payload or key (0.5749ms)
+✔ redaction validation handles Unicode offsets and rejects untransformed content (0.3224ms)
+[REQ] 2026-10-23T00:17:21.248Z | POST /api/v1/gateway/voice/transcribe | Status: 401 | Duration: 25ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.277Z | POST /api/v1/gateway/voice/transcribe | Status: 400 | Duration: 12ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.309Z | POST /api/v1/gateway/voice/transcribe | Status: 200 | Duration: 6ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.320Z | POST /api/v1/gateway/voice/transcribe | Status: 503 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ voice drafts require authentication and bounded WAV, never deliver, and erase upload buffers (177.9275ms)
+[REQ] 2026-10-23T00:17:21.337Z | POST /api/v1/gateway/chat/preview | Status: 401 | Duration: 12ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.347Z | POST /api/v1/gateway/chat | Status: 400 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.353Z | POST /api/v1/gateway/chat/preview | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.363Z | POST /api/v1/gateway/browser/preview | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.374Z | POST /api/v1/gateway/chat | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ chat and extension previews require authentication, never deliver, and cannot authorize later sends (53.5637ms)
+✔ response style accepts only fixed instructions and does not replace security rules (1.4701ms)
+[REQ] 2026-10-23T00:17:21.383Z | POST /api/v1/gateway/documents/scan | Status: 401 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.396Z | POST /api/v1/gateway/documents/scan | Status: 400 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.417Z | POST /api/v1/gateway/documents/scan | Status: 400 | Duration: 8ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.424Z | POST /api/v1/gateway/documents/chat | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.433Z | POST /api/v1/gateway/documents/scan | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.443Z | POST /api/v1/gateway/documents/chat | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.450Z | POST /api/v1/gateway/documents/chat | Status: 422 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ authenticated document upload validates input, rescans for delivery and fails closed on extraction (74.3586ms)
+[REQ] 2026-10-23T00:17:21.463Z | POST /api/v1/gateway/browser/chat | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ browser submissions use the same protection and mark activity with their source (17.1209ms)
+[REQ] 2026-10-23T00:17:21.470Z | GET /api/v1/gateway/events | Status: 401 | Duration: 0ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.475Z | GET /api/v1/gateway/events | Status: 403 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.482Z | GET /api/v1/gateway/events | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.484Z | GET /api/v1/gateway/events | Status: 200 | Duration: 0ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ live activity is restricted to analysts and administrators using database roles (16.5361ms)
+✔ only fixed server-side HTTPS or local endpoints can receive requests (1.2968ms)
+[REQ] 2026-10-23T00:17:21.497Z | PATCH /api/v1/incidents/GW-test-case | Status: 401 | Duration: 0ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.503Z | PATCH /api/v1/incidents/GW-test-case | Status: 403 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.511Z | PATCH /api/v1/incidents/GW-test-case | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.514Z | PATCH /api/v1/incidents/GW-test-case | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.531Z | PATCH /api/v1/incidents/GW-test-case | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.537Z | PATCH /api/v1/incidents/GW-test-case | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.544Z | PATCH /api/v1/incidents/GW-test-case | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.559Z | PATCH /api/v1/incidents/GW-test-case | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.566Z | PATCH /api/v1/incidents/GW-test-case | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.573Z | PATCH /api/v1/incidents/GW-test-case | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.579Z | PATCH /api/v1/incidents/GW-test-case | Status: 200 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.582Z | PATCH /api/v1/incidents/GW-test-case | Status: 200 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.594Z | PATCH /api/v1/incidents/GW-test-case | Status: 409 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.600Z | PATCH /api/v1/incidents/GW-test-case | Status: 409 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.607Z | PATCH /api/v1/incidents/GW-test-case | Status: 200 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ analysts can claim, investigate, dismiss and reopen cases with validated updates (121.2273ms)
+✔ real provider transport receives only the protected payload (15.4645ms)
+✔ policy scopes match role, channel, destination, entity and ordered priority (3.248ms)
+✔ credentials cannot be allowed and disabled or unmatched rules fail closed (0.2998ms)
+✔ invalid policy ranges and unknown enforcement fields are rejected (0.5553ms)
+✔ repeated attempt alerts deduplicate requests and exclude dismissed or expired incidents (0.5285ms)
+[REQ] 2026-10-23T00:17:21.167Z | PUT /api/v1/governance/settings | Status: 403 | Duration: 30ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.214Z | POST /api/v1/governance/invites | Status: 403 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ employee cannot edit settings or create invitations even with an administrator JWT claim (119.4597ms)
+[REQ] 2026-10-23T00:17:21.239Z | POST /api/v1/governance/invites/accept | Status: 400 | Duration: 5ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ invitation role escalation is rejected before any token claim (59.9347ms)
+[REQ] 2026-10-23T00:17:21.283Z | POST /api/v1/governance/invites/accept | Status: 201 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.285Z | POST /api/v1/governance/invites/accept | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ invitation is consumed once and creates only its stored role after audit (11.2323ms)
+[REQ] 2026-10-23T00:17:21.291Z | POST /api/v1/governance/invites/accept | Status: 503 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ failed invitation audit never activates the account (4.6898ms)
+[REQ] 2026-10-23T00:17:21.321Z | PUT /api/v1/governance/settings | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.337Z | PUT /api/v1/governance/settings | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.346Z | PUT /api/v1/governance/settings | Status: 400 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.352Z | PUT /api/v1/governance/settings | Status: 503 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ retention bounds, domain overlap and audit outage stop settings mutations (60.8906ms)
+✔ production preflight blocks placeholders, reused keys and mutable images without exposing values (3.5801ms)
+✔ token issuance is unique even within one second and refresh tokens carry a purpose (5.6315ms)
+✔ refresh token rotation rejects replay and simultaneous reuse (5.3212ms)
+[REQ] 2026-10-23T00:17:21.211Z | POST /api/v1/auth/logout | Status: 200 | Duration: 12ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.253Z | GET /api/v1/auth/me | Status: 401 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ logout revokes captured tokens and remains available after MFA step-up expires (89.8653ms)
+✔ development binds to loopback while production and explicit container bindings remain available (395.0416ms)
+✔ authentication failures never return database exception details (0.7261ms)
+[REQ] 2026-10-23T00:17:21.351Z | POST /api/v1/auth/register | Status: 201 | Duration: 48ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ public registration cannot choose administrator (92.491ms)
+[REQ] 2026-10-23T00:17:21.370Z | POST /api/v1/auth/login | Status: 400 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ malformed credentials return 400 (8.3454ms)
+[REQ] 2026-10-23T00:17:21.383Z | POST /api/v1/security/scan-prompt | Status: 401 | Duration: 4ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ disabled accounts cannot use existing access tokens (12.5793ms)
+[REQ] 2026-10-23T00:17:21.390Z | POST /api/v1/security/scan-prompt | Status: 503 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ DLP outage stops processing without returning plaintext (6.6188ms)
+✔ DLP findings cannot downgrade BLOCK or ESCALATE (1.5613ms)
+✔ missing policies block; explicit redaction overrides ALLOW (0.7141ms)
+[REQ] 2026-10-23T00:17:21.401Z | POST /api/v1/security/scan-prompt | Status: 200 | Duration: 4ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ BLOCK takes precedence over required redaction (8.0994ms)
+✔ concurrent audit appends form one verifiable chain (3.7226ms)
+[REQ] 2026-10-23T00:17:21.410Z | POST /api/v1/security/scan-prompt | Status: 503 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ missing AI results cannot be successful, and output removes matched plaintext (6.7288ms)
+✔ legacy audit hashes verify; v2 detects identity/details tampering and retries competing append (1.9078ms)
+[REQ] 2026-10-23T00:17:21.420Z | POST /api/v1/auth/refresh | Status: 401 | Duration: 2ms | IP: 127.0.0.1 | [ANONYMOUS]
+[REQ] 2026-10-23T00:17:21.429Z | POST /api/v1/auth/refresh | Status: 401 | Duration: 1ms | IP: 127.0.0.1 | [ANONYMOUS]
+✔ expired refresh tokens and inactive refresh accounts are rejected (15.6487ms)
+[REQ] 2026-10-23T00:17:21.436Z | POST /api/v1/security/scan-prompt | Status: 503 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[scan-prompt error] Error
+[REQ] 2026-10-23T00:17:21.449Z | POST /api/v1/security/scan-prompt | Status: 500 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ prompt mapping writes finish sequentially before classification and stop on failure (19.2716ms)
+[REQ] 2026-10-23T00:17:21.230Z | POST /api/v1/mfa/verify | Status: 409 | Duration: 56ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ MFA verification cannot revive a session revoked after OTP consumption (110.9293ms)
+[REQ] 2026-10-23T00:17:21.274Z | POST /api/v1/mfa/disable | Status: 409 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ MFA disabling refuses an account revoked while its audit event is recorded (35.9269ms)
+[REQ] 2026-10-23T00:17:21.284Z | POST /api/v1/mfa/verify | Status: 409 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ MFA token persistence refuses revocation after the final account read (9.3048ms)
+[REQ] 2026-10-23T00:17:21.292Z | POST /api/v1/mfa/verify | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.305Z | POST /api/v1/mfa/verify | Status: 403 | Duration: 9ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.331Z | POST /api/v1/mfa/disable | Status: 200 | Duration: 4ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ unchanged MFA sessions can verify and disable, and consumed OTPs stay single-use (47.3394ms)
+[REQ] 2026-10-23T00:17:21.339Z | POST /api/v1/mfa/setup | Status: 200 | Duration: 2ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.348Z | POST /api/v1/mfa/enable | Status: 200 | Duration: 3ms | IP: 127.0.0.1 | [AUTHENTICATED]
+[REQ] 2026-10-23T00:17:21.353Z | POST /api/v1/mfa/verify | Status: 401 | Duration: 1ms | IP: 127.0.0.1 | [AUTHENTICATED]
+✔ MFA setup and activation still issue recovery codes and revoke the prior session (20.9803ms)
+✔ inspection evidence distinguishes pre-DLP blocks and excludes original content (12.6709ms)
+✔ context uses only complete protected pairs and respects the size and turn budget (0.457ms)
+✔ evaluation comparison rejects different fixtures and partial measurements (0.4447ms)
+✔ PDF masks reject invalid coordinates and never permit out-of-page rectangles (0.3565ms)
+✔ webhook routing rejects loopback/private/reserved addresses and payloads omit raw data (12.3106ms)
+✔ similarity is normalized, bounded and keeps the strongest window match (0.5741ms)
+ℹ tests 86
+ℹ suites 0
+ℹ pass 86
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1812.6137

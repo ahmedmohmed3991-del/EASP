@@ -87,14 +87,37 @@ class AudioProcessor:
             except Exception:
                 return np.zeros(self.target_sr * 2, dtype=np.float32)
 
-    def trim_silence(self, audio: np.ndarray, threshold: float = 0.01) -> np.ndarray:
-        """Removes leading and trailing silence below amplitude threshold."""
-        if len(audio) == 0:
+    def trim_silence(self, audio: np.ndarray, top_db: float = 35.0) -> np.ndarray:
+        """Removes leading and trailing silence with safety margin padding.
+        Uses 35dB top threshold with padding to avoid truncating consonant onsets or word endings.
+        """
+        if audio is None or len(audio) == 0:
             return audio
-        non_silent = np.where(np.abs(audio) > threshold)[0]
-        if len(non_silent) == 0:
+        frame_length = 2048
+        hop_length = 512
+        if len(audio) <= frame_length:
             return audio
-        return audio[non_silent[0]:non_silent[-1] + 1]
+        pad_len = frame_length // 2
+        padded = np.pad(audio, (pad_len, pad_len), mode='reflect')
+        num_frames = 1 + (len(padded) - frame_length) // hop_length
+        frames = np.lib.stride_tricks.as_strided(
+            padded,
+            shape=(num_frames, frame_length),
+            strides=(padded.strides[0] * hop_length, padded.strides[0])
+        )
+        rms = np.sqrt(np.mean(frames ** 2, axis=1) + 1e-12)
+        ref = np.max(rms) + 1e-12
+        db = 20.0 * np.log10(rms / ref + 1e-12)
+        non_silent = np.where(db > -top_db)[0]
+        if len(non_silent) > 0:
+            # 250ms (8 frames) safety padding on both ends
+            start_frame = max(0, non_silent[0] - 8)
+            end_frame = min(num_frames, non_silent[-1] + 9)
+            start = max(0, start_frame * hop_length)
+            end = min(len(audio), end_frame * hop_length)
+            if end - start >= 8000:
+                return audio[start:end]
+        return audio
 
     def create_wav_bytes(self, audio: np.ndarray) -> bytes:
         """Encodes float32 audio back into 16-bit PCM WAV bytes."""

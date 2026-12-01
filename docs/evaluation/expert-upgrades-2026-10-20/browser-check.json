@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-10-22T09:48:32.700Z",
+  "scope": "Headless Chrome with synthetic API fixtures; no live API mutations or model evaluation.",
+  "coverageEnglish": true,
+  "coverageArabicMobile": true,
+  "qualityArabic": true,
+  "egyptPackSubmittedCases": 24,
+  "pageErrors": [],
+  "liveWrites": 0
+}

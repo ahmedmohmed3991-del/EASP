@@ -1,0 +1,147 @@
+NUVORA / EASP — PROJECT SKILL REVIEW
+Completed: 16 October 2026 (Africa/Cairo)
+
+Risk-prioritized review and demonstrated repairs. All 50 installed skill topics were scoped; relevant guidance was applied. This is not a claim that all 50 workflows or every line in the repository were executed/reviewed.
+
+CHANGES AND EVIDENCE
+1. Stale 401 response cleared a newer session
+   frontend/src/services/apiClient.js:62
+   New regression failed before repair and passed afterward; a current-session 401 still clears credentials.
+2. Blocking audio inference froze the ASGI event loop
+   ai_service/app.py:71
+   New gated-worker regression reproduced blocking; now inference runs in a threadpool, rejects a second concurrent audio job and releases its slot.
+3. DOCX UTF-16 DTD bypassed byte-string XML checks
+   ai_service/document_extract.py:47
+   Synthetic UTF-16 document expanded an internal entity before repair; defusedxml rejects DTD/entities across tested encodings afterward.
+4. Navigation did not move keyboard focus to the new page
+   frontend/src/App.jsx:36
+   Real Chromium regression timed out before repair and passed afterward.
+5. Native dependency advisories in 5 installed distributions
+   ai_service/requirements.txt:6
+   pip-audit recorded 185 advisory entries, including overlapping advisory aliases, across onnx/Pillow/pip/pypdf/Transformers. After targeted upgrades, 78 installed packages report zero known advisories. Gateway lock: 38 packages, zero known advisories.
+
+VERIFICATION
+142 passing test cases: backend 68 + security headers/CORS 10 + frontend 12 + Python 37 (no skips) + extension 9 + endpoint agent 6.
+Frontend build and real Chromium UI checks passed.
+Native service was restarted successfully with voice. Live health and synthetic DLP redaction passed.
+Models: RawNet2 and Whisper loaded, Arabic ONNX validated, local similarity produced 384-dimensional vectors.
+Audits: backend and frontend npm checks report zero known advisories; native Python 78 packages and production gateway lock 38 packages also report zero.
+
+REMAINING LIMITS
+- 15 remaining Bandit signals require interpretation, not automatic vulnerability claims: 10 low (controlled subprocess and intentional audio decoder fallbacks); 5 medium (local pinned snapshots/from_pretrained or inactive mBERT architecture). No source or shell input was executed based on a scanner result.
+- On-event/TestClient deprecation warnings remain; they did not fail checks.
+- These dependency audits do not scan bundled native model/PDF libraries, OS packages or images and do not prove zero exploitable defects.
+- Public deployment is still blocked by placeholder production domain/administrator email. Linux image/TLS/load/backup operational validation was not performed in this pass.
+- Existing DLP/voice/social detection accuracy limitations remain unchanged; no new independent accuracy claim.
+- A fresh Arabic model export with the upgraded Transformers/ONNX was not performed; the existing prepared model and current inference path were validated.
+- No real screen-reader session, full contrast certification or new CI pipeline in this pass.
+- Repository already contained extensive uncommitted changes; they were preserved. No branch deletion, commit, merge or publication.
+
+SKILL SCOPE — ALL 50 TOPICS
+Topic scoped = the corresponding project area was considered; it does not mean every instruction/example in that skill was executed.
+01. api-design-principles — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+02. architecture-patterns — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+03. microservices-patterns — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+04. nodejs-backend-patterns — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+05. modern-javascript-patterns — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+06. error-handling-patterns — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+07. debugging-strategies — instructions_consulted_and_applied
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+08. code-review-excellence — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+09. dotnet-backend-patterns — topic_scoped_in_review
+    Auth, token/session, provider, conversation, upload and permission paths sampled; no architecture rewrite.
+10. e2e-testing-patterns — topic_scoped_in_review
+    Existing backend, frontend, extension, endpoint and Python suites plus focused regressions.
+11. javascript-testing-patterns — topic_scoped_in_review
+    Existing backend, frontend, extension, endpoint and Python suites plus focused regressions.
+12. react-state-management — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+13. responsive-design — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+14. accessibility-compliance — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+15. wcag-audit-patterns — instructions_consulted_and_applied
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+16. screen-reader-testing — not_executed_for_this_scope
+    Keyboard/browser behavior was tested; a real NVDA/JAWS session was not tested.
+17. interaction-design — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+18. design-system-patterns — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+19. visual-design-foundations — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+20. web-component-design — topic_scoped_in_review
+    Chat/document flow, keyboard focus, Arabic/mobile and storage behavior checked in real Chromium with synthetic APIs.
+21. fastapi-templates — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+22. async-python-patterns — instructions_consulted_and_applied
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+23. python-testing-patterns — instructions_consulted_and_applied
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+24. python-performance-optimization — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+25. python-type-safety — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+26. python-design-patterns — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+27. python-resource-management — instructions_consulted_and_applied
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+28. python-resilience — instructions_consulted_and_applied
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+29. python-observability — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+30. python-error-handling — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+31. python-project-structure — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+32. python-anti-patterns — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+33. python-code-style — topic_scoped_in_review
+    Synchronous audio offload, bounded inference, cleanup, dependency audits, syntax checks and real local model compatibility.
+34. stride-analysis-patterns — topic_scoped_in_review
+    DLP fail-closed checks, role/revocation tests, XML parsing, incident transport controls and audits reviewed.
+35. threat-mitigation-mapping — topic_scoped_in_review
+    DLP fail-closed checks, role/revocation tests, XML parsing, incident transport controls and audits reviewed.
+36. security-requirement-extraction — topic_scoped_in_review
+    DLP fail-closed checks, role/revocation tests, XML parsing, incident transport controls and audits reviewed.
+37. attack-tree-construction — topic_scoped_in_review
+    DLP fail-closed checks, role/revocation tests, XML parsing, incident transport controls and audits reviewed.
+38. sast-configuration — topic_scoped_in_review
+    DLP fail-closed checks, role/revocation tests, XML parsing, incident transport controls and audits reviewed.
+39. incident-runbook-templates — topic_scoped_in_review
+    DLP fail-closed checks, role/revocation tests, XML parsing, incident transport controls and audits reviewed.
+40. postmortem-writing — not_executed_for_this_scope
+    No live incident occurred, so no incident postmortem was fabricated.
+41. llm-evaluation — topic_scoped_in_review
+    Existing measurement boundaries reviewed; local embedding compatibility checked. No independent accuracy rebenchmark.
+42. ml-pipeline-workflow — not_executed_for_this_scope
+    No training, checkpoint promotion or new accuracy claim was attempted.
+43. similarity-search-patterns — topic_scoped_in_review
+    Existing measurement boundaries reviewed; local embedding compatibility checked. No independent accuracy rebenchmark.
+44. embedding-strategies — topic_scoped_in_review
+    Existing measurement boundaries reviewed; local embedding compatibility checked. No independent accuracy rebenchmark.
+45. data-quality-frameworks — topic_scoped_in_review
+    Existing measurement boundaries reviewed; local embedding compatibility checked. No independent accuracy rebenchmark.
+46. openapi-spec-generation — not_executed_for_this_scope
+    No API routes or response contracts changed, so no new specification was generated.
+47. architecture-decision-records — not_executed_for_this_scope
+    No new architecture decision or service split was introduced.
+48. changelog-automation — not_executed_for_this_scope
+    No release was published or automated.
+49. deployment-pipeline-design — not_executed_for_this_scope
+    Production configuration was inspected; public deployment remains out of scope.
+50. github-actions-templates — not_executed_for_this_scope
+    No CI workflow was added; local checks were run.
+
+Sources:
+FastAPI concurrency: https://fastapi.tiangolo.com/async/
+Dependency evidence: docs/evaluation/skill-review-2026-10-16/*.json
+Skill source and installed hashes: workspace .codex/skill-installations/2026-10-15/manifest.json
+Installed skill instructions remain available for future project tasks.

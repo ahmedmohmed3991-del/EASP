@@ -300,6 +300,104 @@ await Run("mixed legacy/v2 ledger verifies and all new security fields are tampe
     Check(!(await audit.VerifyChainAsync()).Valid, "Hash downgrade accepted");
 });
 
+
+await Run("analysis history links prompt/audio to unique incidents and the audit without retaining content", async () =>
+{
+    client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", access);
+    await WithDb(async db => { foreach (var p in await db.Policies.ToListAsync()) p.Action = "BLOCK"; await db.SaveChangesAsync(); });
+    var prompt = (await Json(await Post("security/scan-prompt", new { prompt = secret }))).GetProperty("data");
+    using var form = new MultipartFormDataContent();
+    form.Add(new ByteArrayContent(new byte[] { 1 }), "audio", "private-filename.wav");
+    var call = (await Json(await client.PostAsync("/api/v1/security/analyze-call", form))).GetProperty("data");
+    Check(prompt.GetProperty("analysisId").GetString() != call.GetProperty("analysisId").GetString(), "Analysis IDs repeated");
+    Check(prompt.GetProperty("incidentId").GetString() != call.GetProperty("incidentId").GetString(), "Incident IDs repeated");
+    foreach (var result in new[] { prompt, call })
+    {
+        await WithDb(async db =>
+        {
+            var analysisId = result.GetProperty("analysisId").GetString();
+            var analysis = await db.Analyses.SingleAsync(a => a.AnalysisId == analysisId);
+            var incident = await db.Incidents.SingleAsync(i => i.IncidentId == analysis.IncidentId);
+            var audit = await db.AuditLogs.SingleAsync(a => a.Id == analysis.AuditLogId);
+            Check(incident.AnalysisId == analysis.AnalysisId && incident.AuditLogId == analysis.AuditLogId, "Broken incident/analysis/audit link");
+            Check(audit.Details.Contains(analysis.AnalysisId), "Audit missing analysis link");
+            var stored = JsonSerializer.Serialize(analysis) + incident.EvidenceJson + audit.Details;
+            foreach (var value in new[] { secret, tokenId, "private-filename.wav" }) Check(!stored.Contains(value), "Stored sensitive content: " + value);
+            Check(JsonDocument.Parse(analysis.FindingsJson).RootElement.GetArrayLength() == 1, "DLP metadata lost");
+        });
+    }
+});
+
+await Run("incident updates support stable and legacy IDs, valid assignments, dispositions and reopening", async () =>
+{
+    string id = ""; int numericId = 0;
+    await WithDb(async db => { var incident = await db.Incidents.OrderByDescending(i => i.Id).FirstAsync(); id = incident.IncidentId; numericId = incident.Id; });
+    var result = await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + id,
+        new { status = "FALSE_POSITIVE", assignedTo = "batch1", note = secret }));
+    Check(result.GetProperty("data").GetProperty("status").GetString() == "RESOLVED", "Legacy false positive status not mapped");
+    await WithDb(async db =>
+    {
+        var incident = await db.Incidents.FindAsync(numericId);
+        Check(incident!.Disposition == "FALSE_POSITIVE" && incident.AssignedToUserId == userId && incident.ResolvedAt != null, "Incident metadata not saved");
+        Check(!(await db.AuditLogs.Where(a => a.EventType == "INCIDENT_UPDATED").ToListAsync()).Any(a => a.Details.Contains(secret)), "Note duplicated in audit ledger");
+    });
+    await Json(await client.PatchAsJsonAsync($"/api/v1/incidents/INC-{numericId:D4}", new { status = "INVESTIGATING", disposition = "UNRESOLVED" }));
+    await WithDb(async db => Check((await db.Incidents.FindAsync(numericId))!.ResolvedAt == null, "Reopened incident retains resolution time"));
+    await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + numericId, new { status = "DISMISSED" }));
+    await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + id, new { status = "INVALID" }), HttpStatusCode.BadRequest);
+    await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + id, new { disposition = "INVALID" }), HttpStatusCode.BadRequest);
+    await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + id, new { assignedTo = "missing-analyst", status = "OPEN" }), HttpStatusCode.BadRequest);
+    await WithDb(async db => Check((await db.Incidents.FindAsync(numericId))!.Status == "DISMISSED", "Invalid update partially saved"));
+    var listed = (await Json(await client.GetAsync("/api/v1/incidents?page=0&limit=0&disposition=UNRESOLVED"))).GetProperty("data");
+    Check(listed.GetProperty("page").GetInt32() == 1 && listed.GetProperty("limit").GetInt32() == 1, "Pagination not bounded");
+    Check(listed.GetProperty("incidents")[0].GetProperty("disposition").GetString() == "UNRESOLVED", "Disposition filter ignored");
+    Check(listed.GetProperty("incidents")[0].GetProperty("analysisId").GetString() != null, "Traceability missing from listing");
+});
+
+await Run("employees cannot read or update incidents and cannot be assigned as analysts", async () =>
+{
+    string id = "";
+    await WithDb(async db => { id = (await db.Incidents.FirstAsync()).IncidentId; (await db.Users.FindAsync(userId))!.Role = "Employee"; await db.SaveChangesAsync(); });
+    await Json(await client.GetAsync("/api/v1/incidents"), HttpStatusCode.Forbidden);
+    await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + id, new { status = "RESOLVED" }), HttpStatusCode.Forbidden);
+    await WithDb(async db =>
+    {
+        (await db.Users.FindAsync(userId))!.Role = "Analyst";
+        db.Users.Add(new User { Username = "employee-assignee", Email = "employee-assignee@example.test", Role = "Employee", PasswordHash = "unused" });
+        await db.SaveChangesAsync();
+    });
+    await Json(await client.PatchAsJsonAsync("/api/v1/incidents/" + id, new { assignedTo = "employee-assignee" }), HttpStatusCode.BadRequest);
+});
+
+await Run("audit write failure rolls back incident changes", async () =>
+{
+    string id = "", oldStatus = "";
+    await WithDb(async db =>
+    {
+        var row = await db.Incidents.FirstAsync(); id = row.IncidentId; oldStatus = row.Status;
+        await db.Database.ExecuteSqlRawAsync("CREATE TRIGGER reject_incident_audit BEFORE INSERT ON AuditLogs WHEN NEW.EventType = 'INCIDENT_UPDATED' BEGIN SELECT RAISE(ABORT, 'simulated audit outage'); END;");
+    });
+    try
+    {
+        try { var response = await client.PatchAsJsonAsync("/api/v1/incidents/" + id, new { status = oldStatus == "OPEN" ? "RESOLVED" : "OPEN" }); Check(!response.IsSuccessStatusCode, "Update succeeded without audit"); }
+        catch (DbUpdateException) { }
+        await WithDb(async db => Check((await db.Incidents.SingleAsync(i => i.IncidentId == id)).Status == oldStatus, "Incident saved without audit"));
+    }
+    finally { await WithDb(db => db.Database.ExecuteSqlRawAsync("DROP TRIGGER reject_incident_audit;")); }
+});
+
+await Run("SQL Server traceability migration preserves history and backfills legacy IDs before uniqueness", () =>
+{
+    using var db = new AppDbContext(new DbContextOptionsBuilder<AppDbContext>().UseSqlServer("Server=unused;Database=unused;Integrated Security=true").Options);
+    var script = db.GetService<IMigrator>().GenerateScript("20261003010000_AddAuditHashVersion");
+    Check(script.Contains("CREATE TABLE [Analyses]"), "Analysis table missing");
+    Check(script.IndexOf("UPDATE [Incidents]") < script.IndexOf("CREATE UNIQUE INDEX [IX_Incidents_IncidentId]"), "Legacy IDs not populated before unique index");
+    Check(script.Contains("RIGHT('0000'"), "Legacy ID padding not preserved");
+    Check(!script.Contains("DROP TABLE") && !script.Contains("DROP COLUMN") && !script.Contains("DELETE FROM"), "Destructive upgrade detected");
+    Check(!db.Database.HasPendingModelChanges(), "Migration snapshot differs from current model");
+    return Task.CompletedTask;
+});
+
 Console.WriteLine($"{passed}/{passed} Batch 1 checks passed. No external database or AI service used.");
 
 sealed class AiResponses(string secret, string tokenId) : HttpMessageHandler

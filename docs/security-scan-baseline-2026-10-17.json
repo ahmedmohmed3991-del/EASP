@@ -1,0 +1,88 @@
+{
+  "date": "2026-10-17",
+  "semgrepVersion": "1.181.0",
+  "scannedFiles": 207,
+  "rulesRun": 311,
+  "findings": [
+    {
+      "file": "ai_service/Dockerfile",
+      "line": 20,
+      "rule": "gateway-runtime.dockerfile.security.missing-user.missing-user",
+      "severity": "ERROR"
+    },
+    {
+      "file": "ai_service/document_ocr.py",
+      "line": 22,
+      "rule": "gateway-runtime.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+      "severity": "ERROR"
+    },
+    {
+      "file": "ai_service/gateway_app.py",
+      "line": 82,
+      "rule": "gateway-runtime.python.django.security.injection.command.subprocess-injection.subprocess-injection",
+      "severity": "ERROR"
+    },
+    {
+      "file": "ai_service/gateway_app.py",
+      "line": 100,
+      "rule": "gateway-runtime.python.django.security.injection.command.subprocess-injection.subprocess-injection",
+      "severity": "ERROR"
+    },
+    {
+      "file": "backend/src/models/TokenMapping.js",
+      "line": 78,
+      "rule": "gateway-runtime.javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "severity": "ERROR"
+    },
+    {
+      "file": "backend/src/services/sealedValue.js",
+      "line": 12,
+      "rule": "gateway-runtime.javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "severity": "ERROR"
+    },
+    {
+      "file": "deploy/baseline/measure-concurrency.py",
+      "line": 22,
+      "rule": "gateway-runtime.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "severity": "WARNING"
+    },
+    {
+      "file": "deploy/baseline/prepare-evaluation.py",
+      "line": 104,
+      "rule": "gateway-runtime.python.lang.security.audit.dynamic-urllib-use-detected.dynamic-urllib-use-detected",
+      "severity": "WARNING"
+    },
+    {
+      "file": "deploy/baseline/rehearse-recovery.cjs",
+      "line": 102,
+      "rule": "gateway-runtime.javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "severity": "ERROR"
+    },
+    {
+      "file": "deploy/production/backup.cjs",
+      "line": 45,
+      "rule": "gateway-runtime.javascript.node-crypto.security.gcm-no-tag-length.gcm-no-tag-length",
+      "severity": "ERROR"
+    },
+    {
+      "file": "deploy/security_scan.py",
+      "line": 38,
+      "rule": "gateway-runtime.python.lang.security.audit.dangerous-subprocess-use-tainted-env-args.dangerous-subprocess-use-tainted-env-args",
+      "severity": "ERROR"
+    }
+  ],
+  "partialParseFiles": [
+    "frontend/src/components/AudioAnalysisResults.jsx",
+    "frontend/src/pages/PlatformMetricsPage.jsx"
+  ],
+  "ruleHashes": [
+    {
+      "file": "security-audit-rules.yml",
+      "sha256": "3E280F9214FB2A533FC94C60E318239EBAADE31908CD4AA527FE66C75E54DD9D"
+    },
+    {
+      "file": "owasp-top-ten-rules.yml",
+      "sha256": "F75BCCD2A2210A04B3DDF81AF297C0F1CDE438A02484764FED734DF31210CD69"
+    }
+  ]
+}

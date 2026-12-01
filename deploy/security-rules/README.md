@@ -1,0 +1,1 @@
+Frozen Semgrep registry rule packs used for the 2026-10-22 local audit. Original per-rule source and license metadata is retained. Sources: https://semgrep.dev/c/p/security-audit and https://semgrep.dev/c/p/owasp-top-ten. Updates require explicit review and a new scan; reviewed findings remain fingerprint-bound. Scanner: semgrep 1.181.0.

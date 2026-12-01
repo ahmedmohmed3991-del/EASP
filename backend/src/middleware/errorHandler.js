@@ -13,11 +13,11 @@ function errorHandler(err, req, res, next) {
   const statusCode = err.statusCode || err.status || (isCorsError ? 403 : 500);
 
   if (statusCode >= 500) {
-    console.error('[Error]', err.message);
+    console.error('[Error]', err.name || 'Error');
   }
 
   res.status(statusCode).json({
-    error: err.message || 'Internal Server Error'
+    error: statusCode >= 500 ? 'Service unavailable. Please try again later.' : statusCode === 413 ? 'Request too large.' : statusCode === 400 ? 'Invalid request.' : err.message || 'Request failed'
   });
 }
 

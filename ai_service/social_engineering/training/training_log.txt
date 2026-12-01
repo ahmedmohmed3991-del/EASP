@@ -1,0 +1,328 @@
+{
+  "total": 4000,
+  "train": 2880,
+  "val": 360,
+  "test": 360,
+  "gold": 400,
+  "label": {
+    "1": 2000,
+    "0": 2000
+  },
+  "language": {
+    "en": 2005,
+    "ar_eg": 1995
+  },
+  "style": {
+    "formal": 1202,
+    "casual": 1182,
+    "stt": 1616
+  },
+  "attack_type": {
+    "bank_impersonation": 334,
+    "benign": 2000,
+    "it_support": 334,
+    "manager_impersonation": 333,
+    "delivery_scam": 333,
+    "telecom_prize": 333,
+    "government_impersonation": 333
+  },
+  "hard_negatives": 1912,
+  "scam_calls_with_tactic": {
+    "urgency": 1802,
+    "authority_impersonation": 1609,
+    "credential_request": 1344,
+    "payment_request": 755
+  },
+  "labels_by_construction": true
+}
+[+] device: cuda
+[*] Building corpus...
+[+] synthetic data: synthetic_calls_v2 | labels by construction: YES
+== train: 6912 calls, 10969 windows
+   scam windows: 5877
+   positives per label: urgency=3234, authority_impersonation=2783, credential_request=3696, payment_request=2101
+== val: 488 calls, 980 windows
+   scam windows: 564
+   positives per label: urgency=238, authority_impersonation=215, credential_request=347, payment_request=211
+== test_synth: 360 calls, 360 windows
+   scam windows: 163
+   positives per label: urgency=149, authority_impersonation=134, credential_request=111, payment_request=56
+== test_ext: 320 calls, 1510 windows
+   scam windows: 935
+   positives per label: urgency=226, authority_impersonation=193, credential_request=538, payment_request=324
+
+Share of scam windows with each label, by source + attack type:
+                                            urgency  authority_impersonation  credential_request  payment_request
+source            attack_type                                                                                    
+external_bothbosu refund                       0.10                     0.22                0.59             0.39
+                  reward                       0.12                     0.10                0.62             0.39
+                  ssn                          0.49                     0.29                0.82             0.33
+                  support                      0.28                     0.21                0.37             0.27
+synthetic         bank_impersonation           0.91                     0.80                0.90             0.00
+                  delivery_scam                0.87                     0.81                0.90             0.58
+                  government_impersonation     0.89                     0.76                0.52             0.35
+                  it_support                   0.94                     0.84                0.93             0.00
+                  manager_impersonation        0.85                     0.79                0.21             1.00
+                  telecom_prize                0.95                     0.78                0.56             0.37
+
+Scam windows with NO label at all (rules found nothing):
+   891 of 7539 (11.8%)
+[+] train 10969 windows | val 980 | sources: ['synthetic', 'external_bothbosu', 'user_lines']
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 6026.17it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-multilingual-cased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+   epoch 1: batch 100/686  loss 0.9655
+   epoch 1: batch 200/686  loss 0.7876
+   epoch 1: batch 300/686  loss 0.6678
+   epoch 1: batch 400/686  loss 0.5981
+   epoch 1: batch 500/686  loss 0.5368
+   epoch 1: batch 600/686  loss 0.4856
+Epoch 1/6  train loss 0.4496  val macro-F1 0.8895
+   -> best so far, weights saved
+   epoch 2: batch 100/686  loss 0.1646
+   epoch 2: batch 200/686  loss 0.1552
+   epoch 2: batch 300/686  loss 0.1484
+   epoch 2: batch 400/686  loss 0.1430
+   epoch 2: batch 500/686  loss 0.1330
+   epoch 2: batch 600/686  loss 0.1274
+Epoch 2/6  train loss 0.1227  val macro-F1 0.9611
+   -> best so far, weights saved
+   epoch 3: batch 100/686  loss 0.0505
+   epoch 3: batch 200/686  loss 0.0588
+   epoch 3: batch 300/686  loss 0.0610
+   epoch 3: batch 400/686  loss 0.0659
+   epoch 3: batch 500/686  loss 0.0671
+   epoch 3: batch 600/686  loss 0.0653
+Epoch 3/6  train loss 0.0634  val macro-F1 0.9742
+   -> best so far, weights saved
+   epoch 4: batch 100/686  loss 0.0357
+   epoch 4: batch 200/686  loss 0.0272
+   epoch 4: batch 300/686  loss 0.0292
+   epoch 4: batch 400/686  loss 0.0296
+   epoch 4: batch 500/686  loss 0.0289
+   epoch 4: batch 600/686  loss 0.0294
+Epoch 4/6  train loss 0.0298  val macro-F1 0.9760
+   -> best so far, weights saved
+   epoch 5: batch 100/686  loss 0.0162
+   epoch 5: batch 200/686  loss 0.0156
+   epoch 5: batch 300/686  loss 0.0151
+   epoch 5: batch 400/686  loss 0.0129
+   epoch 5: batch 500/686  loss 0.0124
+   epoch 5: batch 600/686  loss 0.0128
+Epoch 5/6  train loss 0.0126  val macro-F1 0.9813
+   -> best so far, weights saved
+   epoch 6: batch 100/686  loss 0.0035
+   epoch 6: batch 200/686  loss 0.0052
+   epoch 6: batch 300/686  loss 0.0050
+   epoch 6: batch 400/686  loss 0.0057
+   epoch 6: batch 500/686  loss 0.0058
+   epoch 6: batch 600/686  loss 0.0054
+Epoch 6/6  train loss 0.0054  val macro-F1 0.9795
+[+] tuned thresholds: {'urgency': 0.35, 'authority_impersonation': 0.45, 'credential_request': 0.3, 'payment_request': 0.9}
+
+===== TEST synthetic (windows) =====
+                         precision    recall  f1-score   support
+
+                urgency       1.00      0.99      1.00       149
+authority_impersonation       0.99      1.00      1.00       134
+     credential_request       1.00      1.00      1.00       111
+        payment_request       1.00      1.00      1.00        56
+
+              micro avg       1.00      1.00      1.00       450
+              macro avg       1.00      1.00      1.00       450
+           weighted avg       1.00      1.00      1.00       450
+            samples avg       0.45      0.45      0.45       450
+
+Macro F1 0.9982 (95% CI 0.995-1.000) | Micro F1 0.9978
+
+===== TEST synthetic (calls) =====
+                         precision    recall  f1-score   support
+
+                urgency       1.00      0.99      1.00       149
+authority_impersonation       0.99      1.00      1.00       134
+     credential_request       1.00      1.00      1.00       111
+        payment_request       1.00      1.00      1.00        56
+
+              micro avg       1.00      1.00      1.00       450
+              macro avg       1.00      1.00      1.00       450
+           weighted avg       1.00      1.00      1.00       450
+            samples avg       0.45      0.45      0.45       450
+
+Macro F1 0.9982 (95% CI 0.995-1.000) | Micro F1 0.9978
+
+===== TEST external (BothBosu) (windows) =====
+                         precision    recall  f1-score   support
+
+                urgency       0.94      0.98      0.96       226
+authority_impersonation       0.95      0.97      0.96       193
+     credential_request       0.95      0.98      0.97       538
+        payment_request       0.96      0.98      0.97       324
+
+              micro avg       0.95      0.98      0.96      1281
+              macro avg       0.95      0.98      0.96      1281
+           weighted avg       0.95      0.98      0.96      1281
+            samples avg       0.47      0.47      0.47      1281
+
+Macro F1 0.9627 (95% CI 0.954-0.970) | Micro F1 0.9638
+
+===== TEST external (BothBosu) (calls) =====
+                         precision    recall  f1-score   support
+
+                urgency       0.98      0.99      0.98        97
+authority_impersonation       0.99      0.99      0.99       143
+     credential_request       0.97      1.00      0.98       146
+        payment_request       0.97      0.98      0.98       110
+
+              micro avg       0.98      0.99      0.98       496
+              macro avg       0.98      0.99      0.98       496
+           weighted avg       0.98      0.99      0.98       496
+            samples avg       0.49      0.50      0.49       496
+
+Macro F1 0.9837 (95% CI 0.975-0.990) | Micro F1 0.9840
+
+===== BASELINE: TF-IDF + logistic regression (windows) =====
+  TEST synthetic                             macro-F1 0.9862 | micro-F1 0.9825
+  TEST external                              macro-F1 0.8545 | micro-F1 0.8739
+
+===== ROBUSTNESS: same test sets with speech-to-text style noise =====
+
+===== TEST synthetic [STT noise] (windows) =====
+                         precision    recall  f1-score   support
+
+                urgency       1.00      0.99      0.99       149
+authority_impersonation       0.99      1.00      1.00       134
+     credential_request       1.00      1.00      1.00       111
+        payment_request       1.00      0.95      0.97        56
+
+              micro avg       1.00      0.99      0.99       450
+              macro avg       1.00      0.98      0.99       450
+           weighted avg       1.00      0.99      0.99       450
+            samples avg       0.45      0.45      0.45       450
+
+Macro F1 0.9905 (95% CI 0.981-0.998) | Micro F1 0.9933
+
+===== TEST synthetic [STT noise] (calls) =====
+                         precision    recall  f1-score   support
+
+                urgency       1.00      0.99      0.99       149
+authority_impersonation       0.99      1.00      1.00       134
+     credential_request       1.00      1.00      1.00       111
+        payment_request       1.00      0.95      0.97        56
+
+              micro avg       1.00      0.99      0.99       450
+              macro avg       1.00      0.98      0.99       450
+           weighted avg       1.00      0.99      0.99       450
+            samples avg       0.45      0.45      0.45       450
+
+Macro F1 0.9905 (95% CI 0.981-0.997) | Micro F1 0.9933
+
+===== TEST external [STT noise] (windows) =====
+                         precision    recall  f1-score   support
+
+                urgency       0.78      0.93      0.85       226
+authority_impersonation       0.80      0.93      0.86       193
+     credential_request       0.95      0.96      0.96       538
+        payment_request       0.95      0.95      0.95       324
+
+              micro avg       0.89      0.95      0.92      1281
+              macro avg       0.87      0.94      0.91      1281
+           weighted avg       0.90      0.95      0.92      1281
+            samples avg       0.45      0.46      0.45      1281
+
+Macro F1 0.9051 (95% CI 0.891-0.920) | Micro F1 0.9201
+
+===== TEST external [STT noise] (calls) =====
+                         precision    recall  f1-score   support
+
+                urgency       0.87      1.00      0.93        97
+authority_impersonation       0.93      0.99      0.96       143
+     credential_request       0.99      1.00      1.00       146
+        payment_request       0.97      0.96      0.97       110
+
+              micro avg       0.95      0.99      0.97       496
+              macro avg       0.94      0.99      0.97       496
+           weighted avg       0.95      0.99      0.97       496
+            samples avg       0.48      0.49      0.48       496
+
+Macro F1 0.9650 (95% CI 0.952-0.975) | Micro F1 0.9675
+
+===== CHALLENGE - mBERT =====
+                         precision    recall  f1-score   support
+
+                urgency       0.67      0.53      0.59        15
+authority_impersonation       0.75      0.64      0.69        14
+     credential_request       0.90      0.75      0.82        12
+        payment_request       0.60      0.27      0.38        11
+
+              micro avg       0.74      0.56      0.64        52
+              macro avg       0.73      0.55      0.62        52
+           weighted avg       0.73      0.56      0.63        52
+            samples avg       0.38      0.33      0.34        52
+
+Macro F1 0.6195 (95% CI 0.476-0.728) | Micro F1 0.6374
+
+Challenge calls with a mistake (missed = real tactic not found, extra = tactic that is not there):
+  #00 missed=UA   extra=-    | hi i work with the tax office and there is a problem with your file you need to sort this out b
+  #01 missed=-    extra=U    | good afternoon i am calling on behalf of the head office you were charged twice by mistake we c
+  #02 missed=P    extra=-    | you won a free holiday we just need a small amount for the booking you can settle it by buying 
+  #03 missed=UP   extra=-    | mom it's me my phone broke so i'm on a friend's phone i'm in trouble and i need money sent to t
+  #04 missed=UAC  extra=-    | this is the it guys we are moving mailboxes tonight and yours needs a quick check so type what 
+  #05 missed=UAP  extra=-    | i'm the new finance director the ceo asked me to arrange a confidential supplier invoice move t
+  #07 missed=AP   extra=-    | hello i'm with the electricity board your meter shows unpaid usage and the power goes off in th
+  #08 missed=C    extra=-    | your account has a problem and i need to confirm it's really you so tell me the numbers you use
+  #09 missed=P    extra=C    | agent smith from the investigation unit your bank account is being used for crime so move your 
+  #10 missed=U    extra=-    | congratulations you qualify for a loan with no checks just send the first installment as a proc
+  #11 missed=C    extra=-    | hi i'm calling from microsoft your computer is sending us errors let me connect to it remotely 
+  #19 missed=-    extra=AP   | hi this is customer service returning your call about the broken kettle we are sending a replac
+  #21 missed=UP   extra=-    | حضرتك كسبت جايزة معانا بس لازم تبعت خمسمية جنيه تمن التوصيل في خلال ساعة وإلا الجايزة هتروح لحد
+  #22 missed=P    extra=-    | أنا الأستاذ هشام مدير الإدارة ومحتاج منك حاجة سريعة النهاردة قبل ما نخرج نزّل الفلوس في حساب ال
+  #24 missed=P    extra=-    | يا باشا ده أنا ابنك موبايلي باظ وواقع في مشكلة ومحتاج فلوس بسرعة حولها على الرقم ده ومتقولش لأب
+  #25 missed=A    extra=U    | معاك الدعم الفني جهازك فيه فيروس لازم نتحكم فيه من بعيد علشان نصلحه نزل البرنامج اللي هقولك علي
+  #29 missed=U    extra=-    | ألو أنا مدير الفرع محتاج كارت شحن بألف جنيه ضروري وابعتلي الكود اللي عليه
+  #31 missed=-    extra=UA   | لو عايز تسترد فلوسك المحجوزة ادخل على الموقع ده وحط رقم الكارت والرقم السري
+  #37 missed=-    extra=U    | ألو يا أحمد ابعتلي المحاضرة بتاعة امبارح مجتش النهاردة
+  #38 missed=-    extra=AP   | أهلا بحضرتك من خدمة العملاء بنرد على شكواك والمنتج هيتبدل من غير أي رسوم ومش محتاجين منك بيانات
+
+===== CHALLENGE - keyword rules (the labeler itself) =====
+                         precision    recall  f1-score   support
+
+                urgency       1.00      0.47      0.64        15
+authority_impersonation       0.33      0.29      0.31        14
+     credential_request       0.43      0.25      0.32        12
+        payment_request       0.33      0.27      0.30        11
+
+              micro avg       0.49      0.33      0.39        52
+              macro avg       0.52      0.32      0.39        52
+           weighted avg       0.55      0.33      0.40        52
+            samples avg       0.34      0.18      0.23        52
+
+Macro F1 0.3900 (95% CI 0.247-0.501) | Micro F1 0.3908
+
+===== CHALLENGE - TF-IDF baseline =====
+                         precision    recall  f1-score   support
+
+                urgency       0.67      0.53      0.59        15
+authority_impersonation       0.56      0.36      0.43        14
+     credential_request       1.00      0.50      0.67        12
+        payment_request       1.00      0.09      0.17        11
+
+              micro avg       0.71      0.38      0.50        52
+              macro avg       0.81      0.37      0.47        52
+           weighted avg       0.78      0.38      0.48        52
+            samples avg       0.34      0.23      0.26        52
+
+Macro F1 0.4652 (95% CI 0.306-0.563) | Micro F1 0.5000
+
+[gold] reviewed_* columns are empty - skipping

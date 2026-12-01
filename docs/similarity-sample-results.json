@@ -1,0 +1,23 @@
+{
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "revision": "e8f8c211226b894fcb81acc59f3b34ba3efd5f42",
+  "threshold": 0.8,
+  "scope": "Three synthetic examples, not an accuracy benchmark",
+  "samples": [
+    {
+      "expectedSimilar": true,
+      "score": 0.8948,
+      "flagged": true
+    },
+    {
+      "expectedSimilar": true,
+      "score": 0.9056,
+      "flagged": true
+    },
+    {
+      "expectedSimilar": false,
+      "score": 0.1373,
+      "flagged": false
+    }
+  ]
+}

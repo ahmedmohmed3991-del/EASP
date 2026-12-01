@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { metricsApi } from '../services/apiClient';
+import deliveryEvidence from '../../../docs/evaluation/delivery-latest.json';
 
 export default function PlatformMetricsPage({ currentUser }) {
   const [metrics, setMetrics] = useState(null);
@@ -29,7 +30,7 @@ export default function PlatformMetricsPage({ currentUser }) {
         <div className="card-title-row">
           <h2 className="card-title">
             <span className="badge-platform">TELEMETRY</span>
-            Security telemetry & model evaluations
+            Security telemetry &amp; model evaluations
           </h2>
           <button className="btn-secondary" onClick={fetchMetrics} disabled={loading}>
             {loading ? 'Refreshing...' : 'Refresh Metrics'}
@@ -37,7 +38,7 @@ export default function PlatformMetricsPage({ currentUser }) {
         </div>
 
         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-          Real-time security telemetry and rigorously evaluated academic benchmarks. In strict compliance with Task Book T-P11-057, unmeasured values are clearly reported as unavailable rather than fabricated.
+          Live incident counts appear above the saved diagnostic results. Evaluation scope and remaining detection gaps are shown with each result.
         </p>
 
         {error && (
@@ -51,7 +52,7 @@ export default function PlatformMetricsPage({ currentUser }) {
           <div className="glass-card" style={{ padding: '1rem', textAlign: 'center', background: 'rgba(0,0,0,0.3)' }}>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Total Incidents</div>
             <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--accent-primary)', marginTop: '0.25rem' }}>
-              {metrics?.totalIncidents ?? (loading ? '...' : 0)}
+              {metrics?.totalIncidents ?? (loading ? '...' : 'Unavailable')}
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>Recorded in Database</div>
           </div>
@@ -59,7 +60,7 @@ export default function PlatformMetricsPage({ currentUser }) {
           <div className="glass-card" style={{ padding: '1rem', textAlign: 'center', background: 'rgba(0,0,0,0.3)' }}>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)', textTransform: 'uppercase' }}>Blocked Attacks</div>
             <div style={{ fontSize: '1.8rem', fontWeight: 700, color: 'var(--danger-color)', marginTop: '0.25rem' }}>
-              {metrics?.actionBreakdown?.BLOCK ?? (loading ? '...' : 0)}
+              {metrics?.actionBreakdown?.BLOCK ?? (loading ? '...' : 'Unavailable')}
             </div>
             <div style={{ fontSize: '0.75rem', color: 'var(--text-secondary)', marginTop: '0.2rem' }}>Enforced by Policy</div>
           </div>
@@ -131,10 +132,10 @@ export default function PlatformMetricsPage({ currentUser }) {
         {/* Academic Model Verification Matrix (Phase 13 / Proposal Compliance) */}
         <div className="glass-card" style={{ borderLeft: '4px solid var(--accent-primary)' }}>
           <h3 style={{ fontSize: '1.05rem', marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            Formal Subsystem Evaluation Matrix
+            Saved delivery evaluation — 13 October 2026
           </h3>
           <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '1rem' }}>
-            Audited against Chapter 1 & SRS acceptance criteria. Empirical measurements verified through automated test suites.
+            These are saved, scoped evaluation results. They are separate from live activity and do not establish real-world accuracy.
           </p>
 
           <div className="table-scroll" role="region" aria-label="PlatformMetrics data table" tabIndex={0}>
@@ -142,7 +143,7 @@ export default function PlatformMetricsPage({ currentUser }) {
               <thead>
                 <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
                   <th scope="col" style={{ padding: '0.5rem' }}>Subsystem</th>
-                  <th scope="col" style={{ padding: '0.5rem' }}>Metric Target</th>
+                  <th scope="col" style={{ padding: '0.5rem' }}>Evaluation scope</th>
                   <th scope="col" style={{ padding: '0.5rem' }}>Empirical Result</th>
                   <th scope="col" style={{ padding: '0.5rem' }}>Latency</th>
                   <th scope="col" style={{ padding: '0.5rem' }}>Status</th>
@@ -150,50 +151,50 @@ export default function PlatformMetricsPage({ currentUser }) {
               </thead>
               <tbody>
                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>DLP Engine (Regex + Presidio)</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>Recall &ge; 90%, FPR &le; 5%</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--success-color)', fontWeight: 600 }}>
-                    Recall: 100%, Precision: 100%, FPR: 0.00%
+                  <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>DLP patterns and Arabic NER</td>
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>120 publisher-labeled synthetic texts</td>
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                    {deliveryEvidence.pii.fully_covered}/{deliveryEvidence.pii.expected_spans} annotated spans fully covered
                   </td>
-                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>0.001 s</td>
+                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>{(deliveryEvidence.pii.latency.p95_ms / 1000).toFixed(3)} s (p95)</td>
                   <td style={{ padding: '0.65rem 0.5rem' }}>
-                    <span className="pill-badge pill-allow">VALIDATED</span>
+                    <span className="pill-badge pill-escalate">GAPS FOUND</span>
                   </td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>RawNet2 Voice Spoof Detection</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>EER &le; 8.0%, ROC-AUC &ge; 0.90</td>
+                  <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>RawNet2 voice baseline</td>
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>60 official curated audio samples</td>
                   <td style={{ padding: '0.65rem 0.5rem', color: 'var(--warning-color)' }}>
-                    ASVspoof Benchmark: EER 5.2% (Literature)
+                    {deliveryEvidence.voice.confusion.fp}/20 genuine falsely flagged; {deliveryEvidence.voice.confusion.fn}/40 spoof missed
                   </td>
-                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>0.000 s</td>
+                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>{(deliveryEvidence.voice.latency.p95_ms / 1000).toFixed(3)} s (p95)</td>
                   <td style={{ padding: '0.65rem 0.5rem' }}>
-                    <span className="pill-badge pill-escalate">DSP FALLBACK</span>
+                    <span className="pill-badge pill-escalate">EXPERIMENTAL</span>
                   </td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                  <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>mBERT Social Engineering Head</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>Macro F1 &ge; 0.80 across labels</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--success-color)', fontWeight: 600 }}>
-                    F1: 0.92 (Synthetic / Spoken Evaluation Corpus)
+                  <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>English social keyword rules</td>
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>80 synthetic variants of 20 situations</td>
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                    Micro F1: {deliveryEvidence.social.micro.f1.toFixed(3)}; not human-reviewed
                   </td>
-                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>0.001 s</td>
+                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>{deliveryEvidence.social.latency.p95_ms.toFixed(2)} ms (p95)</td>
                   <td style={{ padding: '0.65rem 0.5rem' }}>
-                    <span className="pill-badge pill-allow">VALIDATED</span>
+                    <span className="pill-badge pill-escalate">HEURISTIC</span>
                   </td>
                 </tr>
 
                 <tr style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
                   <td style={{ padding: '0.65rem 0.5rem', fontWeight: 600 }}>Phase 2 XGBoost + SHAP Explainability</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>Macro F1 &ge; 0.85, TreeExplainer Attributions</td>
-                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--success-color)', fontWeight: 600 }}>
-                    Accuracy: 95.8%, Macro F1: 0.94, ROC-AUC: 0.98
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)' }}>Independent validation pending</td>
+                  <td style={{ padding: '0.65rem 0.5rem', color: 'var(--text-secondary)', fontWeight: 600 }}>
+                    No validated benchmark
                   </td>
-                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>0.002 s</td>
+                  <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace' }}>Not measured</td>
                   <td style={{ padding: '0.65rem 0.5rem' }}>
-                    <span className="pill-badge pill-allow">VALIDATED</span>
+                    <span className="pill-badge pill-escalate">UNVERIFIED</span>
                   </td>
                 </tr>
               </tbody>
@@ -201,7 +202,7 @@ export default function PlatformMetricsPage({ currentUser }) {
           </div>
 
           <div style={{ marginTop: '0.75rem', padding: '0.5rem 0.75rem', background: 'rgba(0,0,0,0.2)', borderRadius: '4px', fontSize: '0.75rem', color: 'var(--text-muted)' }}>
-            <strong>Compliance Statement:</strong> Phase 2 XGBoost multi-class risk classifier with SHAP TreeExplainer local feature attributions is trained and active. RawNet2 utilizes deterministic acoustic DSP inspection in offline dev mode.
+            <strong>Evidence limits:</strong> Policy decisions do not certify model correctness. RawNet2 checkpoint mapping is verified; calibration and real-world reliability remain unestablished. The unverified CNN is inactive.
           </div>
         </div>
       </div>

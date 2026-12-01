@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useLocale } from '../components/Locale';
 import { securityApi } from '../services/apiClient';
 
 const PRESET_SCENARIOS = [
@@ -21,7 +22,9 @@ const PRESET_SCENARIOS = [
 ];
 
 export default function PromptScannerPage({ currentUser }) {
-  const [prompt, setPrompt] = useState(PRESET_SCENARIOS[1].text);
+  const { t } = useLocale();
+  const [prompt, setPrompt] = useState('');
+  function editPrompt(value) { setPrompt(value); setResult(null); setError(null); setRestoredTokens({}); }
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [error, setError] = useState(null);
@@ -29,7 +32,9 @@ export default function PromptScannerPage({ currentUser }) {
   const [restoreLoading, setRestoreLoading] = useState({});
 
   const handleScan = async () => {
+    if (loading || !prompt.trim()) return;
     setLoading(true);
+    setResult(null);
     setError(null);
     setRestoredTokens({});
 
@@ -52,7 +57,7 @@ export default function PromptScannerPage({ currentUser }) {
         [tokenId]: res.data.originalValue
       }));
     } catch (err) {
-      alert(`Restoration failed: ${err.message}`);
+      setError(err.message);
     } finally {
       setRestoreLoading((prev) => ({ ...prev, [tokenId]: false }));
     }
@@ -66,41 +71,44 @@ export default function PromptScannerPage({ currentUser }) {
         <div className="card-title-row">
           <h2 className="card-title">
             <span className="badge-platform">DLP & NLP</span>
-            Inspect a prompt
+            {t('Inspect text before sharing')}
           </h2>
           <span style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>
-            Reversible AES-256 Tokenization & Social Engineering Defense
+            {t('Check for sensitive data and suspicious instructions')}
           </span>
         </div>
 
         <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1rem' }}>
-          Inspect prompts before they reach external LLMs. Identifies structured credentials (API keys, passwords), financial tokens, and coercive persuasion tactics.
+          {t('Paste text to check for sensitive information and suspicious requests. This inspection does not send your text to AI.')}
         </p>
 
-        <label className="metric-label" htmlFor="prompt-input">Prompt to inspect</label>
+        <label className="metric-label" htmlFor="prompt-input">{t('Text to inspect')}</label>
         <textarea
           id="prompt-input"
           className="cyber-textarea"
           value={prompt}
-          onChange={(e) => setPrompt(e.target.value)}
-          placeholder="Enter prompt or LLM query to scan..."
+          onChange={(e) => editPrompt(e.target.value)}
+          disabled={loading}
+          maxLength={8000}
+          placeholder={t("Paste the text you want to check…")}
         />
 
         <div className="prompt-actions">
           <button className="btn-primary" onClick={handleScan} disabled={loading || !prompt.trim()}>
-            {loading ? 'Analyzing Security...' : 'Scan & Apply Security Policy'}
+            {t(loading ? 'Inspecting text…' : 'Inspect text')}
           </button>
 
           <div className="scenarios-grid">
-            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', alignSelf: 'center' }}>Presets:</span>
+            <span style={{ fontSize: '0.8rem', color: 'var(--text-muted)', alignSelf: 'center' }}>{t('Try a fictional example:')}</span>
             {PRESET_SCENARIOS.map((sc) => (
               <button
-                key={sc.name}
+                key={t(sc.name)}
                 type="button"
                 className="scenario-pill"
-                onClick={() => setPrompt(sc.text)}
+                disabled={loading}
+                onClick={() => editPrompt(sc.text)}
               >
-                {sc.name}
+                {t(sc.name)}
               </button>
             ))}
           </div>
@@ -108,44 +116,46 @@ export default function PromptScannerPage({ currentUser }) {
 
         {error && (
           <div className="alert-error" role="alert">
-            {error}
+            {t(error)}
           </div>
         )}
       </div>
 
+      {loading && <p className="page-feedback" role="status">{t("Inspecting text…")}</p>}
       {result && (
         <div className="glass-card">
           <div className="card-title-row">
-            <h3 className="card-title">Security Engine Decision</h3>
+            <h3 className="card-title">{t('Inspection result')}</h3>
             <span className={`badge-action badge-${result.action.toLowerCase()}`}>
               Action: {result.action}
             </span>
           </div>
 
+          <p className="decision-next-step">{t(result.action === 'BLOCK' || result.action === 'ESCALATE' ? 'Remove the flagged information or ask your security team before sharing.' : 'Review the protected preview before copying or sharing it.')}</p>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 200px), 1fr))', gap: '1rem', marginBottom: '1.5rem' }}>
             <div style={{ background: 'var(--bg-primary)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-              <div className="metric-label">Fused Risk Score</div>
+              <div className="metric-label">{t('Risk score')}</div>
               <div style={{ fontSize: '1.5rem', fontWeight: 700, color: result.risk.level === 'HIGH' ? 'var(--accent-rose)' : result.risk.level === 'MEDIUM' ? 'var(--accent-amber)' : 'var(--accent-emerald)' }}>
                 {result.risk.score.toFixed(4)} ({result.risk.level})
               </div>
             </div>
 
             <div style={{ background: 'var(--bg-primary)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-              <div className="metric-label">Policy Triggered</div>
+              <div className="metric-label">{t('Matched rule')}</div>
               <div style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-primary)', marginTop: '0.3rem' }}>
                 {result.policyTriggered}
               </div>
             </div>
 
             <div style={{ background: 'var(--bg-primary)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-              <div className="metric-label">DLP Entities Found</div>
+              <div className="metric-label">{t('Sensitive fields')}</div>
               <div style={{ fontSize: '1.5rem', fontWeight: 700, color: result.dlp.hasSensitiveData ? 'var(--accent-amber)' : 'var(--text-primary)' }}>
                 {result.dlp.tokensGenerated}
               </div>
             </div>
 
             <div style={{ background: 'var(--bg-primary)', padding: '1rem', borderRadius: 'var(--radius-sm)', border: '1px solid var(--border-color)' }}>
-              <div className="metric-label">Social Engineering Threats</div>
+              <div className="metric-label">{t('Suspicious patterns')}</div>
               <div style={{ fontSize: '1.1rem', fontWeight: 600, color: result.socialEngineering.threatsDetected.length ? 'var(--accent-rose)' : 'var(--text-primary)', marginTop: '0.3rem' }}>
                 {result.socialEngineering.threatsDetected.length > 0 ? result.socialEngineering.threatsDetected.join(', ') : 'None'}
               </div>
@@ -154,7 +164,7 @@ export default function PromptScannerPage({ currentUser }) {
 
           <div className="output-box">
             <h4 style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
-              Sanitized Prompt Outgoing to Model
+              {t('Protected text preview — not sent to AI')}
             </h4>
             <div style={{ background: '#070b14', padding: '1rem', borderRadius: 'var(--radius-sm)', fontFamily: 'monospace', fontSize: '0.95rem', border: '1px solid var(--border-color)', wordBreak: 'break-all' }}>
               {result.processedPrompt}
@@ -164,16 +174,16 @@ export default function PromptScannerPage({ currentUser }) {
           {result.dlp.entitiesDetected && result.dlp.entitiesDetected.length > 0 && (
             <div style={{ marginTop: '1.5rem' }}>
               <h4 style={{ color: 'var(--text-secondary)', fontSize: '0.85rem', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
-                Detected Sensitive Entities & Token Mappings
+                {t('Detected sensitive fields')}
               </h4>
               <div className="table-scroll" role="region" aria-label="Detected sensitive entities" tabIndex={0}><table className="cyber-table">
                 <thead>
                   <tr>
-                    <th scope="col">Entity Type</th>
-                    <th scope="col">Category</th>
-                    <th scope="col">Confidence</th>
-                    <th scope="col">Severity</th>
-                    <th scope="col">Restoration Status</th>
+                    <th scope="col">{t('Field type')}</th>
+                    <th scope="col">{t('Category')}</th>
+                    <th scope="col">{t('Confidence')}</th>
+                    <th scope="col">{t('Severity')}</th>
+                    <th scope="col">{t('Access to original value')}</th>
                   </tr>
                 </thead>
                 <tbody>

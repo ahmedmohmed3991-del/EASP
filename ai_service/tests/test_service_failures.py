@@ -1,6 +1,7 @@
 import asyncio
 import importlib
 import io
+import threading
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -13,7 +14,7 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
         # No downloads or heavyweight model construction in boundary tests.
         real_import = importlib.import_module
         engines = {
-            'audio.processor': 'AudioProcessor', 'voice_deepfake.detector': 'RawNet2VoiceDetector',
+            'audio.processor': 'AudioProcessor', 'voice_deepfake.detector': 'create_voice_detector',
             'voice_deepfake.speaker_profiler': 'SpeakerFrequencyProfiler', 'audio.transcriber': 'SpeechTranscriber',
             'risk_engine': 'XGBoostRiskEngine'
         }
@@ -42,6 +43,34 @@ class ServiceTests(unittest.IsolatedAsyncioTestCase):
             with self.assertRaises(HTTPException) as error:
                 await s.audio_transcribe(UploadFile(io.BytesIO(b'audio')))
             self.assertEqual(error.exception.status_code, 503)
+
+    async def test_slow_audio_keeps_service_responsive_and_rejects_parallel_inference(self):
+        s = self.service
+        started, release = threading.Event(), threading.Event()
+        result = {'success': True, 'transcript': 'Synthetic test speech'}
+
+        def transcribe(_):
+            started.set()
+            if not release.wait(timeout=3):
+                raise RuntimeError('Test worker was not released')
+            return result
+
+        processor = SimpleNamespace(load_wav_bytes=lambda _: [0.1], trim_silence=lambda x: x)
+        with patch.object(s, 'audio_processor', processor), \
+             patch.object(s, 'transcriber', SimpleNamespace(model_loaded=True, transcribe=transcribe)):
+            task = asyncio.create_task(s.audio_transcribe(UploadFile(io.BytesIO(b'audio'))))
+            try:
+                self.assertTrue(await asyncio.to_thread(started.wait, 4))
+                self.assertFalse(task.done(), 'Audio inference blocked the service event loop')
+                self.assertEqual(s.health().service, 'easp-ai-service')
+                with self.assertRaises(HTTPException) as error:
+                    await s.audio_transcribe(UploadFile(io.BytesIO(b'other audio')))
+                self.assertEqual(error.exception.status_code, 503)
+            finally:
+                release.set()
+                completed = await task
+            self.assertEqual(completed['data'], result)
+            self.assertEqual((await s.audio_transcribe(UploadFile(io.BytesIO(b'audio'))))['data'], result)
 
     def test_health_reports_unavailable_models(self):
         self.assertEqual(self.service.health().status, 'degraded')

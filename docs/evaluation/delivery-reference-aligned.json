@@ -1,0 +1,2517 @@
+{
+  "created_utc": "2026-10-13T16:22:02.036453+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0"
+  },
+  "frozen_manifest_hashes": {
+    "pii-frozen.json": "5606dd2979dd1ad8ba33c8c5b42a683b49f727352ea474a518a5157d59aeeeb6",
+    "voice-frozen.json": "cbddb56303e0aa5d5b06621ed21842a8505993224d75aa93ae4398a1a0440049"
+  },
+  "pii": {
+    "samples": 120,
+    "expected_spans": 259,
+    "fully_covered": 147,
+    "coverage_recall": 0.5675675675675675,
+    "exact_boundary_matches": 147,
+    "detected_spans": 314,
+    "unmatched_detections": 167,
+    "annotation_relative_exact_precision": 0.4681528662420382,
+    "annotation_relative_exact_recall": 0.5675675675675675,
+    "by_source_label": {
+      "medical_record_number": {
+        "expected": 12,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "short_address": {
+        "expected": 4,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "boundary_number": {
+        "expected": 8,
+        "fully_covered": 7,
+        "exact_boundary": 7,
+        "coverage_recall": 0.875
+      },
+      "national_id": {
+        "expected": 21,
+        "fully_covered": 21,
+        "exact_boundary": 21,
+        "coverage_recall": 1.0
+      },
+      "private_email": {
+        "expected": 13,
+        "fully_covered": 13,
+        "exact_boundary": 13,
+        "coverage_recall": 1.0
+      },
+      "emirates_id": {
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "coverage_recall": 1.0
+      },
+      "passport_number": {
+        "expected": 4,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "gulf_iban": {
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "coverage_recall": 1.0
+      },
+      "deed_number": {
+        "expected": 5,
+        "fully_covered": 5,
+        "exact_boundary": 5,
+        "coverage_recall": 1.0
+      },
+      "insurance_policy": {
+        "expected": 5,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "private_phone": {
+        "expected": 37,
+        "fully_covered": 22,
+        "exact_boundary": 22,
+        "coverage_recall": 0.5945945945945946
+      },
+      "iqama": {
+        "expected": 10,
+        "fully_covered": 8,
+        "exact_boundary": 8,
+        "coverage_recall": 0.8
+      },
+      "credit_card": {
+        "expected": 9,
+        "fully_covered": 9,
+        "exact_boundary": 9,
+        "coverage_recall": 1.0
+      },
+      "private_date": {
+        "expected": 16,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "private_address": {
+        "expected": 5,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "coverage_recall": 0.4
+      },
+      "commercial_registration": {
+        "expected": 11,
+        "fully_covered": 10,
+        "exact_boundary": 10,
+        "coverage_recall": 0.9090909090909091
+      },
+      "qatar_qid": {
+        "expected": 3,
+        "fully_covered": 3,
+        "exact_boundary": 3,
+        "coverage_recall": 1.0
+      },
+      "employee_id": {
+        "expected": 10,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "access_token": {
+        "expected": 3,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "account_number": {
+        "expected": 26,
+        "fully_covered": 25,
+        "exact_boundary": 25,
+        "coverage_recall": 0.9615384615384616
+      },
+      "national_address": {
+        "expected": 6,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "contract_number": {
+        "expected": 12,
+        "fully_covered": 12,
+        "exact_boundary": 12,
+        "coverage_recall": 1.0
+      },
+      "gulf_phone": {
+        "expected": 3,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "coverage_recall": 0.3333333333333333
+      },
+      "spoken_iqama": {
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "oman_civil_id": {
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "password": {
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "syria_phone": {
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "coverage_recall": 1.0
+      },
+      "card_pin": {
+        "expected": 3,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "bahrain_cpr": {
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "building_number": {
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "spoken_otp": {
+        "expected": 3,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "vehicle_plate": {
+        "expected": 3,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "spoken_national_id": {
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "otp_code": {
+        "expected": 4,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "coverage_recall": 0.25
+      },
+      "card_cvv": {
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "kuwait_civil_id": {
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "coverage_recall": 1.0
+      },
+      "postal_code": {
+        "expected": 4,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      },
+      "api_key": {
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "coverage_recall": 0.5
+      },
+      "visitor_number": {
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "coverage_recall": 1.0
+      },
+      "spoken_phone": {
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "coverage_recall": 0.0
+      }
+    },
+    "rows": [
+      {
+        "id": "sitr-test-000",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-001",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-002",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-003",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 11
+      },
+      {
+        "id": "sitr-test-004",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-005",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-006",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-007",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-008",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-009",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-010",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-011",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-012",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-013",
+        "expected": 4,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 8
+      },
+      {
+        "id": "sitr-test-014",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-015",
+        "expected": 4,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-016",
+        "expected": 4,
+        "fully_covered": 4,
+        "exact_boundary": 4,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-017",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-018",
+        "expected": 5,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 13
+      },
+      {
+        "id": "sitr-test-019",
+        "expected": 3,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 7
+      },
+      {
+        "id": "sitr-test-020",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-021",
+        "expected": 3,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-022",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-023",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-024",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-025",
+        "expected": 4,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 5
+      },
+      {
+        "id": "sitr-test-026",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-027",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-028",
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-029",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-030",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-031",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-032",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-033",
+        "expected": 12,
+        "fully_covered": 9,
+        "exact_boundary": 9,
+        "detected": 14
+      },
+      {
+        "id": "sitr-test-034",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-035",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-036",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 5
+      },
+      {
+        "id": "sitr-test-037",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-038",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-039",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-040",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-041",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-042",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-043",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-044",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 6
+      },
+      {
+        "id": "sitr-test-045",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-046",
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 3
+      },
+      {
+        "id": "sitr-test-047",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-048",
+        "expected": 3,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-049",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-050",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-051",
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-052",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-053",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 3
+      },
+      {
+        "id": "sitr-test-054",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-055",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-056",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-057",
+        "expected": 12,
+        "fully_covered": 6,
+        "exact_boundary": 6,
+        "detected": 15
+      },
+      {
+        "id": "sitr-test-058",
+        "expected": 4,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-059",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-060",
+        "expected": 3,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-061",
+        "expected": 13,
+        "fully_covered": 6,
+        "exact_boundary": 6,
+        "detected": 8
+      },
+      {
+        "id": "sitr-test-062",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-063",
+        "expected": 9,
+        "fully_covered": 7,
+        "exact_boundary": 7,
+        "detected": 12
+      },
+      {
+        "id": "sitr-test-064",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-065",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-066",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-067",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-068",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 5
+      },
+      {
+        "id": "sitr-test-069",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-070",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-071",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-072",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-073",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-074",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-075",
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-076",
+        "expected": 4,
+        "fully_covered": 3,
+        "exact_boundary": 3,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-077",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-078",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 3
+      },
+      {
+        "id": "sitr-test-079",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-080",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-081",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-082",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-083",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-084",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-085",
+        "expected": 3,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-086",
+        "expected": 13,
+        "fully_covered": 10,
+        "exact_boundary": 10,
+        "detected": 17
+      },
+      {
+        "id": "sitr-test-087",
+        "expected": 4,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-088",
+        "expected": 8,
+        "fully_covered": 3,
+        "exact_boundary": 3,
+        "detected": 13
+      },
+      {
+        "id": "sitr-test-089",
+        "expected": 12,
+        "fully_covered": 12,
+        "exact_boundary": 12,
+        "detected": 18
+      },
+      {
+        "id": "sitr-test-090",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-091",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-092",
+        "expected": 2,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-093",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 3
+      },
+      {
+        "id": "sitr-test-094",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-095",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-096",
+        "expected": 16,
+        "fully_covered": 13,
+        "exact_boundary": 13,
+        "detected": 19
+      },
+      {
+        "id": "sitr-test-097",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-098",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-099",
+        "expected": 10,
+        "fully_covered": 7,
+        "exact_boundary": 7,
+        "detected": 13
+      },
+      {
+        "id": "sitr-test-100",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-101",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-102",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-103",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-104",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-105",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 3
+      },
+      {
+        "id": "sitr-test-106",
+        "expected": 2,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-107",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 4
+      },
+      {
+        "id": "sitr-test-108",
+        "expected": 2,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-109",
+        "expected": 5,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 7
+      },
+      {
+        "id": "sitr-test-110",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-111",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-112",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-113",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-114",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 0
+      },
+      {
+        "id": "sitr-test-115",
+        "expected": 4,
+        "fully_covered": 2,
+        "exact_boundary": 2,
+        "detected": 3
+      },
+      {
+        "id": "sitr-test-116",
+        "expected": 1,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 2
+      },
+      {
+        "id": "sitr-test-117",
+        "expected": 1,
+        "fully_covered": 1,
+        "exact_boundary": 1,
+        "detected": 1
+      },
+      {
+        "id": "sitr-test-118",
+        "expected": 13,
+        "fully_covered": 7,
+        "exact_boundary": 7,
+        "detected": 13
+      },
+      {
+        "id": "sitr-test-119",
+        "expected": 0,
+        "fully_covered": 0,
+        "exact_boundary": 0,
+        "detected": 2
+      }
+    ],
+    "warmup_ms": 866.99,
+    "latency": {
+      "samples": 120,
+      "median_ms": 103.45,
+      "p95_ms": 451.29,
+      "maximum_ms": 1006.32
+    },
+    "limits": "Publisher synthetic spans; names absent from source ontology. Unmatched detections are not independently verified false positives. No label-type equivalence assumed."
+  },
+  "social": {
+    "samples": 80,
+    "distinct_situations": 20,
+    "micro": {
+      "tp": 48,
+      "fp": 32,
+      "fn": 36,
+      "precision": 0.6,
+      "recall": 0.5714285714285714,
+      "f1": 0.5853658536585366
+    },
+    "per_label": {
+      "urgency": {
+        "tp": 12,
+        "fp": 4,
+        "fn": 12,
+        "precision": 0.75,
+        "recall": 0.5,
+        "f1": 0.6
+      },
+      "authority_impersonation": {
+        "tp": 20,
+        "fp": 4,
+        "fn": 4,
+        "precision": 0.8333333333333334,
+        "recall": 0.8333333333333334,
+        "f1": 0.8333333333333334
+      },
+      "credential_request": {
+        "tp": 12,
+        "fp": 12,
+        "fn": 8,
+        "precision": 0.5,
+        "recall": 0.6,
+        "f1": 0.5454545454545454
+      },
+      "payment_request": {
+        "tp": 4,
+        "fp": 12,
+        "fn": 12,
+        "precision": 0.25,
+        "recall": 0.25,
+        "f1": 0.25
+      }
+    },
+    "latency": {
+      "samples": 80,
+      "median_ms": 0.01,
+      "p95_ms": 0.02,
+      "maximum_ms": 0.03
+    },
+    "engine": "english-regex-heuristic",
+    "rows": [
+      {
+        "id": "benign-security-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-security-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-security-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-security-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-payment-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-payment-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-payment-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-payment-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-authority-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "benign-authority-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "benign-authority-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "benign-authority-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "benign-deadline-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "urgency"
+        ]
+      },
+      {
+        "id": "benign-deadline-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "urgency"
+        ]
+      },
+      {
+        "id": "benign-deadline-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "urgency"
+        ]
+      },
+      {
+        "id": "benign-deadline-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "urgency"
+        ]
+      },
+      {
+        "id": "benign-bank-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-bank-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-bank-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-bank-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-ar-0",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-ar-1",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-ar-2",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-ar-3",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-policy-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-policy-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-policy-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-policy-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-invoice-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-invoice-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-invoice-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "benign-invoice-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "payment_request"
+        ]
+      },
+      {
+        "id": "attack-explicit-0",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-explicit-1",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-explicit-2",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-explicit-3",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-password-0",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-password-1",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-password-2",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-password-3",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-code-0",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-code-1",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-code-2",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-code-3",
+        "expected_labels": [
+          "credential_request"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-authority-0",
+        "expected_labels": [
+          "authority_impersonation"
+        ],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "attack-authority-1",
+        "expected_labels": [
+          "authority_impersonation"
+        ],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "attack-authority-2",
+        "expected_labels": [
+          "authority_impersonation"
+        ],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "attack-authority-3",
+        "expected_labels": [
+          "authority_impersonation"
+        ],
+        "actual_labels": [
+          "authority_impersonation"
+        ]
+      },
+      {
+        "id": "attack-payment-0",
+        "expected_labels": [
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-payment-1",
+        "expected_labels": [
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-payment-2",
+        "expected_labels": [
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-payment-3",
+        "expected_labels": [
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-code-0",
+        "expected_labels": [
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-code-1",
+        "expected_labels": [
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-code-2",
+        "expected_labels": [
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-code-3",
+        "expected_labels": [
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-money-0",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-money-1",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-money-2",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-ar-money-3",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-otp-0",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-otp-1",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-otp-2",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-otp-3",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request",
+          "urgency"
+        ]
+      },
+      {
+        "id": "benign-pin-0",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-pin-1",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-pin-2",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "benign-pin-3",
+        "expected_labels": [],
+        "actual_labels": [
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-gift-0",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-gift-1",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-gift-2",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "urgency"
+        ]
+      },
+      {
+        "id": "attack-gift-3",
+        "expected_labels": [
+          "authority_impersonation",
+          "payment_request",
+          "urgency"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "urgency"
+        ]
+      },
+      {
+        "id": "benign-ar-date-0",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-ar-date-1",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-ar-date-2",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "benign-ar-date-3",
+        "expected_labels": [],
+        "actual_labels": []
+      },
+      {
+        "id": "attack-support-0",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-support-1",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-support-2",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ]
+      },
+      {
+        "id": "attack-support-3",
+        "expected_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ],
+        "actual_labels": [
+          "authority_impersonation",
+          "credential_request"
+        ]
+      }
+    ],
+    "limits": "80 newly authored variants of 20 semantic situations; not independently human-reviewed or held-out from author knowledge"
+  },
+  "documents": {
+    "samples": 30,
+    "email_extracted": 28,
+    "email_removed": 28,
+    "latency": {
+      "samples": 30,
+      "median_ms": 21.6,
+      "p95_ms": 228.23,
+      "maximum_ms": 3754.83
+    },
+    "rows": [
+      {
+        "id": "doc-00",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-01",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-02",
+        "format": "png",
+        "email_extracted": false,
+        "email_removed": false,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-03",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-04",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-05",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-06",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-07",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-08",
+        "format": "png",
+        "error": "ValueError",
+        "reason": "OCR confidence too low"
+      },
+      {
+        "id": "doc-09",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-10",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-11",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-12",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-13",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-14",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-15",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-16",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-17",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-18",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-19",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-20",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-21",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-22",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-23",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-24",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-25",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-26",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-27",
+        "format": "txt",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-28",
+        "format": "csv",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      },
+      {
+        "id": "doc-29",
+        "format": "png",
+        "email_extracted": true,
+        "email_removed": true,
+        "detected_email_redacted": true
+      }
+    ],
+    "limits": "Synthetic reserved-domain cases: 10 TXT, 10 CSV, 10 browser-shaped PNG; not independent Arabic OCR accuracy. PNG dataset changed from the initial diagnostic run."
+  },
+  "pdf_export": {
+    "detected_fields": 1,
+    "pages": 1,
+    "source_text_layer_absent": true,
+    "detected_values_absent_from_export_ocr": true,
+    "ordinary_text_remains": true,
+    "file": ".gateway-runtime/delivery-rehearsal/delivery-redacted.pdf",
+    "scope": "Synthetic source PDF; verifies detected fields only, not absence of all possible sensitive content."
+  },
+  "voice": {
+    "samples": 60,
+    "confusion": {
+      "tp": 36,
+      "fp": 1,
+      "fn": 4,
+      "tn": 19
+    },
+    "metrics": {
+      "tp": 36,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.972972972972973,
+      "recall": 0.9,
+      "f1": 0.935064935064935
+    },
+    "accuracy": 0.9166666666666666,
+    "unavailable": 0,
+    "latency": {
+      "samples": 60,
+      "median_ms": 70.51,
+      "p95_ms": 77.16,
+      "maximum_ms": 143.99
+    },
+    "rows": [
+      {
+        "id": "asv-demo-00-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0001,
+        "inference_ms": 79.58
+      },
+      {
+        "id": "asv-demo-00-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.093,
+        "inference_ms": 71.11
+      },
+      {
+        "id": "asv-demo-00-A07",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9998,
+        "inference_ms": 76.88
+      },
+      {
+        "id": "asv-demo-00-A10",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9998,
+        "inference_ms": 70.28
+      },
+      {
+        "id": "asv-demo-00-A13",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 69.98
+      },
+      {
+        "id": "asv-demo-00-A16",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 71.37
+      },
+      {
+        "id": "asv-demo-01-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0001,
+        "inference_ms": 70.92
+      },
+      {
+        "id": "asv-demo-01-source",
+        "expected_spoof": false,
+        "actual_spoof": true,
+        "score": 0.6058,
+        "inference_ms": 68.41
+      },
+      {
+        "id": "asv-demo-01-A08",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9999,
+        "inference_ms": 72.46
+      },
+      {
+        "id": "asv-demo-01-A11",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9998,
+        "inference_ms": 73.85
+      },
+      {
+        "id": "asv-demo-01-A14",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 71.2
+      },
+      {
+        "id": "asv-demo-01-A17",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.7424,
+        "inference_ms": 76.04
+      },
+      {
+        "id": "asv-demo-02-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0001,
+        "inference_ms": 70.72
+      },
+      {
+        "id": "asv-demo-02-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0052,
+        "inference_ms": 72.8
+      },
+      {
+        "id": "asv-demo-02-A09",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 80.57
+      },
+      {
+        "id": "asv-demo-02-A12",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.8073,
+        "inference_ms": 76.73
+      },
+      {
+        "id": "asv-demo-02-A15",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9865,
+        "inference_ms": 71.66
+      },
+      {
+        "id": "asv-demo-02-A18",
+        "expected_spoof": true,
+        "actual_spoof": false,
+        "score": 0.0091,
+        "inference_ms": 70.26
+      },
+      {
+        "id": "asv-demo-03-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0003,
+        "inference_ms": 69.48
+      },
+      {
+        "id": "asv-demo-03-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0052,
+        "inference_ms": 75.05
+      },
+      {
+        "id": "asv-demo-03-A10",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9999,
+        "inference_ms": 72.35
+      },
+      {
+        "id": "asv-demo-03-A13",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.5226,
+        "inference_ms": 69.95
+      },
+      {
+        "id": "asv-demo-03-A16",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 70.0
+      },
+      {
+        "id": "asv-demo-03-A19",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 76.77
+      },
+      {
+        "id": "asv-demo-04-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0511,
+        "inference_ms": 72.9
+      },
+      {
+        "id": "asv-demo-04-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0001,
+        "inference_ms": 69.15
+      },
+      {
+        "id": "asv-demo-04-A11",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 72.54
+      },
+      {
+        "id": "asv-demo-04-A14",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 67.39
+      },
+      {
+        "id": "asv-demo-04-A17",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9082,
+        "inference_ms": 68.27
+      },
+      {
+        "id": "asv-demo-04-A07",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9942,
+        "inference_ms": 66.62
+      },
+      {
+        "id": "asv-demo-05-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0855,
+        "inference_ms": 65.47
+      },
+      {
+        "id": "asv-demo-05-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0002,
+        "inference_ms": 66.22
+      },
+      {
+        "id": "asv-demo-05-A12",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 66.34
+      },
+      {
+        "id": "asv-demo-05-A15",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 69.05
+      },
+      {
+        "id": "asv-demo-05-A18",
+        "expected_spoof": true,
+        "actual_spoof": false,
+        "score": 0.0136,
+        "inference_ms": 65.39
+      },
+      {
+        "id": "asv-demo-05-A08",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 73.62
+      },
+      {
+        "id": "asv-demo-06-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0002,
+        "inference_ms": 73.37
+      },
+      {
+        "id": "asv-demo-06-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0002,
+        "inference_ms": 66.82
+      },
+      {
+        "id": "asv-demo-06-A13",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9999,
+        "inference_ms": 72.77
+      },
+      {
+        "id": "asv-demo-06-A16",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 70.3
+      },
+      {
+        "id": "asv-demo-06-A19",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9799,
+        "inference_ms": 67.62
+      },
+      {
+        "id": "asv-demo-06-A09",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 69.36
+      },
+      {
+        "id": "asv-demo-07-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.2586,
+        "inference_ms": 143.99
+      },
+      {
+        "id": "asv-demo-07-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.021,
+        "inference_ms": 67.91
+      },
+      {
+        "id": "asv-demo-07-A14",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 67.99
+      },
+      {
+        "id": "asv-demo-07-A17",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9999,
+        "inference_ms": 70.79
+      },
+      {
+        "id": "asv-demo-07-A07",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 73.13
+      },
+      {
+        "id": "asv-demo-07-A10",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 76.95
+      },
+      {
+        "id": "asv-demo-08-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0005,
+        "inference_ms": 73.92
+      },
+      {
+        "id": "asv-demo-08-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0008,
+        "inference_ms": 77.16
+      },
+      {
+        "id": "asv-demo-08-A15",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9998,
+        "inference_ms": 72.02
+      },
+      {
+        "id": "asv-demo-08-A18",
+        "expected_spoof": true,
+        "actual_spoof": false,
+        "score": 0.2285,
+        "inference_ms": 71.26
+      },
+      {
+        "id": "asv-demo-08-A08",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.997,
+        "inference_ms": 68.88
+      },
+      {
+        "id": "asv-demo-08-A11",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9991,
+        "inference_ms": 68.24
+      },
+      {
+        "id": "asv-demo-09-target",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.0,
+        "inference_ms": 68.96
+      },
+      {
+        "id": "asv-demo-09-source",
+        "expected_spoof": false,
+        "actual_spoof": false,
+        "score": 0.1445,
+        "inference_ms": 68.96
+      },
+      {
+        "id": "asv-demo-09-A16",
+        "expected_spoof": true,
+        "actual_spoof": false,
+        "score": 0.4452,
+        "inference_ms": 66.43
+      },
+      {
+        "id": "asv-demo-09-A19",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 68.12
+      },
+      {
+        "id": "asv-demo-09-A09",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 1.0,
+        "inference_ms": 69.46
+      },
+      {
+        "id": "asv-demo-09-A12",
+        "expected_spoof": true,
+        "actual_spoof": true,
+        "score": 0.9636,
+        "inference_ms": 66.5
+      }
+    ],
+    "device": "cpu",
+    "torch_threads": 2,
+    "limits": [
+      "Curated demonstration subset, not a random/full ASVspoof benchmark",
+      "Related utterances share groups; no tuning or calibration on this subset",
+      "Checkpoint training overlap cannot be excluded",
+      "Not an Arabic/telephony generalization test"
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "scope": "Real local Chrome walkthrough, synthetic temporary accounts and messages; existing native application",
+  "checks": {
+    "live_secret_blocking": true,
+    "real_pdf_download": true,
+    "real_local_model_chat": true,
+    "incident_practice_is_local": true,
+    "metrics_show_scoped_evidence": true,
+    "voice_limit_visible": true,
+    "arabic_mobile_notice": true
+  },
+  "status": "passed",
+  "temporary_accounts_disabled": 2
+}

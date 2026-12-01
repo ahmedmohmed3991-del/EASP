@@ -1,0 +1,10 @@
+{
+  "source": "https://www.asvspoof.org/asvspoof2021/pre_trained_DF_RawNet2.zip",
+  "documentation": "https://github.com/asvspoof-challenge/2021/tree/main/LA/Baseline-RawNet2",
+  "source_file": "pre_trained_DF_RawNet2.pth",
+  "sha256": "52d8ad5f524a0f600c7c876d7a157a8f06c44a03504d0b2795c852f5e42c9127",
+  "verified_local_identity_date": "2026-10-13",
+  "labels": {"0": "spoof", "1": "bonafide"},
+  "training_provenance": "Official source describes ASVspoof 2019 LA training; generalization and calibration remain unverified locally",
+  "cnn_status": "Retained but disabled in policy scoring because mapping/provenance is unverified"
+}

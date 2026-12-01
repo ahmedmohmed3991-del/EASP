@@ -1,7 +1,16 @@
 # Environment secrets
 .env
 .env.local
+.env.gateway
+.env.production
+backups/
+.gateway-runtime/
 .env.*.local
+.team-runtime/
+.team-offline/
+team-export/
+# Imported 1.26 GB voice weights; identity and configuration are tracked separately.
+ai_service/models/wav2vec2_large_xlsr/model.safetensors
 
 # Node
 node_modules/
@@ -39,3 +48,16 @@ TestResults/
 
 # Python Cache & Testing
 .pytest_cache/
+
+# Large model weights (>100MB rejected by GitHub)
+ai_service/social_engineering/best_mbert_social_engineering.pt
+*.safetensors
+*.onnx
+
+# Tooling / Agent caches
+.ruff_cache/
+.agents/
+*.tmp
+
+# Local frozen synthetic PII fixture (contains synthetic sk_live_ DLP test string blocked by GitHub push protection)
+docs/evaluation/pii-frozen.json

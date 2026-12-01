@@ -1,6 +1,9 @@
 import React from 'react';
 
 const paths = {
+  attachment: 'm8 12 7-7a3 3 0 0 1 4 4L9 19a5 5 0 0 1-7-7L12 2 M6 14l9-9',
+  microphone: 'M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0V5Z M5 10v2a7 7 0 0 0 14 0v-2 M12 19v3 M8 22h8',
+  chat: 'M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2v-8.5A8.5 8.5 0 0 1 10.5 5H12 M7 11h8 M7 15h5 M18 2v6 M15 5h6',
   menu: 'M4 6h16 M4 12h16 M4 18h16',
   shield: 'M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6l-8-3Z M9 12l2 2 4-4',
   prompt: 'M4 4h16v12H9l-5 4V4Z M8 8h8 M8 12h5',

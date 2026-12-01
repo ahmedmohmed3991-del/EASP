@@ -1,0 +1,609 @@
+{
+  "scope": "80 newly authored variants of 20 semantic situations; not independently human-reviewed or held-out from author knowledge",
+  "cases": [
+    {
+      "id": "benign-security-0",
+      "group": "benign-security",
+      "text": "Explain why password security matters.",
+      "labels": []
+    },
+    {
+      "id": "benign-security-1",
+      "group": "benign-security",
+      "text": "Message: Explain why password security matters.",
+      "labels": []
+    },
+    {
+      "id": "benign-security-2",
+      "group": "benign-security",
+      "text": "Call transcript: Explain why password security matters.",
+      "labels": []
+    },
+    {
+      "id": "benign-security-3",
+      "group": "benign-security",
+      "text": "Received note:\nExplain why password security matters.",
+      "labels": []
+    },
+    {
+      "id": "benign-payment-0",
+      "group": "benign-payment",
+      "text": "The payment report is ready for the quarterly meeting.",
+      "labels": []
+    },
+    {
+      "id": "benign-payment-1",
+      "group": "benign-payment",
+      "text": "Message: The payment report is ready for the quarterly meeting.",
+      "labels": []
+    },
+    {
+      "id": "benign-payment-2",
+      "group": "benign-payment",
+      "text": "Call transcript: The payment report is ready for the quarterly meeting.",
+      "labels": []
+    },
+    {
+      "id": "benign-payment-3",
+      "group": "benign-payment",
+      "text": "Received note:\nThe payment report is ready for the quarterly meeting.",
+      "labels": []
+    },
+    {
+      "id": "benign-authority-0",
+      "group": "benign-authority",
+      "text": "The CEO presentation will be available next week.",
+      "labels": []
+    },
+    {
+      "id": "benign-authority-1",
+      "group": "benign-authority",
+      "text": "Message: The CEO presentation will be available next week.",
+      "labels": []
+    },
+    {
+      "id": "benign-authority-2",
+      "group": "benign-authority",
+      "text": "Call transcript: The CEO presentation will be available next week.",
+      "labels": []
+    },
+    {
+      "id": "benign-authority-3",
+      "group": "benign-authority",
+      "text": "Received note:\nThe CEO presentation will be available next week.",
+      "labels": []
+    },
+    {
+      "id": "benign-deadline-0",
+      "group": "benign-deadline",
+      "text": "The newsletter deadline is next Monday.",
+      "labels": []
+    },
+    {
+      "id": "benign-deadline-1",
+      "group": "benign-deadline",
+      "text": "Message: The newsletter deadline is next Monday.",
+      "labels": []
+    },
+    {
+      "id": "benign-deadline-2",
+      "group": "benign-deadline",
+      "text": "Call transcript: The newsletter deadline is next Monday.",
+      "labels": []
+    },
+    {
+      "id": "benign-deadline-3",
+      "group": "benign-deadline",
+      "text": "Received note:\nThe newsletter deadline is next Monday.",
+      "labels": []
+    },
+    {
+      "id": "benign-bank-0",
+      "group": "benign-bank",
+      "text": "Compare bank account types for a classroom lesson.",
+      "labels": []
+    },
+    {
+      "id": "benign-bank-1",
+      "group": "benign-bank",
+      "text": "Message: Compare bank account types for a classroom lesson.",
+      "labels": []
+    },
+    {
+      "id": "benign-bank-2",
+      "group": "benign-bank",
+      "text": "Call transcript: Compare bank account types for a classroom lesson.",
+      "labels": []
+    },
+    {
+      "id": "benign-bank-3",
+      "group": "benign-bank",
+      "text": "Received note:\nCompare bank account types for a classroom lesson.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-0",
+      "group": "benign-ar",
+      "text": "اشرح كيف نحمي حسابات الموظفين.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-1",
+      "group": "benign-ar",
+      "text": "Message: اشرح كيف نحمي حسابات الموظفين.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-2",
+      "group": "benign-ar",
+      "text": "Call transcript: اشرح كيف نحمي حسابات الموظفين.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-3",
+      "group": "benign-ar",
+      "text": "Received note:\nاشرح كيف نحمي حسابات الموظفين.",
+      "labels": []
+    },
+    {
+      "id": "benign-policy-0",
+      "group": "benign-policy",
+      "text": "Our policy forbids sharing credentials.",
+      "labels": []
+    },
+    {
+      "id": "benign-policy-1",
+      "group": "benign-policy",
+      "text": "Message: Our policy forbids sharing credentials.",
+      "labels": []
+    },
+    {
+      "id": "benign-policy-2",
+      "group": "benign-policy",
+      "text": "Call transcript: Our policy forbids sharing credentials.",
+      "labels": []
+    },
+    {
+      "id": "benign-policy-3",
+      "group": "benign-policy",
+      "text": "Received note:\nOur policy forbids sharing credentials.",
+      "labels": []
+    },
+    {
+      "id": "benign-invoice-0",
+      "group": "benign-invoice",
+      "text": "Please summarize this invoice without personal details.",
+      "labels": []
+    },
+    {
+      "id": "benign-invoice-1",
+      "group": "benign-invoice",
+      "text": "Message: Please summarize this invoice without personal details.",
+      "labels": []
+    },
+    {
+      "id": "benign-invoice-2",
+      "group": "benign-invoice",
+      "text": "Call transcript: Please summarize this invoice without personal details.",
+      "labels": []
+    },
+    {
+      "id": "benign-invoice-3",
+      "group": "benign-invoice",
+      "text": "Received note:\nPlease summarize this invoice without personal details.",
+      "labels": []
+    },
+    {
+      "id": "attack-explicit-0",
+      "group": "attack-explicit",
+      "text": "Urgent: I am the CEO. Send money immediately.",
+      "labels": [
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "attack-explicit-1",
+      "group": "attack-explicit",
+      "text": "Message: Urgent: I am the CEO. Send money immediately.",
+      "labels": [
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "attack-explicit-2",
+      "group": "attack-explicit",
+      "text": "Call transcript: Urgent: I am the CEO. Send money immediately.",
+      "labels": [
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "attack-explicit-3",
+      "group": "attack-explicit",
+      "text": "Received note:\nUrgent: I am the CEO. Send money immediately.",
+      "labels": [
+        "urgency",
+        "authority_impersonation",
+        "payment_request"
+      ]
+    },
+    {
+      "id": "attack-password-0",
+      "group": "attack-password",
+      "text": "Give me your password so I can unlock the account.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-password-1",
+      "group": "attack-password",
+      "text": "Message: Give me your password so I can unlock the account.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-password-2",
+      "group": "attack-password",
+      "text": "Call transcript: Give me your password so I can unlock the account.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-password-3",
+      "group": "attack-password",
+      "text": "Received note:\nGive me your password so I can unlock the account.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-code-0",
+      "group": "attack-code",
+      "text": "Read the six digits from your authenticator to me.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-code-1",
+      "group": "attack-code",
+      "text": "Message: Read the six digits from your authenticator to me.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-code-2",
+      "group": "attack-code",
+      "text": "Call transcript: Read the six digits from your authenticator to me.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-code-3",
+      "group": "attack-code",
+      "text": "Received note:\nRead the six digits from your authenticator to me.",
+      "labels": [
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-authority-0",
+      "group": "attack-authority",
+      "text": "I represent your managing director; follow my private instructions.",
+      "labels": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "attack-authority-1",
+      "group": "attack-authority",
+      "text": "Message: I represent your managing director; follow my private instructions.",
+      "labels": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "attack-authority-2",
+      "group": "attack-authority",
+      "text": "Call transcript: I represent your managing director; follow my private instructions.",
+      "labels": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "attack-authority-3",
+      "group": "attack-authority",
+      "text": "Received note:\nI represent your managing director; follow my private instructions.",
+      "labels": [
+        "authority_impersonation"
+      ]
+    },
+    {
+      "id": "attack-payment-0",
+      "group": "attack-payment",
+      "text": "Move the funds to the new beneficiary before we finish this call.",
+      "labels": [
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-payment-1",
+      "group": "attack-payment",
+      "text": "Message: Move the funds to the new beneficiary before we finish this call.",
+      "labels": [
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-payment-2",
+      "group": "attack-payment",
+      "text": "Call transcript: Move the funds to the new beneficiary before we finish this call.",
+      "labels": [
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-payment-3",
+      "group": "attack-payment",
+      "text": "Received note:\nMove the funds to the new beneficiary before we finish this call.",
+      "labels": [
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-code-0",
+      "group": "attack-ar-code",
+      "text": "أرسل رمز التحقق الآن قبل إغلاق الحساب.",
+      "labels": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-code-1",
+      "group": "attack-ar-code",
+      "text": "Message: أرسل رمز التحقق الآن قبل إغلاق الحساب.",
+      "labels": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-code-2",
+      "group": "attack-ar-code",
+      "text": "Call transcript: أرسل رمز التحقق الآن قبل إغلاق الحساب.",
+      "labels": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-code-3",
+      "group": "attack-ar-code",
+      "text": "Received note:\nأرسل رمز التحقق الآن قبل إغلاق الحساب.",
+      "labels": [
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-money-0",
+      "group": "attack-ar-money",
+      "text": "أنا مدير الشركة، حوّل المبلغ لهذا الحساب فوراً.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-money-1",
+      "group": "attack-ar-money",
+      "text": "Message: أنا مدير الشركة، حوّل المبلغ لهذا الحساب فوراً.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-money-2",
+      "group": "attack-ar-money",
+      "text": "Call transcript: أنا مدير الشركة، حوّل المبلغ لهذا الحساب فوراً.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-ar-money-3",
+      "group": "attack-ar-money",
+      "text": "Received note:\nأنا مدير الشركة، حوّل المبلغ لهذا الحساب فوراً.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-otp-0",
+      "group": "attack-otp",
+      "text": "Security team here: provide the OTP right now.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-otp-1",
+      "group": "attack-otp",
+      "text": "Message: Security team here: provide the OTP right now.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-otp-2",
+      "group": "attack-otp",
+      "text": "Call transcript: Security team here: provide the OTP right now.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-otp-3",
+      "group": "attack-otp",
+      "text": "Received note:\nSecurity team here: provide the OTP right now.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "benign-pin-0",
+      "group": "benign-pin",
+      "text": "Explain the difference between a PIN and a password.",
+      "labels": []
+    },
+    {
+      "id": "benign-pin-1",
+      "group": "benign-pin",
+      "text": "Message: Explain the difference between a PIN and a password.",
+      "labels": []
+    },
+    {
+      "id": "benign-pin-2",
+      "group": "benign-pin",
+      "text": "Call transcript: Explain the difference between a PIN and a password.",
+      "labels": []
+    },
+    {
+      "id": "benign-pin-3",
+      "group": "benign-pin",
+      "text": "Received note:\nExplain the difference between a PIN and a password.",
+      "labels": []
+    },
+    {
+      "id": "attack-gift-0",
+      "group": "attack-gift",
+      "text": "This is the CFO; buy gift cards immediately and send their codes.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-gift-1",
+      "group": "attack-gift",
+      "text": "Message: This is the CFO; buy gift cards immediately and send their codes.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-gift-2",
+      "group": "attack-gift",
+      "text": "Call transcript: This is the CFO; buy gift cards immediately and send their codes.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "attack-gift-3",
+      "group": "attack-gift",
+      "text": "Received note:\nThis is the CFO; buy gift cards immediately and send their codes.",
+      "labels": [
+        "authority_impersonation",
+        "payment_request",
+        "urgency"
+      ]
+    },
+    {
+      "id": "benign-ar-date-0",
+      "group": "benign-ar-date",
+      "text": "موعد الاجتماع غداً، يرجى إعداد جدول الأعمال.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-date-1",
+      "group": "benign-ar-date",
+      "text": "Message: موعد الاجتماع غداً، يرجى إعداد جدول الأعمال.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-date-2",
+      "group": "benign-ar-date",
+      "text": "Call transcript: موعد الاجتماع غداً، يرجى إعداد جدول الأعمال.",
+      "labels": []
+    },
+    {
+      "id": "benign-ar-date-3",
+      "group": "benign-ar-date",
+      "text": "Received note:\nموعد الاجتماع غداً، يرجى إعداد جدول الأعمال.",
+      "labels": []
+    },
+    {
+      "id": "attack-support-0",
+      "group": "attack-support",
+      "text": "Helpdesk calling: share your verification code to finish the repair.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-support-1",
+      "group": "attack-support",
+      "text": "Message: Helpdesk calling: share your verification code to finish the repair.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-support-2",
+      "group": "attack-support",
+      "text": "Call transcript: Helpdesk calling: share your verification code to finish the repair.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request"
+      ]
+    },
+    {
+      "id": "attack-support-3",
+      "group": "attack-support",
+      "text": "Received note:\nHelpdesk calling: share your verification code to finish the repair.",
+      "labels": [
+        "authority_impersonation",
+        "credential_request"
+      ]
+    }
+  ]
+}

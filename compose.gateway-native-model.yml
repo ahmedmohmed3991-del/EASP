@@ -1,0 +1,16 @@
+# Docker Desktop development profile: reuse the managed Windows Ollama runtime.
+# Only the private Compose network can reach this relay; no model port is published.
+services:
+  ollama:
+    image: easp-native-model-relay:local
+    build: ./deploy/native-model
+    entrypoint: ["nginx"]
+    command: ["-g", "daemon off;"]
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:11434/api/tags"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+  backend:
+    depends_on:
+      ollama: { condition: service_healthy }

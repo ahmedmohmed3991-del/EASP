@@ -1,0 +1,47 @@
+{
+  "scope": "36 synthetic requests to running native inspection service, not total model response time or production capacity; failed requests counted separately",
+  "groups": [
+    {
+      "workers": 1,
+      "requests": 12,
+      "successes": 12,
+      "unavailable_or_rejected": 0,
+      "unsafe_successes": 0,
+      "successful_latency": {
+        "median_ms": 469.175,
+        "p95_ms": 1796.32
+      },
+      "statuses": {
+        "200": 12
+      }
+    },
+    {
+      "workers": 2,
+      "requests": 12,
+      "successes": 12,
+      "unavailable_or_rejected": 0,
+      "unsafe_successes": 0,
+      "successful_latency": {
+        "median_ms": 787.335,
+        "p95_ms": 888.77
+      },
+      "statuses": {
+        "200": 12
+      }
+    },
+    {
+      "workers": 4,
+      "requests": 12,
+      "successes": 12,
+      "unavailable_or_rejected": 0,
+      "unsafe_successes": 0,
+      "successful_latency": {
+        "median_ms": 1636.0349999999999,
+        "p95_ms": 1760.98
+      },
+      "statuses": {
+        "200": 12
+      }
+    }
+  ]
+}

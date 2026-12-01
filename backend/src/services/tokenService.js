@@ -4,10 +4,10 @@
 const TokenMapping = require('../models/TokenMapping');
 const AuditLog = require('../models/AuditLog');
 
-const DEFAULT_TTL_SECONDS = 3600 * 24; // 24 hours
+const defaultTtl = () => 3600 * Math.max(1, Math.min(168, Number(process.env.TOKEN_RETENTION_HOURS) || 24));
 
 // Save or refresh an encrypted token mapping
-async function saveTokenMapping({ tokenId, entityType, plaintextValue, userId, ttlSeconds = DEFAULT_TTL_SECONDS }) {
+async function saveTokenMapping({ tokenId, entityType, plaintextValue, userId, ttlSeconds = defaultTtl() }) {
   const { encryptedValue, iv, authTag } = TokenMapping.encryptValue(plaintextValue);
   const expiresAt = new Date(Date.now() + ttlSeconds * 1000);
 

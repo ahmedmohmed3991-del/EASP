@@ -9,17 +9,29 @@ Exposes production REST endpoints for:
 - /risk/evaluate: Rule-based risk fusion calculation
 """
 
+import asyncio
+import importlib
 import os
+os.environ.setdefault("KMP_DUPLICATE_LIB_OK", "TRUE")
+import sys
+import threading
+if hasattr(sys.stdout, 'reconfigure'):
+    sys.stdout.reconfigure(encoding='utf-8', errors='replace')
+if hasattr(sys.stderr, 'reconfigure'):
+    sys.stderr.reconfigure(encoding='utf-8', errors='replace')
+
 from datetime import datetime, timezone
 from typing import Dict, Any, List, Optional
 import base64
 
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
-from boundary import InternalBoundary, read_upload
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-import importlib
-import logging
+from dlp.engine import DLPEngine
+from voice_deepfake.detector import apply_xlsr_calibration, score_confidence
+from social_engineering.detector import SocialEngineeringDetector
+from gemini_engine import GeminiAudioDefenseEngine
 
 SERVICE_NAME = "easp-ai-service"
 PHASE = "phase-10-production"
@@ -30,36 +42,71 @@ app = FastAPI(
     version="1.0.0"
 )
 
-app.add_middleware(InternalBoundary)
-
-# Each unavailable engine is reported explicitly; unrelated endpoints can still operate.
-def initialize(module, name, *args, **kwargs):
-    try:
-        return getattr(importlib.import_module(module), name)(*args, **kwargs)
-    except Exception as error:
-        logging.error("Engine %s unavailable (%s)", name, type(error).__name__)
-        return None
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 
-def require_engine(engine, neural=False):
-    if engine is None or (neural and not engine.model_loaded):
-        raise HTTPException(503, "Required AI engine is unavailable")
-    return engine
+def _init_engine(module_name: str, symbol: str, **kwargs):
+    mod = importlib.import_module(module_name)
+    factory = getattr(mod, symbol)
+    return factory(**kwargs)
 
 
-def require_success(result):
-    if not isinstance(result, dict) or result.get("success") is not True:
-        raise HTTPException(503, "AI inference failed")
-    return result
+# Initialize engines (heavyweight engines loaded via importlib for isolated testability)
+dlp_engine = DLPEngine()
+audio_processor = _init_engine("audio.processor", "AudioProcessor", target_sr=16000)
+voice_detector = _init_engine("voice_deepfake.detector", "create_voice_detector")
+speaker_profiler = _init_engine("voice_deepfake.speaker_profiler", "SpeakerFrequencyProfiler")
+if speaker_profiler is not None and hasattr(speaker_profiler, "attach_shared_backbone"):
+    speaker_profiler.attach_shared_backbone(voice_detector)
+transcriber = _init_engine(
+    "audio.transcriber",
+    "SpeechTranscriber",
+    model_size=os.getenv("WHISPER_MODEL_SIZE"),
+)
+social_detector = SocialEngineeringDetector()
+xgb_risk_engine = _init_engine("risk_engine", "XGBoostRiskEngine")
+gemini_engine = GeminiAudioDefenseEngine()
+
+# Prevent concurrent heavy audio inference from starving event loop / OOMing CPU
+_audio_inference_lock = threading.Lock()
+
+MIME_MAP = {
+    ".mp4": "video/mp4",
+    ".m4a": "audio/mp4",
+    ".ogg": "audio/ogg",
+    ".mp3": "audio/mp3",
+    ".wav": "audio/wav",
+    ".flac": "audio/flac",
+    ".webm": "audio/webm",
+}
 
 
-dlp_engine = initialize("dlp.engine", "DLPEngine")
-audio_processor = initialize("audio.processor", "AudioProcessor", target_sr=16000)
-voice_detector = initialize("voice_deepfake.detector", "RawNet2VoiceDetector")
-speaker_profiler = initialize("voice_deepfake.speaker_profiler", "SpeakerFrequencyProfiler")
-transcriber = initialize("audio.transcriber", "SpeechTranscriber", model_size=os.getenv("WHISPER_MODEL", "base"))
-social_detector = initialize("social_engineering.detector", "SocialEngineeringDetector")
-xgb_risk_engine = initialize("risk_engine", "XGBoostRiskEngine")
+def _detect_audio_mime(filename: Optional[str], raw_bytes: Optional[bytes] = None) -> str:
+    if raw_bytes:
+        head = raw_bytes[:16]
+        if head.startswith(b"RIFF") and head[8:12] == b"WAVE":
+            return "audio/wav"
+        if head.startswith(b"OggS"):
+            return "audio/ogg"
+        if head.startswith(b"fLaC"):
+            return "audio/flac"
+        if head.startswith(b"ID3") or (len(head) >= 2 and head[0] == 0xFF and (head[1] & 0xE0) == 0xE0):
+            return "audio/mp3"
+        if head.startswith(b"\x1a\x45\xdf\xa3"):
+            return "audio/webm"
+        if len(head) >= 8 and head[4:8] == b"ftyp":
+            return "audio/mp4"
+    if filename:
+        lower = filename.lower()
+        for ext, mime in MIME_MAP.items():
+            if lower.endswith(ext):
+                return mime
+    return "audio/wav"
 
 
 # ---------------------------------------------------------------------------
@@ -110,6 +157,7 @@ def root():
             "/health",
             "/dlp/scan",
             "/audio/transcribe",
+            "/audio/transcript/latest",
             "/audio/analyze-deepfake",
             "/nlp/classify",
             "/audio/analyze",
@@ -120,82 +168,196 @@ def root():
 
 @app.get("/health", response_model=HealthResponse)
 def health():
-    components = {
-        "dlp": {"status": "ready" if dlp_engine else "unavailable"},
-        "voice_deepfake": {"status": "ready" if getattr(voice_detector, "model_loaded", False) else "unavailable",
-                           "model_loaded": getattr(voice_detector, "model_loaded", False)},
-        "whisper": {"status": "ready" if getattr(transcriber, "model_loaded", False) else "unavailable",
-                    "model_loaded": getattr(transcriber, "model_loaded", False)},
-        "social_engineering": {"status": "ready" if social_detector else "unavailable", "engine": "regex-heuristic"},
-        "risk_ml": {"status": "ready" if xgb_risk_engine else "unavailable", "validation": "unverified"}
-    }
-    return HealthResponse(status="ok" if all(v["status"] == "ready" for v in components.values()) else "degraded",
-                          service=SERVICE_NAME, phase=PHASE, timestamp=datetime.now(timezone.utc).isoformat(), components=components)
+    voice_ready = bool(voice_detector and getattr(voice_detector, "model_loaded", False))
+    whisper_ready = bool(transcriber and getattr(transcriber, "model_loaded", False))
+    overall_status = "ok" if (voice_ready and whisper_ready) else "degraded"
+
+    return HealthResponse(
+        status=overall_status,
+        service=SERVICE_NAME,
+        phase=PHASE,
+        timestamp=datetime.now(timezone.utc).isoformat(),
+        components={
+            "dlp": {"status": "ready", "recognizers_loaded": True},
+            "voice_deepfake": {
+                "status": "ready" if voice_ready else "unavailable",
+                "model_loaded": voice_ready,
+                "engine": "Wav2Vec2-XLSR-Large" if voice_ready else None,
+                "weights_path": getattr(voice_detector, "weights_path", None)
+                or getattr(voice_detector, "model_dir", None),
+            },
+            "whisper": {
+                "status": "ready" if whisper_ready else "unavailable",
+                "model_loaded": whisper_ready,
+                "model_size": getattr(transcriber, "model_size", None),
+            },
+            "gemini": {
+                "status": "configured" if getattr(gemini_engine, "api_key", None) else "unconfigured",
+                "models": getattr(gemini_engine, "models_priority", []),
+            },
+            "social_engineering": {
+                "status": "ready",
+                "categories": ["urgency", "authority_impersonation", "credential_request", "payment_request"],
+            },
+        },
+    )
 
 
 @app.post("/dlp/scan")
 def dlp_scan(request: ScanRequest):
     """Scans text for credentials and PII, returns redacted text and token mappings."""
     try:
-        result = require_engine(dlp_engine).scan_and_redact(request.text)
+        result = dlp_engine.scan_and_redact(request.text)
         return {
             "status": "success",
             "data": result
         }
-    except HTTPException:
-        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="DLP scan error")
+        raise HTTPException(status_code=500, detail=f"DLP scan error: {str(e)}")
 
 
 @app.post("/nlp/classify")
 def nlp_classify(request: NLPClassifyRequest):
     """Classifies text for social engineering, coercion, and phishing indicators."""
     try:
-        result = require_engine(social_detector).analyze_text(request.text)
+        result = social_detector.analyze_text(request.text)
         return {
             "status": "success",
             "data": result
         }
-    except HTTPException:
-        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="NLP classification error")
+        raise HTTPException(status_code=500, detail=f"NLP classification error: {str(e)}")
+
+
+def _run_local_deepfake_sync(audio_data, return_embedding: bool = False) -> Dict[str, Any]:
+    """Run local deepfake inference fail-closed and calibrate XLSR probabilities."""
+    if voice_detector is None or not getattr(voice_detector, "model_loaded", False):
+        raise HTTPException(status_code=503, detail="Local voice deepfake detector is unavailable")
+
+    if return_embedding:
+        try:
+            res = voice_detector.analyze_audio(audio_data, sample_rate=16000, return_embedding=True)
+        except TypeError:
+            res = voice_detector.analyze_audio(audio_data, sample_rate=16000)
+    else:
+        res = voice_detector.analyze_audio(audio_data, sample_rate=16000)
+    if not isinstance(res, dict) or not res.get("success"):
+        err = res.get("error", "Local voice deepfake analysis failed") if isinstance(res, dict) else "Local voice deepfake analysis failed"
+        raise HTTPException(status_code=503, detail=err)
+
+    if "XLSR" in str(res.get("inference_engine", "")) or "Wav2Vec2" in str(res.get("inference_engine", "")):
+        return apply_xlsr_calibration(res)
+    return res
+
+
+def _run_transcribe_sync(
+    trimmed,
+    language: Optional[str] = None,
+    save_transcript: bool = True,
+) -> Dict[str, Any]:
+    if transcriber is None or not getattr(transcriber, "model_loaded", False):
+        raise HTTPException(status_code=503, detail="Speech transcriber is unavailable")
+    try:
+        res = transcriber.transcribe(trimmed, language=language, save_transcript=save_transcript)
+    except TypeError:
+        res = transcriber.transcribe(trimmed, language=language) if language else transcriber.transcribe(trimmed)
+    if not isinstance(res, dict) or not res.get("success"):
+        err = res.get("error", "Speech transcription failed") if isinstance(res, dict) else "Speech transcription failed"
+        raise HTTPException(status_code=503, detail=err)
+    return res
 
 
 @app.post("/audio/transcribe")
 async def audio_transcribe(file: UploadFile = File(...)):
-    """Transcribes uploaded audio file (WAV/PCM) to text."""
+    """Transcribes uploaded audio file to text using Faster-Whisper Medium and saves to transcript.txt."""
+    if audio_processor is None:
+        raise HTTPException(status_code=503, detail="Audio processor is unavailable")
+    if transcriber is None or not getattr(transcriber, "model_loaded", False):
+        raise HTTPException(status_code=503, detail="Speech transcriber is unavailable")
+    if not _audio_inference_lock.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Audio inference busy; retry shortly")
+
     try:
-        contents = await read_upload(file)
-        audio_data = require_engine(audio_processor).load_wav_bytes(contents)
-        trimmed = audio_processor.trim_silence(audio_data)
-        result = require_success(require_engine(transcriber, neural=True).transcribe(trimmed))
-        return {
-            "status": "success",
-            "data": result
-        }
+        contents = await file.read()
+
+        def _work():
+            audio_data = audio_processor.load_wav_bytes(contents)
+            trimmed = audio_processor.trim_silence(audio_data)
+            return _run_transcribe_sync(trimmed)
+
+        result = await asyncio.to_thread(_work)
+        return {"status": "success", "data": result}
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="Transcription error")
+        raise HTTPException(status_code=500, detail=f"Transcription error: {str(e)}")
+    finally:
+        _audio_inference_lock.release()
+
+
+@app.get("/audio/transcript")
+@app.get("/audio/transcript/latest")
+def get_transcript(download: bool = False):
+    """
+    Returns or downloads the unified Faster-Whisper transcript.txt text file.
+    Contains all accumulated spoken text.
+    """
+    root_file = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "transcripts", "transcript.txt")
+    ai_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "transcripts", "transcript.txt")
+    target_file = root_file if os.path.exists(root_file) else ai_file
+
+    content = ""
+    if os.path.exists(target_file):
+        with open(target_file, "r", encoding="utf-8") as f:
+            content = f.read()
+
+    if download:
+        from fastapi.responses import Response
+        return Response(
+            content=content.encode("utf-8"),
+            media_type="text/plain; charset=utf-8",
+            headers={"Content-Disposition": 'attachment; filename="transcript.txt"'}
+        )
+    return {
+        "status": "success",
+        "transcript": content,
+        "file_path": target_file,
+        "relative_path": os.path.join("transcripts", "transcript.txt")
+    }
+
+
+@app.delete("/audio/transcript")
+def clear_transcript():
+    """Clears the accumulated transcript.txt file to start fresh."""
+    transcriber.clear_transcript_file()
+    return {"status": "success", "message": "Unified transcript.txt cleared successfully."}
 
 
 @app.post("/audio/analyze-deepfake")
 async def audio_analyze_deepfake(file: UploadFile = File(...)):
-    """Analyzes uploaded audio file for voice deepfake spoof probability."""
+    """Analyzes uploaded audio file for voice deepfake spoof probability with calibrated XLSR-Large."""
+    if audio_processor is None:
+        raise HTTPException(status_code=503, detail="Audio processor is unavailable")
+    if voice_detector is None or not getattr(voice_detector, "model_loaded", False):
+        raise HTTPException(status_code=503, detail="Local voice deepfake detector is unavailable")
+    if not _audio_inference_lock.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Audio inference busy; retry shortly")
+
     try:
-        contents = await read_upload(file)
-        audio_data = require_engine(audio_processor).load_wav_bytes(contents)
-        result = require_success(require_engine(voice_detector, neural=True).analyze_audio(audio_data, sample_rate=16000))
-        return {
-            "status": "success",
-            "data": result
-        }
+        contents = await file.read()
+
+        def _work():
+            audio_data = audio_processor.load_wav_bytes(contents)
+            return _run_local_deepfake_sync(audio_data)
+
+        result = await asyncio.to_thread(_work)
+        return {"status": "success", "data": result}
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="Deepfake analysis error")
+        raise HTTPException(status_code=500, detail=f"Deepfake analysis error: {str(e)}")
+    finally:
+        _audio_inference_lock.release()
 
 
 @app.get("/audio/speaker-profiles")
@@ -203,7 +365,7 @@ def get_speaker_profiles():
     """Returns list of enrolled executive acoustic baseline frequency profiles."""
     return {
         "status": "success",
-        "data": require_engine(speaker_profiler).list_profiles()
+        "data": speaker_profiler.list_profiles()
     }
 
 
@@ -216,71 +378,307 @@ async def enroll_speaker_profile(
 ):
     """Enrolls a new VIP speaker acoustic baseline from an audio recording."""
     try:
-        contents = await read_upload(file)
-        audio_data = require_engine(audio_processor).load_wav_bytes(contents)
+        contents = await file.read()
+        audio_data = audio_processor.load_wav_bytes(contents)
         trimmed = audio_processor.trim_silence(audio_data)
         res = speaker_profiler.enroll_profile(profile_id, name, title, trimmed, sample_rate=16000)
         return {"status": "success" if res.get("success") else "error", "data": res}
-    except HTTPException:
-        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="Enrollment error")
+        raise HTTPException(status_code=500, detail=f"Enrollment error: {str(e)}")
+
+
+@app.post("/audio/sync-voices")
+def sync_voices():
+    """Scans the voices/ folder and synchronizes all audio recordings as enrolled speaker profiles."""
+    try:
+        enrolled = speaker_profiler.sync_voices_folder()
+        profiles = speaker_profiler.list_profiles()
+        payload = {
+            "success": True,
+            "enrolled_count": len(enrolled),
+            "profiles": profiles,
+        }
+        return {
+            "status": "success",
+            "enrolled_count": len(enrolled),
+            "profiles": profiles,
+            "data": payload,
+        }
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Sync voices error: {str(e)}")
+
+
+@app.post("/audio/identify-speaker")
+async def identify_speaker_endpoint(file: UploadFile = File(...)):
+    """Performs 1-to-N biometric speaker identification against enrolled voice database."""
+    try:
+        contents = await file.read()
+        audio_data = audio_processor.load_wav_bytes(contents)
+        trimmed = audio_processor.trim_silence(audio_data)
+        res = speaker_profiler.identify_speaker(trimmed, sample_rate=16000)
+        return {"status": "success", "data": res}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Identification error: {str(e)}")
 
 
 @app.post("/audio/analyze")
 async def audio_analyze_pipeline(
     file: UploadFile = File(...),
-    speaker_profile_id: Optional[str] = Form(None)
+    speaker_profile_id: Optional[str] = Form(None),
+    engine: Optional[str] = Form("hybrid"),
+    language: Optional[str] = Form(None),
 ):
     """
-    Consolidated Audio Security Pipeline with Dual-Perspective Biometrics:
-    1. Loads and preprocesses audio waveform to 16 kHz mono.
-    2. Model 1 (RawNet2): Voice deepfake spoof probability & vocoder artifacts.
-    3. Model 2 (SpeakerFrequencyProfiler): Acoustic frequency bounds verification (F0 pitch, spectral envelope).
-    4. Speech transcription (Faster-Whisper).
-    5. Social engineering detection (mBERT).
-    6. DLP entity scanning & tokenization.
+    Consolidated Audio Security Pipeline:
+    - 'hybrid': Fuses Best Local Model (Wav2Vec2-XLSR-Large) + Gemini 3.5 Flash + Acoustic Speaker Frequencies.
+    - 'gemini': Google Gemini 3.5 Flash Multimodal + Acoustic Speaker Frequencies.
+    - 'local': 100% On-Premise Wav2Vec2-XLSR-Large + Faster-Whisper Medium + Acoustic Speaker Frequencies.
     """
+    if audio_processor is None:
+        raise HTTPException(status_code=503, detail="Audio processor is unavailable")
+
+    resolved_engine = engine if isinstance(engine, str) and engine in ("hybrid", "gemini", "local") else "hybrid"
+    resolved_language = language if isinstance(language, str) and language.strip() else None
+    resolved_profile_id = speaker_profile_id if isinstance(speaker_profile_id, str) and speaker_profile_id.strip() else None
+
+    if resolved_engine in ("hybrid", "local") and (
+        voice_detector is None or not getattr(voice_detector, "model_loaded", False)
+    ):
+        raise HTTPException(status_code=503, detail="Local voice deepfake detector is unavailable")
+
+    if not _audio_inference_lock.acquire(blocking=False):
+        raise HTTPException(status_code=503, detail="Audio inference busy; retry shortly")
+
     try:
-        contents = await read_upload(file)
-        audio_data = require_engine(audio_processor).load_wav_bytes(contents)
-        trimmed = audio_processor.trim_silence(audio_data)
+        contents = await file.read()
+        filename = getattr(file, "filename", None)
+        mime_type = _detect_audio_mime(filename, contents)
 
-        # 1. General Voice deepfake analysis (RawNet2)
-        voice_result = require_success(require_engine(voice_detector, neural=True).analyze_audio(trimmed, sample_rate=16000))
+        def _pipeline_work():
+            audio_data = audio_processor.load_wav_bytes(contents)
+            trimmed = audio_processor.trim_silence(audio_data)
 
-        # 2. Speaker Acoustic Frequency Profiling (Doctor's Frequency Baseline Model)
-        frequency_profile_result = require_engine(speaker_profiler).verify_against_profile(
-            trimmed,
-            profile_id=speaker_profile_id,
-            sample_rate=16000,
-            rawnet2_spoof_score=voice_result.get("spoof_score")
-        )
+            # Overlap Gemini network I/O, Whisper transcription, and local XLSR + Acoustic profiling from t=0
+            from concurrent.futures import ThreadPoolExecutor
+            gemini_future = None
+            whisper_future = None
+            pool = ThreadPoolExecutor(max_workers=2)
 
-        # 3. Transcription
-        transcribe_result = require_success(require_engine(transcriber, neural=True).transcribe(trimmed))
-        transcript_text = transcribe_result.get("transcript", "")
+            try:
+                if resolved_engine in ("gemini", "hybrid"):
+                    gemini_future = pool.submit(
+                        gemini_engine.analyze_audio,
+                        contents,
+                        mime_type=mime_type,
+                        filename=filename,
+                    )
 
-        # 4. Social engineering analysis on transcript
-        social_result = require_engine(social_detector).analyze_text(transcript_text)
+                if resolved_engine in ("local", "hybrid") and transcriber is not None and getattr(transcriber, "model_loaded", False):
+                    whisper_future = pool.submit(
+                        _run_transcribe_sync,
+                        trimmed,
+                        resolved_language,
+                        resolved_engine == "local",
+                    )
 
-        # 5. DLP scan on transcript
-        dlp_result = require_engine(dlp_engine).scan_and_redact(transcript_text)
+                # 1. Single Best Local Deepfake Detector (Wav2Vec2-XLSR-Large)
+                local_voice_result = (
+                    _run_local_deepfake_sync(audio_data)
+                    if resolved_engine in ("local", "hybrid")
+                    else None
+                )
 
-        return {
-            "status": "success",
-            "data": {
-                "voice_deepfake": voice_result,
-                "speaker_frequency_profile": frequency_profile_result,
-                "transcription": transcribe_result,
-                "social_engineering": social_result,
-                "dlp": dlp_result
+                # 2. Run Acoustic Speaker Profiling & aligned shared-backbone RAW embedding (concurrently with Whisper)
+                frequency_profile_result = None
+                if local_voice_result is not None and speaker_profiler is not None:
+                    frequency_profile_result = speaker_profiler.verify_against_profile(
+                        audio_data,
+                        profile_id=resolved_profile_id,
+                        sample_rate=16000,
+                        rawnet2_spoof_score=local_voice_result.get("spoof_score"),
+                    )
+
+                # 3. Collect Gemini Cloud result if requested (already running concurrently)
+                gemini_result = None
+                if gemini_future is not None:
+                    try:
+                        gemini_result = gemini_future.result()
+                    except Exception as ge:
+                        print(f"[AudioPipeline] Gemini analysis warning: {ge}")
+                        gemini_result = None
+
+                gemini_success = bool(gemini_result and gemini_result.get("success"))
+                if resolved_engine == "gemini" and not gemini_success:
+                    raise HTTPException(
+                        status_code=503,
+                        detail="Gemini cloud model is currently unreachable; switch to Hybrid or Local mode.",
+                    )
+
+                # In pure Gemini mode, run Acoustic Speaker Profiling now using Gemini's spoof score
+                if frequency_profile_result is None and speaker_profiler is not None:
+                    deepfake_hint_score = gemini_result.get("spoof_score") if gemini_success else None
+                    frequency_profile_result = speaker_profiler.verify_against_profile(
+                        audio_data,
+                        profile_id=resolved_profile_id,
+                        sample_rate=16000,
+                        rawnet2_spoof_score=deepfake_hint_score,
+                    )
+
+                actual_engine_mode = resolved_engine
+                gemini_model_label = (
+                    gemini_result.get("model_used", "Google gemini-3-flash-preview (Native Multimodal)")
+                    if gemini_success
+                    else None
+                )
+
+                # 4. Build unified Voice Verdict + Best Transcript
+                if gemini_success and resolved_engine in ("gemini", "hybrid"):
+                    gemini_transcript = (gemini_result.get("transcript") or "").strip()
+                    if gemini_transcript:
+                        file_info = (
+                            transcriber.append_to_single_transcript_file(gemini_transcript)
+                            if transcriber is not None
+                            else {}
+                        )
+                        transcribe_result = {
+                            "success": True,
+                            "model_loaded": True,
+                            "transcript": gemini_transcript,
+                            "language": gemini_result.get("detected_language", "ar"),
+                            "duration_seconds": round(len(audio_data) / 16000.0, 2),
+                            "engine": gemini_model_label,
+                            "saved_txt_file": file_info.get("file_path"),
+                            "saved_txt_relative": file_info.get("relative_path"),
+                            "saved_txt_filename": file_info.get("filename"),
+                            "accumulated_transcript": file_info.get("accumulated_transcript", ""),
+                        }
+                    elif whisper_future is not None:
+                        transcribe_result = whisper_future.result()
+                        if transcriber is not None:
+                            file_info = transcriber.append_to_single_transcript_file(transcribe_result.get("transcript", ""))
+                            transcribe_result.update({
+                                "saved_txt_file": file_info.get("file_path"),
+                                "saved_txt_relative": file_info.get("relative_path"),
+                                "saved_txt_filename": file_info.get("filename"),
+                                "accumulated_transcript": file_info.get("accumulated_transcript", ""),
+                            })
+                    elif transcriber is not None and getattr(transcriber, "model_loaded", False):
+                        transcribe_result = _run_transcribe_sync(trimmed, language=resolved_language)
+                    else:
+                        transcribe_result = {
+                            "success": True,
+                            "model_loaded": True,
+                            "transcript": "",
+                            "language": gemini_result.get("detected_language", "ar"),
+                            "duration_seconds": round(len(audio_data) / 16000.0, 2),
+                            "engine": gemini_model_label,
+                        }
+
+                    gemini_spoof = round(float(gemini_result.get("spoof_score", 0.05)), 4)
+                    if resolved_engine == "hybrid" and local_voice_result is not None:
+                        local_spoof = float(local_voice_result.get("spoof_score", 0.05))
+                        weighted = 0.55 * gemini_spoof + 0.45 * local_spoof
+                        # Never let cloud generative heuristic downgrade a high-confidence calibrated XLSR spoof detection
+                        if local_spoof >= 0.85:
+                            fused_spoof = round(max(weighted, 0.75 * local_spoof), 4)
+                        elif gemini_spoof >= 0.88 and local_spoof >= 0.25:
+                            fused_spoof = round(max(weighted, 0.75 * gemini_spoof), 4)
+                        else:
+                            fused_spoof = round(weighted, 4)
+                        local_meta = dict(local_voice_result.get("local_model") or {})
+                        local_meta["weight"] = 0.45
+                        voice_result = {
+                            **local_voice_result,
+                            "success": True,
+                            "model_loaded": True,
+                            "spoof_score": fused_spoof,
+                            "is_deepfake": fused_spoof >= 0.50,
+                            "verdict": "AI_DEEPFAKE" if fused_spoof >= 0.50 else "AUTHENTIC_HUMAN",
+                            "confidence": score_confidence(fused_spoof),
+                            "inference_engine": f"Hybrid (Wav2Vec2-XLSR-Large + {gemini_model_label})",
+                            "decision_policy": "HYBRID_XLSR_GEMINI",
+                            "local_model": local_meta,
+                            "gemini_forensics": gemini_result,
+                            "gemini_explanation_ar": gemini_result.get("explanation_ar", ""),
+                        }
+                    else:
+                        voice_result = {
+                            "success": True,
+                            "model_loaded": True,
+                            "spoof_score": gemini_spoof,
+                            "raw_spoof_score": gemini_spoof,
+                            "is_deepfake": bool(gemini_result.get("is_deepfake", gemini_spoof >= 0.50)),
+                            "verdict": gemini_result.get("verdict", "AI_DEEPFAKE" if gemini_spoof >= 0.50 else "AUTHENTIC_HUMAN"),
+                            "confidence": gemini_result.get("confidence", score_confidence(gemini_spoof)),
+                            "inference_engine": gemini_model_label,
+                            "decision_policy": "GEMINI_MULTIMODAL",
+                            "local_model": None,
+                            "gemini_forensics": gemini_result,
+                            "gemini_explanation_ar": gemini_result.get("explanation_ar", ""),
+                        }
+                else:
+                    # Pure Local Mode or Hybrid offline fallback (Whisper already ran concurrently from t=0!)
+                    if resolved_engine == "hybrid":
+                        actual_engine_mode = "local_fallback"
+                    if whisper_future is not None:
+                        transcribe_result = whisper_future.result()
+                        if resolved_engine != "local" and transcriber is not None:
+                            file_info = transcriber.append_to_single_transcript_file(transcribe_result.get("transcript", ""))
+                            transcribe_result.update({
+                                "saved_txt_file": file_info.get("file_path"),
+                                "saved_txt_relative": file_info.get("relative_path"),
+                                "saved_txt_filename": file_info.get("filename"),
+                                "accumulated_transcript": file_info.get("accumulated_transcript", ""),
+                            })
+                    else:
+                        transcribe_result = _run_transcribe_sync(trimmed, language=resolved_language)
+                    voice_result = local_voice_result
+            finally:
+                pool.shutdown(wait=False)
+
+            transcript_text = transcribe_result.get("transcript", "")
+            social_result = social_detector.analyze_text(transcript_text)
+            dlp_result = dlp_engine.scan_and_redact(transcript_text)
+
+            return {
+                "status": "success",
+                "data": {
+                    "engine_mode": actual_engine_mode,
+                    "gemini_forensics": gemini_result if gemini_success else None,
+                    "gemini_explanation_ar": gemini_result.get("explanation_ar", "") if gemini_success else None,
+                    "voice_deepfake": voice_result,
+                    "speaker_frequency_profile": frequency_profile_result,
+                    "transcription": transcribe_result,
+                    "social_engineering": social_result,
+                    "dlp": dlp_result,
+                },
             }
-        }
+
+        return await asyncio.to_thread(_pipeline_work)
     except HTTPException:
         raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="Audio pipeline error")
+        raise HTTPException(status_code=500, detail=f"Audio pipeline error: {str(e)}")
+    finally:
+        _audio_inference_lock.release()
+
+
+@app.post("/audio/analyze-gemini")
+async def audio_analyze_gemini(file: UploadFile = File(...)):
+    """Directly analyzes audio with Google Gemini 3.5 Flash."""
+    try:
+        contents = await file.read()
+        mime_type = _detect_audio_mime(getattr(file, "filename", None), contents)
+        gemini_res = await asyncio.to_thread(
+            gemini_engine.analyze_audio, contents, mime_type=mime_type, filename=file.filename
+        )
+        if gemini_res.get("transcript") and transcriber is not None:
+            file_info = transcriber.append_to_single_transcript_file(gemini_res["transcript"])
+            gemini_res["saved_txt_relative"] = file_info.get("relative_path")
+            gemini_res["accumulated_transcript"] = file_info.get("accumulated_transcript")
+        return {"status": "success", "data": gemini_res}
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Gemini analysis error: {str(e)}")
 
 
 @app.post("/risk/evaluate")
@@ -327,18 +725,77 @@ def risk_evaluate_ml(request: MLRiskEvaluateRequest):
     and generates local SHAP feature attribution vectors for complete explainability.
     """
     try:
-        result = require_engine(xgb_risk_engine).predict_and_explain(request.dict())
+        result = xgb_risk_engine.predict_and_explain(request.dict())
         return {
             "status": "success",
             "data": result
         }
-    except HTTPException:
-        raise
     except Exception as e:
-        raise HTTPException(status_code=500, detail="XGBoost risk inference failed")
+        raise HTTPException(status_code=500, detail=f"XGBoost risk inference failed: {str(e)}")
 
 
 if __name__ == "__main__":
     import uvicorn
     port = int(os.getenv("PORT", "8000"))
-    uvicorn.run("app:app", host=os.getenv("HOST", "127.0.0.1"), port=port, reload=False)
+    uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False)
+
+# -------------------------------------------------------------
+# Document & Semantic Similarity Endpoints (Unified Gateway)
+# -------------------------------------------------------------
+from typing import Literal
+from threading import BoundedSemaphore
+import subprocess
+from pathlib import Path
+import json
+
+_doc_slots = BoundedSemaphore(2)
+
+class TextEmbedRequest(BaseModel):
+    text: str = Field(min_length=1, max_length=100000)
+
+@app.post('/similarity/embed')
+def similarity_embed(request: TextEmbedRequest):
+    try:
+        from semantic_similarity import embed
+        return {'status': 'success', 'data': embed(request.text)}
+    except Exception:
+        raise HTTPException(503, 'Local similarity model unavailable or input exceeds window limit') from None
+
+class DocumentRequest(BaseModel):
+    content: str = Field(min_length=1, max_length=2796204)
+    format: Literal['txt', 'csv', 'pdf', 'docx', 'png', 'jpg', 'jpeg']
+
+class PdfRequest(BaseModel):
+    content: str = Field(min_length=1, max_length=2796204)
+    mode: Literal['inspect', 'render']
+    regions: list[dict] = Field(default_factory=list, max_length=1000)
+
+@app.post('/documents/pdf')
+def protected_pdf(request: PdfRequest):
+    if not _doc_slots.acquire(blocking=False):
+        raise HTTPException(503, 'PDF processing busy')
+    try:
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name('pdf_protection.py'))],
+            input=request.model_dump_json().encode(), capture_output=True, timeout=120, check=True)
+        return {'status': 'success', 'data': json.loads(result.stdout)}
+    except Exception:
+        raise HTTPException(422, 'Complete PDF inspection unavailable') from None
+    finally:
+        _doc_slots.release()
+
+@app.post('/documents/extract')
+def extract_document(request: DocumentRequest):
+    if not _doc_slots.acquire(blocking=False):
+        raise HTTPException(503, 'Document inspection busy. Retry shortly.')
+    try:
+        content = base64.b64decode(request.content, validate=True)
+        if len(content) > 2 * 1024 * 1024:
+            raise ValueError()
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name('document_extract.py')), request.format],
+                                input=content, capture_output=True, timeout=120, check=True)
+        data = json.loads(result.stdout)
+        return {'status': 'success', 'data': data}
+    except Exception:
+        raise HTTPException(422, 'Unable to inspect complete document text. Use a text-only UTF-8 file, PDF or DOCX within the limits.') from None
+    finally:
+        _doc_slots.release()

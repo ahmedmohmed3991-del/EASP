@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using EASP.API.Data;
+using EASP.API.Services;
 using System.Text.Json;
 
 namespace EASP.API.Controllers
@@ -13,7 +14,8 @@ namespace EASP.API.Controllers
     {
         private readonly AppDbContext _db;
 
-        public IncidentsController(AppDbContext db) => _db = db;
+        private readonly AuditService _audit;
+        public IncidentsController(AppDbContext db, AuditService audit) { _db = db; _audit = audit; }
 
         private string GetRole() => User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value ?? "Employee";
 
@@ -23,20 +25,24 @@ namespace EASP.API.Controllers
             [FromQuery] string? status = null,
             [FromQuery] string? severity = null,
             [FromQuery] int page = 1,
-            [FromQuery] int limit = 50)
+            [FromQuery] int limit = 50,
+            [FromQuery] string? disposition = null)
         {
             var role = GetRole();
             if (!new[] { "Analyst", "Administrator" }.Contains(role))
                 return StatusCode(403, new { status = "error", error = "Insufficient permissions" });
 
-            var query = _db.Incidents.AsQueryable();
+            page = Math.Max(1, page);
+            limit = Math.Clamp(limit, 1, 100);
+            var query = _db.Incidents.AsNoTracking();
+            if (!string.IsNullOrWhiteSpace(disposition)) query = query.Where(i => i.Disposition == disposition.ToUpper());
             if (!string.IsNullOrWhiteSpace(status)) query = query.Where(i => i.Status == status.ToUpper());
             if (!string.IsNullOrWhiteSpace(severity)) query = query.Where(i => i.Severity == severity.ToUpper());
 
             var total = await query.CountAsync();
             var rawIncidents = await query
-                .OrderByDescending(i => i.CreatedAt)
-                .Skip((page - 1) * limit)
+                .OrderByDescending(i => i.CreatedAt).ThenByDescending(i => i.Id)
+                .Skip((int)Math.Min((long)(page - 1) * limit, int.MaxValue))
                 .Take(limit)
                 .ToListAsync();
 
@@ -54,7 +60,7 @@ namespace EASP.API.Controllers
 
                 return new
                 {
-                    incidentId = $"INC-{i.Id:D4}",
+                    incidentId = i.IncidentId,
                     id = i.Id,
                     createdAt = i.CreatedAt.ToString("o"),
                     category = i.Source ?? "DLP_VIOLATION",
@@ -62,8 +68,11 @@ namespace EASP.API.Controllers
                     riskScore = i.RiskScore,
                     actionTaken = i.ActionTaken,
                     status = i.Status,
+                    disposition = i.Disposition,
+                    analysisId = i.AnalysisId,
                     description = i.Title,
-                    assignedTo = i.Username ?? "Security SOC",
+                    assignedTo = i.AssignedToUsername ?? "Security SOC",
+                    assignedToUserId = i.AssignedToUserId,
                     auditLogId = i.AuditLogId?.ToString(),
                     riskBreakdown = new
                     {
@@ -82,6 +91,7 @@ namespace EASP.API.Controllers
                 {
                     incidents,
                     total,
+                    totalPages = (int)Math.Ceiling((double)total / limit),
                     page,
                     limit
                 }
@@ -96,48 +106,76 @@ namespace EASP.API.Controllers
             if (!new[] { "Analyst", "Administrator" }.Contains(role))
                 return StatusCode(403, new { status = "error", error = "Insufficient permissions" });
 
-            int numericId = 0;
-            if (id.StartsWith("INC-", StringComparison.OrdinalIgnoreCase))
+            var incident = await _db.Incidents.FirstOrDefaultAsync(i => i.IncidentId == id);
+            if (incident == null)
             {
-                int.TryParse(id.Substring(4), out numericId);
+                var legacyId = id.StartsWith("INC-", StringComparison.OrdinalIgnoreCase) ? id[4..] : id;
+                if (int.TryParse(legacyId, out var numericId)) incident = await _db.Incidents.FindAsync(numericId);
             }
-            else
-            {
-                int.TryParse(id, out numericId);
-            }
-
-            var incident = await _db.Incidents.FindAsync(numericId);
             if (incident == null)
                 return NotFound(new { status = "error", error = "Incident not found" });
 
-            var validStatuses = new[] { "OPEN", "INVESTIGATING", "RESOLVED", "FALSE_POSITIVE" };
-            if (!string.IsNullOrWhiteSpace(req.Status) && validStatuses.Contains(req.Status.ToUpper()))
+            var status = req.Status?.ToUpperInvariant();
+            var disposition = req.Disposition?.ToUpperInvariant();
+            if (status != null && !new[] { "OPEN", "INVESTIGATING", "RESOLVED", "DISMISSED", "FALSE_POSITIVE" }.Contains(status))
+                return BadRequest(new { status = "error", error = "Invalid incident status" });
+            if (disposition != null && !new[] { "UNRESOLVED", "CONFIRMED_FINDING", "FALSE_POSITIVE", "NO_ACTION_REQUIRED" }.Contains(disposition))
+                return BadRequest(new { status = "error", error = "Invalid incident disposition" });
+            if (status == "FALSE_POSITIVE" && disposition != null && disposition != "FALSE_POSITIVE")
+                return BadRequest(new { status = "error", error = "Conflicting incident disposition" });
+            if (req.Note?.Length > 4000) return BadRequest(new { status = "error", error = "Note is too long" });
+
+            EASP.API.Models.User? assignee = null;
+            if (req.AssignedTo != null)
             {
-                incident.Status = req.Status.ToUpper();
-                if (incident.Status == "RESOLVED") incident.ResolvedAt = DateTime.UtcNow;
+                assignee = await _db.Users.SingleOrDefaultAsync(u => u.Username == req.AssignedTo && u.IsActive &&
+                    (u.Role == "Analyst" || u.Role == "Administrator"));
+                if (assignee == null) return BadRequest(new { status = "error", error = "Assign to an active analyst or administrator" });
             }
+
+            var previousStatus = incident.Status;
+            var previousDisposition = incident.Disposition;
+            var previousAssignee = incident.AssignedToUserId;
+            if (status == "FALSE_POSITIVE") { status = "RESOLVED"; disposition = "FALSE_POSITIVE"; }
+            if (status != null)
+            {
+                incident.Status = status;
+                incident.ResolvedAt = status is "RESOLVED" or "DISMISSED" ? incident.ResolvedAt ?? DateTime.UtcNow : null;
+            }
+            if (disposition != null) incident.Disposition = disposition;
+            if (assignee != null) { incident.AssignedToUserId = assignee.Id; incident.AssignedToUsername = assignee.Username; }
 
             if (!string.IsNullOrWhiteSpace(req.Note))
             {
                 var notes = new List<IncidentNoteDto>();
                 if (!string.IsNullOrWhiteSpace(incident.NotesJson))
                 {
-                    try { notes = JsonSerializer.Deserialize<List<IncidentNoteDto>>(incident.NotesJson) ?? new(); } catch { }
+                    try { notes = JsonSerializer.Deserialize<List<IncidentNoteDto>>(incident.NotesJson) ?? new(); }
+                    catch (JsonException) { return Conflict(new { status = "error", error = "Existing notes could not be read; no update saved" }); }
                 }
                 var username = User.FindFirst("username")?.Value ?? "Analyst";
                 notes.Add(new IncidentNoteDto { Author = username, Note = req.Note, Timestamp = DateTime.UtcNow.ToString("o") });
                 incident.NotesJson = JsonSerializer.Serialize(notes);
             }
 
-            await _db.SaveChangesAsync();
+            // Save the incident and audit event together in the audit writer transaction.
+            // Notes are stored only on the incident; never duplicate their content in the ledger.
+            await _audit.LogEventAsync("INCIDENT_UPDATED", incident.ActionTaken,
+                int.Parse(User.FindFirst("userId")!.Value), User.FindFirst("username")?.Value ?? "Analyst",
+                role, HttpContext.Connection.RemoteIpAddress?.ToString() ?? "unknown", incident.RiskScore, incident.RiskLevel,
+                JsonSerializer.Serialize(new { incidentId = incident.IncidentId, incident.AnalysisId,
+                    previousStatus, status = incident.Status, previousDisposition, disposition = incident.Disposition,
+                    previousAssignee, assignedToUserId = incident.AssignedToUserId, noteAdded = !string.IsNullOrWhiteSpace(req.Note) }));
             return Ok(new
             {
                 status = "success",
                 message = "Incident updated successfully",
                 data = new
                 {
-                    incidentId = $"INC-{incident.Id:D4}",
+                    incidentId = incident.IncidentId,
                     incident.Status,
+                    incident.Disposition,
+                    assignedTo = incident.AssignedToUsername,
                     incident.ResolvedAt
                 }
             });
@@ -151,5 +189,5 @@ namespace EASP.API.Controllers
         public string? Timestamp { get; set; }
     }
 
-    public record UpdateIncidentRequest(string? Status, string? Note);
+    public record UpdateIncidentRequest(string? Status, string? Note, string? Disposition = null, string? AssignedTo = null);
 }

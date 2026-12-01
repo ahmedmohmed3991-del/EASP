@@ -2,6 +2,8 @@ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Text.Json;
 using EASP.API.Services;
+using EASP.API.Data;
+using EASP.API.Models;
 
 namespace EASP.API.Controllers
 {
@@ -14,14 +16,16 @@ namespace EASP.API.Controllers
         private readonly RiskEngine _risk;
         private readonly PolicyEngine _policy;
         private readonly TokenService _token;
+        private readonly AppDbContext _db;
         private readonly ILogger<SecurityController> _logger;
 
-        public SecurityController(AiServiceClient ai, RiskEngine risk, PolicyEngine policy, TokenService token, ILogger<SecurityController> logger)
+        public SecurityController(AiServiceClient ai, RiskEngine risk, PolicyEngine policy, TokenService token, AppDbContext db, ILogger<SecurityController> logger)
         {
             _ai = ai;
             _risk = risk;
             _policy = policy;
             _token = token;
+            _db = db;
             _logger = logger;
         }
 
@@ -91,13 +95,14 @@ namespace EASP.API.Controllers
                     hasDlpError: !dlpResult.Success
                 );
 
+                var analysisId = $"ANL-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid():N}";
                 // Step 5: Policy Decision
                 var dlpFindings = PolicyEngine.ProjectDlpEntities(dlpData.TryGetProperty("entities", out var ent) ? ent : null);
                 var policyDecision = await _policy.EvaluatePolicyAsync(
                     userId, username, role, ip,
                     riskAssessment.FusedRisk, riskAssessment.Level,
                     dlpFindings, riskAssessment.ContributingFactors,
-                    "PROMPT_SCAN"
+                    "PROMPT_SCAN", analysisId
                 );
 
                 // Step 6: Final prompt
@@ -111,11 +116,24 @@ namespace EASP.API.Controllers
                 var tokensGenerated = mappings.ValueKind == JsonValueKind.Array ? mappings.GetArrayLength() : 0;
                 var threats = nlpData.TryGetProperty("threats_detected", out var td) ? td : default;
 
+                _db.Analyses.Add(new Analysis
+                {
+                    AnalysisId = analysisId, AnalysisType = "PROMPT_SCAN", UserId = userId,
+                    Username = username, FusedRisk = riskAssessment.FusedRisk, RiskLevel = riskAssessment.Level,
+                    PolicyAction = policyDecision.Action, PolicyName = policyDecision.PolicyName,
+                    IncidentId = policyDecision.StableIncidentId, AuditLogId = policyDecision.AuditLogId,
+                    ContributingFactorsJson = JsonSerializer.Serialize(riskAssessment.ContributingFactors),
+                    FindingsJson = JsonSerializer.Serialize(dlpFindings),
+                    EvidenceJson = JsonSerializer.Serialize(new { hasSensitive, tokensGenerated })
+                });
+                await _db.SaveChangesAsync();
+
                 return Ok(new
                 {
                     status = "success",
                     data = new
                     {
+                        analysisId,
                         action = policyDecision.Action,
                         policyTriggered = policyDecision.PolicyName,
                         risk = new
@@ -137,7 +155,7 @@ namespace EASP.API.Controllers
                             threatsDetected = threats.ValueKind != JsonValueKind.Undefined ? threats : default
                         },
                         processedPrompt = finalPrompt,
-                        incidentId = policyDecision.IncidentId.HasValue ? $"INC-{policyDecision.IncidentId.Value:D4}" : null,
+                        incidentId = policyDecision.StableIncidentId,
                         auditLogId = policyDecision.AuditLogId
                     }
                 });
@@ -213,22 +231,36 @@ namespace EASP.API.Controllers
                     AiServiceClient.Score(evaluation, "impersonation_risk_score") ? evaluation.GetProperty("impersonation_risk_score").GetDouble() : 0.0;
                 var riskAssessment = _risk.CalculateRisk(Math.Max(voiceScore, impersonation), socialScore, dlpScore);
 
+                var analysisId = $"ANL-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid():N}";
                 // Step 4: Policy Decision
                 var policyDecision = await _policy.EvaluatePolicyAsync(
                     userId, username, role, ip,
                     riskAssessment.FusedRisk, riskAssessment.Level,
-                    null, riskAssessment.ContributingFactors, "CALL_ANALYSIS");
+                    safeEntities, riskAssessment.ContributingFactors, "CALL_ANALYSIS", analysisId);
+
+                _db.Analyses.Add(new Analysis
+                {
+                    AnalysisId = analysisId, AnalysisType = "CALL_ANALYSIS", UserId = userId,
+                    Username = username, FusedRisk = riskAssessment.FusedRisk, RiskLevel = riskAssessment.Level,
+                    PolicyAction = policyDecision.Action, PolicyName = policyDecision.PolicyName,
+                    IncidentId = policyDecision.StableIncidentId, AuditLogId = policyDecision.AuditLogId,
+                    ContributingFactorsJson = JsonSerializer.Serialize(riskAssessment.ContributingFactors),
+                    FindingsJson = JsonSerializer.Serialize(safeEntities),
+                    EvidenceJson = JsonSerializer.Serialize(new { voiceScore, isDeepfake, socialScore, dlpScore, entityCount = safeEntities.GetArrayLength() })
+                });
+                await _db.SaveChangesAsync();
 
                 return Ok(new
                 {
                     status = "success",
                     data = new
                     {
+                        analysisId,
                         policyAction = policyDecision.Action,
                         riskLevel = riskAssessment.Level,
                         riskScore = riskAssessment.FusedRisk,
                         policyReason = $"Triggered policy {policyDecision.PolicyName} with fused risk {riskAssessment.FusedRisk:F2} ({riskAssessment.Level})",
-                        incidentId = policyDecision.IncidentId.HasValue ? $"INC-{policyDecision.IncidentId.Value:D4}" : null,
+                        incidentId = policyDecision.StableIncidentId,
                         transcript,
                         transcription = new { transcript, language = tr.TryGetProperty("language", out var language) ? language.GetString() : null, durationSeconds = tr.TryGetProperty("duration_seconds", out var duration) ? duration.GetDouble() : 0 },
                         socialEngineering = new { score = socialScore, threatsDetected = threats },

@@ -19,6 +19,8 @@ function parseAllowedOrigins(originsString) {
 }
 
 const allowedOrigins = parseAllowedOrigins(env.ALLOWED_ORIGINS);
+// The packaged public manifest key gives this extension a stable ID; no wildcard extension access.
+allowedOrigins.push('chrome-extension://cgjaeiagekfjgdlpgcldpjkgeokcijgc');
 
 /**
  * CORS options configuration

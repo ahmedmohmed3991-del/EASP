@@ -29,7 +29,7 @@ class InternalBoundary:
                     authorized = False
             if not authorized:
                 return await JSONResponse({'detail': 'Internal service access required'}, status_code=403)(scope, receive, send)
-        limit = MAX_REQUEST if scope['path'].startswith('/audio/') else MAX_JSON
+        limit = MAX_REQUEST if scope['path'].startswith('/audio/') else 3 * 1024 * 1024 if scope['path'] in ('/documents/extract', '/documents/pdf') else MAX_JSON
         try:
             length = int(headers.get(b'content-length', b'0'))
             if length < 0: raise ValueError()

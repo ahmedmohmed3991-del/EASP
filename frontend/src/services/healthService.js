@@ -2,7 +2,7 @@
 // Talks to the backend /health and /health/ai endpoints and derives
 // connection status for Frontend, Backend, AI Service, and Database.
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || '';
 
 // Fetches backend health, which itself reports MongoDB state.
 export async function fetchBackendHealth() {

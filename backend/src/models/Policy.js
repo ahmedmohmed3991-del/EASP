@@ -5,6 +5,9 @@
 const mongoose = require('mongoose');
 
 const PolicySchema = new mongoose.Schema({
+  source: { type: String, enum: ['All', 'CHAT', 'DOCUMENT', 'BROWSER_EXTENSION', 'PROMPT_SCAN', 'CALL_ANALYSIS', 'AI_GATEWAY'], default: 'All' },
+  destination: { type: String, enum: ['All', 'local', 'external'], default: 'All' },
+  entityTypes: [String],
   name: {
     type: String,
     required: true,

@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Nuvora Protected AI",
+  "version": "1.3.0",
+  "minimum_chrome_version": "116",
+  "description": "Inspect messages and documents before AI delivery, and check replies through your Nuvora gateway.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA3LFVO94ZZlR1UHvMo88TLv9UL9CyKd5qupeGtb9q3BFQ/Z/1TDcvCJem3EN5inLjzcJDgisNWj+cX3kNJlkl+W2hHUjkOh3m0KaIdGiWD0WIc+TiFP6H/H7qYkI3frotMZD+CI1q0BeTl1FqInQyhlQPhg0uaNILnRfcycdhFoTBqxujpzbZ9u/lUI4gN49u+kP1PhrDOqtVRsWpx/upsALxw9Upydi0qGuhdH77+Y85BxhLCWeNWtrnaXCaRi5ojdAnL/eAQ0yAFKQRdpYqTvoN/15KGXnnd84p2s1JXBVjgdTKH3liEc2fEyXoZ1FreMiazIRa9HPyDECd7tO/bQIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting",
+    "alarms"
+  ],
+  "optional_permissions": [
+    "declarativeNetRequestWithHostAccess"
+  ],
+  "host_permissions": [
+    "http://localhost/*",
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "action": {
+    "default_title": "Open Nuvora protection"
+  },
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'none'"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "http": 200,
+  "elapsed_seconds": 2.57,
+  "model": {
+    "spoofScore": 0.17,
+    "isDeepfake": false,
+    "inferenceEngine": "Wav2Vec2-XLSR-Large",
+    "spectralFeatures": null
+  },
+  "action": "ALLOW",
+  "has_transcription": true,
+  "has_acoustic_profile": true
+}

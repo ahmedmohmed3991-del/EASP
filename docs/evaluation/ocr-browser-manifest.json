@@ -1,0 +1,75 @@
+{
+  "scope": "Correctly shaped browser-rendered synthetic email cases; replaces unsuitable unshaped Pillow Arabic fixtures. Dataset changed: do not treat the old/new OCR scores as detector improvement.",
+  "rows": [
+    {
+      "id": "doc-02",
+      "email": "case02@example.test",
+      "arabic": false,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-02.png",
+      "sha256": "0d2d83e0bd8ef75580ec9e58826d6d5a5cfe5a49dc052eedc38592fa4a2a39cd"
+    },
+    {
+      "id": "doc-05",
+      "email": "case05@example.test",
+      "arabic": true,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-05.png",
+      "sha256": "8c90aa153a7be2f6e3e75e29da2566e7bd45f6710783e6b1462c556c4390533a"
+    },
+    {
+      "id": "doc-08",
+      "email": "case08@example.test",
+      "arabic": false,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-08.png",
+      "sha256": "f391af62a440e29146c3ee828b689e554d14f33bfa72e43cb22b7ff3ebe462e9"
+    },
+    {
+      "id": "doc-11",
+      "email": "case11@example.test",
+      "arabic": true,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-11.png",
+      "sha256": "b9e3d9f632f88aac10a3d50d04adaa8f336162d74ca98b7e089aac450dc16e54"
+    },
+    {
+      "id": "doc-14",
+      "email": "case14@example.test",
+      "arabic": false,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-14.png",
+      "sha256": "eed1189d62f5fcc58c4c12ccf5a4e46ed66964e37a534df905207a52e1ba5de6"
+    },
+    {
+      "id": "doc-17",
+      "email": "case17@example.test",
+      "arabic": true,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-17.png",
+      "sha256": "627cd67366831d9e4b281e7e692ab1bd554b8bba1f92258e4369d3305e5f3b50"
+    },
+    {
+      "id": "doc-20",
+      "email": "case20@example.test",
+      "arabic": false,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-20.png",
+      "sha256": "f13c93e74e24ff415ba006dd562ddf33baefbea37b9e83bb2db3e4a162f8c1c8"
+    },
+    {
+      "id": "doc-23",
+      "email": "case23@example.test",
+      "arabic": true,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-23.png",
+      "sha256": "529007f475eef44c772dfae2ca441214c5dbf75689f0d720019e74b507ab07fb"
+    },
+    {
+      "id": "doc-26",
+      "email": "case26@example.test",
+      "arabic": false,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-26.png",
+      "sha256": "946854fbdb4bd70636138986f0ad4ff4209b46529e3ec856b28a2a95e8cad584"
+    },
+    {
+      "id": "doc-29",
+      "email": "case29@example.test",
+      "arabic": true,
+      "path": ".gateway-runtime/evaluation-sources/ocr-browser/doc-29.png",
+      "sha256": "0eac492c0ee2612d517b166058cdfe2e0742c0d860e5dd4d7f553e22e6036b3a"
+    }
+  ]
+}

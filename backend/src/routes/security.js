@@ -66,11 +66,12 @@ router.post(
         return res.status(503).json({ status: 'error', error: 'Threat classification is unavailable. Prompt processing was stopped.' });
       }
       const nlpData = nlpResponse.data;
+      const injection = require('../services/promptInjection').inspect(prompt);
 
       // Step 4: Phase 1 Unified Risk Engine Fusion (modality normalized for text)
       const riskAssessment = riskEngine.calculateRisk({
         voiceScore: 0.0,
-        socialScore: nlpData.social_engineering_score || 0.0,
+        socialScore: injection.blocked ? 1 : nlpData.social_engineering_score || 0.0,
         dlpScore: dlpData.sensitivity_score || 0.0,
         isVoiceApplicable: false,
         hasSocialError: !nlpResponse.success,
@@ -86,6 +87,7 @@ router.post(
         riskScore: riskAssessment.fusedRisk,
         riskLevel: riskAssessment.level,
         dlpFindings: dlpData.entities,
+        injectionFindings: injection.findings,
         contributingFactors: riskAssessment.contributingFactors,
         source: 'PROMPT_SCAN'
       });
@@ -102,6 +104,7 @@ router.post(
         status: 'success',
         data: {
           action: policyDecision.action,
+          injection,
           policyTriggered: policyDecision.policyName,
           risk: {
             scoringProfile: riskAssessment.scoringProfile,
@@ -157,12 +160,14 @@ router.post(
       const user = req.user;
       const ipAddress = req.ip || req.connection.remoteAddress || 'unknown';
       const speakerProfileId = req.body.speakerProfileId || null;
+      const engine = req.body.engine || 'hybrid';
 
       // Step 1: Execute Consolidated Audio Pipeline via FastAPI
       const pipelineRes = await aiClient.analyzeAudioPipeline(
         req.file.buffer,
         req.file.originalname || 'call.wav',
-        speakerProfileId
+        speakerProfileId,
+        engine
       );
       const pipelineData = pipelineRes.data;
       if (!pipelineRes.success || !contract.audio(pipelineData)) {
@@ -218,22 +223,31 @@ router.post(
             level: riskAssessment.level,
             contributingFactors: riskAssessment.contributingFactors
           },
-          // Model 1: General RawNet2 Voice Deepfake Detection
+          // Engine telemetry (Calibrated Single Best Local XLSR + Gemini 3.5 Flash)
+          engineMode: pipelineData.engine_mode || engine,
+          geminiForensics: pipelineData.voice_deepfake?.gemini_forensics || pipelineData.gemini_forensics || null,
+          geminiExplanationAr: pipelineData.voice_deepfake?.gemini_explanation_ar || pipelineData.gemini_explanation_ar || null,
           voiceDeepfake: {
             spoofScore: voiceScore,
+            rawSpoofScore: pipelineData.voice_deepfake?.raw_spoof_score ?? null,
             isDeepfake: pipelineData.voice_deepfake?.is_deepfake || false,
-            inferenceEngine: pipelineData.voice_deepfake?.inference_engine || 'RawNet2-ASVspoof',
-            spectralFeatures: pipelineData.voice_deepfake?.spectral_variance ? {
-              zeroCrossingRate: pipelineData.voice_deepfake?.zero_crossing_rate,
-              spectralVariance: pipelineData.voice_deepfake?.spectral_variance
-            } : null
+            verdict: pipelineData.voice_deepfake?.verdict || (pipelineData.voice_deepfake?.is_deepfake ? 'AI_DEEPFAKE' : 'AUTHENTIC_HUMAN'),
+            inferenceEngine: pipelineData.voice_deepfake?.inference_engine || 'Wav2Vec2-XLSR-Large',
+            confidence: pipelineData.voice_deepfake?.confidence || 'MODERATE',
+            decisionPolicy: pipelineData.voice_deepfake?.decision_policy || 'SINGLE_BEST_LOCAL_XLSR',
+            localModel: pipelineData.voice_deepfake?.local_model || null,
+            geminiForensics: pipelineData.voice_deepfake?.gemini_forensics || pipelineData.gemini_forensics || null,
+            geminiExplanationAr: pipelineData.voice_deepfake?.gemini_explanation_ar || pipelineData.gemini_explanation_ar || null
           },
-          // Model 2: Speaker Acoustic Frequency Baseline Profiler (Doctor's Model)
+          // Acoustic Speaker Frequency & Biometric Identity Profiling
           speakerFrequencyProfile: freqProfileData,
           transcription: {
             transcript: protectText(transcript, dlpData),
             language: pipelineData.transcription?.language || 'en',
-            durationSeconds: pipelineData.transcription?.duration_seconds || 0
+            durationSeconds: pipelineData.transcription?.duration_seconds || 0,
+            engine: pipelineData.transcription?.engine || null,
+            savedTxtRelative: pipelineData.transcription?.saved_txt_relative || null,
+            accumulatedTranscript: pipelineData.transcription?.accumulated_transcript || ''
           },
           socialEngineering: {
             score: socialScore,
@@ -255,6 +269,19 @@ router.post(
     }
   }
 );
+
+// 2.0 POST /api/v1/security/sync-voices
+router.post('/sync-voices', apiLimiter, authenticateJWT, async (req, res) => {
+  try {
+    const result = await aiClient.syncVoices();
+    if (!result.success) {
+      return res.status(503).json({ status: 'error', error: 'AI voice sync unavailable' });
+    }
+    res.json({ status: 'success', data: result.data });
+  } catch (err) {
+    res.status(500).json({ status: 'error', error: err.message });
+  }
+});
 
 // 2.1 GET /api/v1/security/speaker-profiles
 // Returns list of enrolled VIP acoustic baseline profiles

@@ -1,280 +1,55 @@
-import Modal from '../components/Modal';
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { policyApi } from '../services/apiClient';
 
+const defaults = { name: '', description: '', targetRole: 'All', source: 'All', destination: 'All', entityTypes: [], minRiskScore: 0, maxRiskScore: 1, action: 'BLOCK', requireDlpRedaction: true, priority: 5, isActive: false };
+const roles = ['Employee', 'Analyst', 'Administrator'];
+const sources = ['CHAT', 'DOCUMENT', 'BROWSER_EXTENSION', 'PROMPT_SCAN', 'CALL_ANALYSIS'];
+function ruleFields(rule) { return Object.fromEntries(Object.keys(defaults).map(key => [key, rule[key] ?? defaults[key]])); }
+function Select({ label, value, values, onChange }) { return <label>{label}<select value={value} onChange={e => onChange(e.target.value)}>{values.map(v => <option key={v}>{v}</option>)}</select></label>; }
+
 export default function PolicyGovernancePage({ currentUser }) {
-  const [policies, setPolicies] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [showCreateModal, setShowCreateModal] = useState(false);
-  const [creating, setCreating] = useState(false);
-
-  // New policy form state
-  const [formData, setFormData] = useState({
-    policyId: '',
-    name: '',
-    description: '',
-    action: 'BLOCK',
-    priority: 10,
-    voiceRiskThreshold: 0.70,
-    socialEngThreshold: 0.70,
-    dlpSeverityThreshold: 'HIGH'
-  });
-
-  const fetchPolicies = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const res = await policyApi.getPolicies();
-      setPolicies(res.data?.policies || []);
-    } catch (err) {
-      setError(err.message || 'Failed to load policies');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    fetchPolicies();
-  }, [fetchPolicies]);
-
-  const handleCreatePolicy = async (e) => {
-    e.preventDefault();
-    setCreating(true);
-    try {
-      const payload = {
-        policyId: formData.policyId.toUpperCase().trim(),
-        name: formData.name.trim(),
-        description: formData.description.trim(),
-        action: formData.action,
-        priority: Number(formData.priority),
-        conditions: {
-          voiceRiskThreshold: Number(formData.voiceRiskThreshold),
-          socialEngThreshold: Number(formData.socialEngThreshold),
-          dlpSeverityThreshold: formData.dlpSeverityThreshold
-        }
-      };
-      await policyApi.createPolicy(payload);
-      setShowCreateModal(false);
-      setFormData({
-        policyId: '',
-        name: '',
-        description: '',
-        action: 'BLOCK',
-        priority: 10,
-        voiceRiskThreshold: 0.70,
-        socialEngThreshold: 0.70,
-        dlpSeverityThreshold: 'HIGH'
-      });
-      await fetchPolicies();
-    } catch (err) {
-      alert(`Policy creation failed: ${err.message}`);
-    } finally {
-      setCreating(false);
-    }
-  };
-
-  const isAdmin = currentUser && currentUser.role === 'Administrator';
-
-  return (
-    <div className="page-pane">
-      <div className="glass-card">
-        <div className="card-title-row">
-          <h2 className="card-title">
-            <span className="badge-platform">GOVERNANCE</span>
-            Deterministic Policy Rules & Enforcement Engine
-          </h2>
-          <div style={{ display: 'flex', gap: '0.75rem' }}>
-            {isAdmin && (
-              <button className="btn-primary" onClick={() => setShowCreateModal(true)}>
-                + Create Policy Rule
-              </button>
-            )}
-            <button className="btn-secondary" onClick={fetchPolicies} disabled={loading}>
-              {loading ? 'Refreshing...' : 'Refresh Policies'}
-            </button>
-          </div>
-        </div>
-
-        <p style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
-          Configurable deterministic rule precedence evaluated by the EASP Policy Engine. Highest priority matching rules dictate whether an event is Permitted, Tokenized, Escalated, or Terminated.
-        </p>
-
-        {error && (
-          <div className="alert-error" role="alert">
-            {error}
-          </div>
-        )}
-
-        {/* Policies Table */}
-        <div className="table-scroll" role="region" aria-label="PolicyGovernance data table" tabIndex={0}>
-          <table className="cyber-table">
-            <thead>
-              <tr style={{ borderBottom: '1px solid var(--border-color)', color: 'var(--text-muted)' }}>
-                <th scope="col" style={{ padding: '0.75rem 0.5rem' }}>Priority</th>
-                <th scope="col" style={{ padding: '0.75rem 0.5rem' }}>Policy ID</th>
-                <th scope="col" style={{ padding: '0.75rem 0.5rem' }}>Name</th>
-                <th scope="col" style={{ padding: '0.75rem 0.5rem' }}>Action</th>
-                <th scope="col" style={{ padding: '0.75rem 0.5rem' }}>Thresholds (Voice / NLP / DLP)</th>
-                <th scope="col" style={{ padding: '0.75rem 0.5rem' }}>Status</th>
-              </tr>
-            </thead>
-            <tbody>
-              {policies.length === 0 ? (
-                <tr>
-                  <td colSpan="6" style={{ textAlign: 'center', padding: '2rem', color: 'var(--text-muted)' }}>
-                    {loading ? 'Loading policy rules...' : 'No active policies configured.'}
-                  </td>
-                </tr>
-              ) : (
-                policies.map((p) => (
-                  <tr key={p.policyId} style={{ borderBottom: '1px solid rgba(255,255,255,0.05)' }}>
-                    <td style={{ padding: '0.65rem 0.5rem', fontWeight: 700, color: 'var(--accent-primary)' }}>
-                      #{p.priority}
-                    </td>
-                    <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace', color: 'var(--text-primary)' }}>
-                      {p.policyId}
-                    </td>
-                    <td style={{ padding: '0.65rem 0.5rem' }}>
-                      <div style={{ fontWeight: 600 }}>{p.name}</div>
-                      <div style={{ fontSize: '0.75rem', color: 'var(--text-muted)' }}>{p.description}</div>
-                    </td>
-                    <td style={{ padding: '0.65rem 0.5rem' }}>
-                      <span className={`pill-badge pill-${p.action?.toLowerCase()}`}>
-                        {p.action}
-                      </span>
-                    </td>
-                    <td style={{ padding: '0.65rem 0.5rem', fontFamily: 'monospace', fontSize: '0.8rem', color: 'var(--text-secondary)' }}>
-                      Voice &ge; {p.conditions?.voiceRiskThreshold !== undefined ? `${(p.conditions.voiceRiskThreshold * 100).toFixed(0)}%` : 'N/A'} |{' '}
-                      Social &ge; {p.conditions?.socialEngThreshold !== undefined ? `${(p.conditions.socialEngThreshold * 100).toFixed(0)}%` : 'N/A'} |{' '}
-                      DLP: {p.conditions?.dlpSeverityThreshold || 'ANY'}
-                    </td>
-                    <td style={{ padding: '0.65rem 0.5rem' }}>
-                      <span style={{
-                        padding: '0.2rem 0.5rem',
-                        borderRadius: '4px',
-                        fontSize: '0.75rem',
-                        background: p.isActive ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255,255,255,0.05)',
-                        color: p.isActive ? 'var(--success-color)' : 'var(--text-muted)'
-                      }}>
-                        {p.isActive ? 'ACTIVE' : 'DISABLED'}
-                      </span>
-                    </td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Admin Policy Modal */}
-      {showCreateModal && (
-        <Modal labelledBy="create-policy-title" onClose={() => setShowCreateModal(false)}>
-          <div className="glass-card">
-            <h3 id="create-policy-title" style={{ fontSize: '1.2rem', marginBottom: '1rem' }}>Create Deterministic Policy</h3>
-            <form onSubmit={handleCreatePolicy} style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
-              <div>
-                <label htmlFor="policy-policyId" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Policy ID (e.g. POL-006):</label>
-                <input id="policy-policyId"
-                  type="text"
-                  required
-                  placeholder="POL-006"
-                  value={formData.policyId}
-                  onChange={(e) => setFormData({ ...formData, policyId: e.target.value })}
-                  className="cyber-input"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="policy-name" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Policy Name:</label>
-                <input id="policy-name"
-                  type="text"
-                  required
-                  placeholder="Strict API Protection"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="cyber-input"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="policy-description" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Description:</label>
-                <input id="policy-description"
-                  type="text"
-                  placeholder="Rule purpose and justification"
-                  value={formData.description}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="cyber-input"
-                />
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                <div>
-                  <label htmlFor="policy-action" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Enforcement Action:</label>
-                  <select id="policy-action"
-                    value={formData.action}
-                    onChange={(e) => setFormData({ ...formData, action: e.target.value })}
-                    className="cyber-input"
-                  >
-                    <option value="ALLOW">ALLOW</option>
-                    <option value="REDACT">REDACT</option>
-                    <option value="ESCALATE">ESCALATE</option>
-                    <option value="BLOCK">BLOCK</option>
-                  </select>
-                </div>
-                <div>
-                  <label htmlFor="policy-priority" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Priority (Lower = Higher):</label>
-                  <input id="policy-priority"
-                    type="number"
-                    min="1"
-                    max="100"
-                    value={formData.priority}
-                    onChange={(e) => setFormData({ ...formData, priority: e.target.value })}
-                    className="cyber-input"
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
-                <div>
-                  <label htmlFor="policy-voiceRiskThreshold" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Voice Threshold (0.0 - 1.0):</label>
-                  <input id="policy-voiceRiskThreshold"
-                    type="number"
-                    step="0.05"
-                    min="0"
-                    max="1"
-                    value={formData.voiceRiskThreshold}
-                    onChange={(e) => setFormData({ ...formData, voiceRiskThreshold: e.target.value })}
-                    className="cyber-input"
-                  />
-                </div>
-                <div>
-                  <label htmlFor="policy-socialEngThreshold" style={{ fontSize: '0.8rem', color: 'var(--text-muted)' }}>Social Eng Threshold:</label>
-                  <input id="policy-socialEngThreshold"
-                    type="number"
-                    step="0.05"
-                    min="0"
-                    max="1"
-                    value={formData.socialEngThreshold}
-                    onChange={(e) => setFormData({ ...formData, socialEngThreshold: e.target.value })}
-                    className="cyber-input"
-                  />
-                </div>
-              </div>
-
-              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '0.75rem', marginTop: '1rem' }}>
-                <button type="button" className="btn-secondary" onClick={() => setShowCreateModal(false)}>
-                  Cancel
-                </button>
-                <button type="submit" className="btn-primary" disabled={creating}>
-                  {creating ? 'Saving...' : 'Deploy Policy'}
-                </button>
-              </div>
-            </form>
-          </div>
-        </Modal>
-      )}
-    </div>
-  );
+  const admin = currentUser.role === 'Administrator';
+  const [policies, setPolicies] = useState([]), [draft, setDraft] = useState(defaults), [editing, setEditing] = useState(null);
+  const [error, setError] = useState(''), [busy, setBusy] = useState(false), [notice, setNotice] = useState('');
+  const [text, setText] = useState('Contact customer@example.com'), [role, setRole] = useState('Employee'), [source, setSource] = useState('CHAT');
+  const [destination, setDestination] = useState('local'), [simulation, setSimulation] = useState(null);
+  useEffect(() => { let stopped = false; policyApi.getPolicies().then(r => { if (!stopped) setPolicies(r.data.policies); }).catch(e => { if (!stopped) setError(e.message); }); return () => { stopped = true; }; }, []);
+  const change = (key, value) => { setDraft(p => ({ ...p, [key]: value })); setSimulation(null); setNotice(''); };
+  async function perform(fn) { setBusy(true); setError(''); try { await fn(); } catch (e) { setError(e.message); } finally { setBusy(false); } }
+  function simulate(includeDraft) { perform(async () => {
+    const r = await policyApi.simulate({ text, role, source, destination, ...(includeDraft ? { draft: { ...draft, isActive: true, entityTypes: draft.entityTypes.filter(Boolean) }, ...(editing ? { replacingId: editing } : {}) } : {}) });
+    setSimulation(r.data);
+  }); }
+  async function save(event) { event.preventDefault(); perform(async () => {
+    const savedDraft = { ...draft, entityTypes: draft.entityTypes.filter(Boolean) };
+    if (editing) await policyApi.updatePolicy(editing, savedDraft); else await policyApi.createPolicy(savedDraft);
+    setPolicies((await policyApi.getPolicies()).data.policies); setNotice(draft.isActive ? 'Rule saved and active.' : 'Draft rule saved, disabled.');
+    setDraft(defaults); setEditing(null);
+  }); }
+  return <div className="page-pane governance-workspace">
+    {error && <p className="gateway-error" role="alert">{error}</p>}{notice && <p role="status">{notice}</p>}
+    <section className="glass-card document-card"><h2>Enforced policy rules</h2><p>Lower priority numbers run first. Rules match role, channel, destination, detected entity types and fused risk. Credentials always block; personal data always receives protection.</p>
+      <div className="table-scroll"><table className="cyber-table"><thead><tr><th>Priority</th><th>Rule</th><th>Scope</th><th>Action</th><th>Risk range</th><th>Status</th>{admin && <th>Manage</th>}</tr></thead><tbody>{policies.map(p => <tr key={p._id}><td>{p.priority}</td><td>{p.name}<small className="block-text">{p.entityTypes?.join(', ') || 'Any entity type'}</small></td><td>{p.targetRole || 'All'} · {p.source || 'All'} · {p.destination || 'All'}</td><td>{p.action}</td><td>{p.minRiskScore}–{p.maxRiskScore}</td><td>{p.isActive ? 'Active' : 'Disabled'}</td>{admin && <td><button className="btn-secondary" disabled={busy} onClick={() => { setEditing(p._id); setDraft(ruleFields(p)); setSimulation(null); }}>Edit</button></td>}</tr>)}</tbody></table></div>
+    </section>
+    {admin && <section className="glass-card document-card"><h2>{editing ? 'Edit rule' : 'Build a rule'}</h2><form onSubmit={save} className="governance-form">
+      <label>Rule name<input value={draft.name} maxLength={100} required onChange={e => change('name', e.target.value)} /></label>
+      <label>Description<input value={draft.description} maxLength={1000} onChange={e => change('description', e.target.value)} /></label>
+      <Select label="Applies to role" value={draft.targetRole} values={['All', ...roles]} onChange={v => change('targetRole', v)} />
+      <Select label="Channel" value={draft.source} values={['All', ...sources]} onChange={v => change('source', v)} />
+      <Select label="AI destination" value={draft.destination} values={['All', 'local', 'external']} onChange={v => change('destination', v)} />
+      <Select label="Action" value={draft.action} values={['ALLOW', 'REDACT', 'BLOCK', 'ESCALATE']} onChange={v => change('action', v)} />
+      <label>Entity types (comma-separated; empty matches any)<input value={draft.entityTypes.join(', ')} onChange={e => change('entityTypes', e.target.value.split(',').map(v => v.trim().toUpperCase()))} placeholder="EGYPT_NATIONAL_ID, EMAIL_ADDRESS" /></label>
+      {['minRiskScore', 'maxRiskScore', 'priority'].map(key => <label key={key}>{({ minRiskScore: 'Minimum risk (0–1)', maxRiskScore: 'Maximum risk (0–1)', priority: 'Priority' })[key]}<input type="number" step={key === 'priority' ? 1 : .01} min="0" max={key === 'priority' ? 10000 : 1} value={draft[key]} onChange={e => change(key, Number(e.target.value))} /></label>)}
+      <label className="checkbox-label"><input type="checkbox" checked={draft.requireDlpRedaction} onChange={e => change('requireDlpRedaction', e.target.checked)} />Require redaction</label>
+      <label className="checkbox-label"><input type="checkbox" checked={draft.isActive} onChange={e => change('isActive', e.target.checked)} />Activate rule when saved</label>
+      <p className="gateway-footnote">Draft simulation tests this rule as active without saving or activating it.</p>
+      <div className="document-actions"><button className="btn-primary" disabled={busy}>Save rule</button><button type="button" className="btn-secondary" disabled={busy || !draft.name.trim()} onClick={() => simulate(true)}>Simulate with this draft</button><button type="button" className="btn-secondary" onClick={() => { setDraft(defaults); setEditing(null); }}>New rule</button></div>
+    </form></section>}
+    <section className="glass-card document-card"><h2>Policy simulator</h2><p>Uses the same detection, risk calculation and decision function as live requests. It does not send to AI, save token originals or create incidents.</p>
+      <div className="governance-form"><Select label="Simulated role" value={role} values={roles} onChange={setRole} /><Select label="Simulated channel" value={source} values={sources} onChange={setSource} /><Select label="Simulated destination" value={destination} values={['local', 'external']} onChange={setDestination} /></div>
+      <label>Sample content<textarea rows={4} maxLength={20000} value={text} dir="auto" onChange={e => { setText(e.target.value); setSimulation(null); }} /></label>
+      <button className="btn-primary" disabled={busy || !text.trim()} onClick={() => simulate(false)}>Test saved rules</button>
+      {simulation && <div className="gateway-notice" role="status"><strong>{simulation.action} · {simulation.policyName}</strong><p>{simulation.reason}</p><p>Risk: {simulation.riskScore} · Detectors: {simulation.entityTypes.join(', ') || 'None'}</p>{simulation.protectedText && <pre className="document-preview" dir="auto">{simulation.protectedText}</pre>}</div>}
+    </section>
+  </div>;
 }

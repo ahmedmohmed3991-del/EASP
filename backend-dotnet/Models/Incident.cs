@@ -8,6 +8,9 @@ namespace EASP.API.Models
         [Key]
         public int Id { get; set; }
 
+        [Required, MaxLength(64)]
+        public string IncidentId { get; set; } = $"INC-{DateTime.UtcNow:yyyyMMdd}-{Guid.NewGuid():N}";
+
         [Required, MaxLength(500)]
         public string Title { get; set; } = string.Empty;
 
@@ -19,6 +22,10 @@ namespace EASP.API.Models
         public string Status { get; set; } = "OPEN";
         // OPEN | INVESTIGATING | RESOLVED | DISMISSED
 
+        [Required, MaxLength(30)]
+        public string Disposition { get; set; } = "UNRESOLVED";
+        // UNRESOLVED | CONFIRMED_FINDING | FALSE_POSITIVE | NO_ACTION_REQUIRED
+
         [Required, MaxLength(20)]
         public string Source { get; set; } = string.Empty;
         // PROMPT_SCAN | CALL_ANALYSIS | MANUAL_ALERT
@@ -28,6 +35,14 @@ namespace EASP.API.Models
 
         [MaxLength(100)]
         public string Username { get; set; } = "anonymous";
+
+        public int? AssignedToUserId { get; set; }
+
+        [MaxLength(100)]
+        public string? AssignedToUsername { get; set; }
+
+        [MaxLength(64)]
+        public string? AnalysisId { get; set; }
 
         public double RiskScore { get; set; }
 
@@ -45,6 +60,8 @@ namespace EASP.API.Models
         // ALLOW | REDACT | ESCALATE | BLOCK
 
         public int? AuditLogId { get; set; }
+
+        public string EvidenceJson { get; set; } = "{}";
 
         // Notes stored as JSON string
         public string NotesJson { get; set; } = "[]";

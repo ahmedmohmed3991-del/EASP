@@ -1,0 +1,4 @@
+# Optional local multilingual research feature
+torch==2.14.1
+transformers==5.19.0
+huggingface-hub==1.31.0

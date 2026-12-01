@@ -1,0 +1,1105 @@
+{
+  "created_utc": "2026-10-23T00:15:48.729132+00:00",
+  "split": "development",
+  "manifest_sha256": "cb286e794711990cc4d08bed2505e7e00328290553cbde6761db744e4e4507dc",
+  "code_sha256": {
+    "dlp/engine.py": "f24d787937d02201eb34612fbae9c26d2306fe1bd50db52844051a1192fecafa",
+    "dlp/recognizers.py": "c6ccdbf26893fcf3ad7240d4fd92d08fa40c7858a0a583c8f3b0156c9e344215",
+    "dlp/arabic_ner.py": "80225e6f44a0ada1b274c476fb2d6b10da8c1b065e0f88fb32aa9ccb3e9bf3b6",
+    "evaluate_arabic_holdout.py": "f409b8928ff6dd4661ae66a13e1304616e3a144fc5e78a5c49494d33671b2c71"
+  },
+  "profile": "regex-and-arabic-ner",
+  "ner_sha256": {
+    "model.onnx": "6fc9ffd871df65152485ed73021f171607201d6bc8416f227073d79a3825ca05",
+    "tokenizer.json": "eb9c76bb8a6fa645f11b297bfd1932060bf2e309e37597ba9e422892c6dced30",
+    "labels.json": "b0a24715912247a5288245319cf67a7b9da735149e193681b0b0c03d3d19eaec"
+  },
+  "samples": 100,
+  "expected": 209,
+  "fully_covered": 107,
+  "exact_boundary_matches": 107,
+  "unmatched_detections": 143,
+  "detected": 250,
+  "coverage_recall": 0.5119617224880383,
+  "by_source_label": {
+    "iqama": {
+      "expected": 19,
+      "fully_covered": 18,
+      "coverage_recall": 0.9473684210526315
+    },
+    "private_phone": {
+      "expected": 22,
+      "fully_covered": 15,
+      "coverage_recall": 0.6818181818181818
+    },
+    "vehicle_plate": {
+      "expected": 7,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "employee_id": {
+      "expected": 22,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "national_id": {
+      "expected": 23,
+      "fully_covered": 23,
+      "coverage_recall": 1.0
+    },
+    "contract_number": {
+      "expected": 6,
+      "fully_covered": 6,
+      "coverage_recall": 1.0
+    },
+    "db_connection": {
+      "expected": 3,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "passport_number": {
+      "expected": 4,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "short_address": {
+      "expected": 3,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "password": {
+      "expected": 8,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "access_token": {
+      "expected": 3,
+      "fully_covered": 3,
+      "coverage_recall": 1.0
+    },
+    "private_email": {
+      "expected": 19,
+      "fully_covered": 18,
+      "coverage_recall": 0.9473684210526315
+    },
+    "medical_record_number": {
+      "expected": 10,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "commercial_registration": {
+      "expected": 3,
+      "fully_covered": 3,
+      "coverage_recall": 1.0
+    },
+    "national_address": {
+      "expected": 4,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "insurance_policy": {
+      "expected": 9,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "api_key": {
+      "expected": 1,
+      "fully_covered": 1,
+      "coverage_recall": 1.0
+    },
+    "account_number": {
+      "expected": 4,
+      "fully_covered": 4,
+      "coverage_recall": 1.0
+    },
+    "otp_code": {
+      "expected": 2,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "spoken_phone": {
+      "expected": 4,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "deed_number": {
+      "expected": 4,
+      "fully_covered": 4,
+      "coverage_recall": 1.0
+    },
+    "credit_card": {
+      "expected": 3,
+      "fully_covered": 3,
+      "coverage_recall": 1.0
+    },
+    "boundary_number": {
+      "expected": 5,
+      "fully_covered": 5,
+      "coverage_recall": 1.0
+    },
+    "private_date": {
+      "expected": 7,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "emirates_id": {
+      "expected": 1,
+      "fully_covered": 1,
+      "coverage_recall": 1.0
+    },
+    "gulf_phone": {
+      "expected": 2,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "spoken_otp": {
+      "expected": 1,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "spoken_national_id": {
+      "expected": 1,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "syria_phone": {
+      "expected": 1,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "spoken_iqama": {
+      "expected": 1,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "syria_national_id": {
+      "expected": 1,
+      "fully_covered": 1,
+      "coverage_recall": 1.0
+    },
+    "bahrain_cpr": {
+      "expected": 1,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    },
+    "private_address": {
+      "expected": 3,
+      "fully_covered": 2,
+      "coverage_recall": 0.6666666666666666
+    },
+    "postal_code": {
+      "expected": 2,
+      "fully_covered": 0,
+      "coverage_recall": 0.0
+    }
+  },
+  "rows": [
+    {
+      "id": "sitr-new-development-000",
+      "expected": 8,
+      "fully_covered": 7,
+      "exact_boundary_matches": 7,
+      "unmatched_detections": 4,
+      "detected": 11,
+      "elapsed_ms": 2379.0
+    },
+    {
+      "id": "sitr-new-development-001",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 64.4
+    },
+    {
+      "id": "sitr-new-development-002",
+      "expected": 5,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 0,
+      "detected": 2,
+      "elapsed_ms": 99.1
+    },
+    {
+      "id": "sitr-new-development-003",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 66.42
+    },
+    {
+      "id": "sitr-new-development-004",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 89.51
+    },
+    {
+      "id": "sitr-new-development-005",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 22.38
+    },
+    {
+      "id": "sitr-new-development-006",
+      "expected": 4,
+      "fully_covered": 3,
+      "exact_boundary_matches": 3,
+      "unmatched_detections": 6,
+      "detected": 9,
+      "elapsed_ms": 311.86
+    },
+    {
+      "id": "sitr-new-development-007",
+      "expected": 10,
+      "fully_covered": 3,
+      "exact_boundary_matches": 3,
+      "unmatched_detections": 9,
+      "detected": 12,
+      "elapsed_ms": 340.65
+    },
+    {
+      "id": "sitr-new-development-008",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 47.23
+    },
+    {
+      "id": "sitr-new-development-009",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 67.76
+    },
+    {
+      "id": "sitr-new-development-010",
+      "expected": 13,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 5,
+      "detected": 7,
+      "elapsed_ms": 352.21
+    },
+    {
+      "id": "sitr-new-development-011",
+      "expected": 5,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 9,
+      "detected": 11,
+      "elapsed_ms": 272.34
+    },
+    {
+      "id": "sitr-new-development-012",
+      "expected": 7,
+      "fully_covered": 5,
+      "exact_boundary_matches": 5,
+      "unmatched_detections": 4,
+      "detected": 9,
+      "elapsed_ms": 324.29
+    },
+    {
+      "id": "sitr-new-development-013",
+      "expected": 2,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 1,
+      "detected": 3,
+      "elapsed_ms": 98.1
+    },
+    {
+      "id": "sitr-new-development-014",
+      "expected": 2,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 1,
+      "detected": 3,
+      "elapsed_ms": 138.5
+    },
+    {
+      "id": "sitr-new-development-015",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 68.01
+    },
+    {
+      "id": "sitr-new-development-016",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 24.89
+    },
+    {
+      "id": "sitr-new-development-017",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 39.12
+    },
+    {
+      "id": "sitr-new-development-018",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 53.86
+    },
+    {
+      "id": "sitr-new-development-019",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 23.27
+    },
+    {
+      "id": "sitr-new-development-020",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 88.91
+    },
+    {
+      "id": "sitr-new-development-021",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 90.73
+    },
+    {
+      "id": "sitr-new-development-022",
+      "expected": 2,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 106.82
+    },
+    {
+      "id": "sitr-new-development-023",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 41.34
+    },
+    {
+      "id": "sitr-new-development-024",
+      "expected": 12,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 4,
+      "detected": 6,
+      "elapsed_ms": 320.95
+    },
+    {
+      "id": "sitr-new-development-025",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 25.29
+    },
+    {
+      "id": "sitr-new-development-026",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 47.19
+    },
+    {
+      "id": "sitr-new-development-027",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 30.57
+    },
+    {
+      "id": "sitr-new-development-028",
+      "expected": 2,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 2,
+      "detected": 3,
+      "elapsed_ms": 65.01
+    },
+    {
+      "id": "sitr-new-development-029",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 189.76
+    },
+    {
+      "id": "sitr-new-development-030",
+      "expected": 2,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 2,
+      "detected": 3,
+      "elapsed_ms": 116.56
+    },
+    {
+      "id": "sitr-new-development-031",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 153.52
+    },
+    {
+      "id": "sitr-new-development-032",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 96.54
+    },
+    {
+      "id": "sitr-new-development-033",
+      "expected": 3,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 3,
+      "detected": 4,
+      "elapsed_ms": 121.22
+    },
+    {
+      "id": "sitr-new-development-034",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 2,
+      "detected": 2,
+      "elapsed_ms": 26.48
+    },
+    {
+      "id": "sitr-new-development-035",
+      "expected": 3,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 3,
+      "detected": 4,
+      "elapsed_ms": 248.21
+    },
+    {
+      "id": "sitr-new-development-036",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 31.87
+    },
+    {
+      "id": "sitr-new-development-037",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 73.5
+    },
+    {
+      "id": "sitr-new-development-038",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 28.29
+    },
+    {
+      "id": "sitr-new-development-039",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 31.12
+    },
+    {
+      "id": "sitr-new-development-040",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 26.41
+    },
+    {
+      "id": "sitr-new-development-041",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 49.48
+    },
+    {
+      "id": "sitr-new-development-042",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 72.36
+    },
+    {
+      "id": "sitr-new-development-043",
+      "expected": 3,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 89.64
+    },
+    {
+      "id": "sitr-new-development-044",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 36.95
+    },
+    {
+      "id": "sitr-new-development-045",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 55.92
+    },
+    {
+      "id": "sitr-new-development-046",
+      "expected": 4,
+      "fully_covered": 4,
+      "exact_boundary_matches": 4,
+      "unmatched_detections": 4,
+      "detected": 8,
+      "elapsed_ms": 191.28
+    },
+    {
+      "id": "sitr-new-development-047",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 596.41
+    },
+    {
+      "id": "sitr-new-development-048",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 45.33
+    },
+    {
+      "id": "sitr-new-development-049",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 50.63
+    },
+    {
+      "id": "sitr-new-development-050",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 17.88
+    },
+    {
+      "id": "sitr-new-development-051",
+      "expected": 3,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 5,
+      "detected": 5,
+      "elapsed_ms": 95.5
+    },
+    {
+      "id": "sitr-new-development-052",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 77.16
+    },
+    {
+      "id": "sitr-new-development-053",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 72.89
+    },
+    {
+      "id": "sitr-new-development-054",
+      "expected": 2,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 41.41
+    },
+    {
+      "id": "sitr-new-development-055",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 24.56
+    },
+    {
+      "id": "sitr-new-development-056",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 40.6
+    },
+    {
+      "id": "sitr-new-development-057",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 91.3
+    },
+    {
+      "id": "sitr-new-development-058",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 26.04
+    },
+    {
+      "id": "sitr-new-development-059",
+      "expected": 6,
+      "fully_covered": 5,
+      "exact_boundary_matches": 5,
+      "unmatched_detections": 5,
+      "detected": 10,
+      "elapsed_ms": 162.06
+    },
+    {
+      "id": "sitr-new-development-060",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 22.45
+    },
+    {
+      "id": "sitr-new-development-061",
+      "expected": 8,
+      "fully_covered": 7,
+      "exact_boundary_matches": 7,
+      "unmatched_detections": 9,
+      "detected": 16,
+      "elapsed_ms": 171.81
+    },
+    {
+      "id": "sitr-new-development-062",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 51.38
+    },
+    {
+      "id": "sitr-new-development-063",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 1,
+      "detected": 2,
+      "elapsed_ms": 39.71
+    },
+    {
+      "id": "sitr-new-development-064",
+      "expected": 3,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 60.4
+    },
+    {
+      "id": "sitr-new-development-065",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 21.58
+    },
+    {
+      "id": "sitr-new-development-066",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 85.6
+    },
+    {
+      "id": "sitr-new-development-067",
+      "expected": 6,
+      "fully_covered": 5,
+      "exact_boundary_matches": 5,
+      "unmatched_detections": 10,
+      "detected": 15,
+      "elapsed_ms": 404.85
+    },
+    {
+      "id": "sitr-new-development-068",
+      "expected": 2,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 6,
+      "detected": 7,
+      "elapsed_ms": 99.89
+    },
+    {
+      "id": "sitr-new-development-069",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 43.21
+    },
+    {
+      "id": "sitr-new-development-070",
+      "expected": 2,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 46.4
+    },
+    {
+      "id": "sitr-new-development-071",
+      "expected": 6,
+      "fully_covered": 4,
+      "exact_boundary_matches": 4,
+      "unmatched_detections": 1,
+      "detected": 5,
+      "elapsed_ms": 321.1
+    },
+    {
+      "id": "sitr-new-development-072",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 17.7
+    },
+    {
+      "id": "sitr-new-development-073",
+      "expected": 2,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 2,
+      "detected": 3,
+      "elapsed_ms": 53.69
+    },
+    {
+      "id": "sitr-new-development-074",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 159.55
+    },
+    {
+      "id": "sitr-new-development-075",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 22.72
+    },
+    {
+      "id": "sitr-new-development-076",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 98.63
+    },
+    {
+      "id": "sitr-new-development-077",
+      "expected": 4,
+      "fully_covered": 4,
+      "exact_boundary_matches": 4,
+      "unmatched_detections": 4,
+      "detected": 8,
+      "elapsed_ms": 147.38
+    },
+    {
+      "id": "sitr-new-development-078",
+      "expected": 2,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 47.59
+    },
+    {
+      "id": "sitr-new-development-079",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 54.36
+    },
+    {
+      "id": "sitr-new-development-080",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 16.46
+    },
+    {
+      "id": "sitr-new-development-081",
+      "expected": 4,
+      "fully_covered": 3,
+      "exact_boundary_matches": 3,
+      "unmatched_detections": 1,
+      "detected": 4,
+      "elapsed_ms": 126.7
+    },
+    {
+      "id": "sitr-new-development-082",
+      "expected": 6,
+      "fully_covered": 4,
+      "exact_boundary_matches": 4,
+      "unmatched_detections": 5,
+      "detected": 9,
+      "elapsed_ms": 122.16
+    },
+    {
+      "id": "sitr-new-development-083",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 74.14
+    },
+    {
+      "id": "sitr-new-development-084",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 83.8
+    },
+    {
+      "id": "sitr-new-development-085",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 57.6
+    },
+    {
+      "id": "sitr-new-development-086",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 23.29
+    },
+    {
+      "id": "sitr-new-development-087",
+      "expected": 1,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 60.76
+    },
+    {
+      "id": "sitr-new-development-088",
+      "expected": 6,
+      "fully_covered": 4,
+      "exact_boundary_matches": 4,
+      "unmatched_detections": 0,
+      "detected": 4,
+      "elapsed_ms": 116.45
+    },
+    {
+      "id": "sitr-new-development-089",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 19.59
+    },
+    {
+      "id": "sitr-new-development-090",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 16.22
+    },
+    {
+      "id": "sitr-new-development-091",
+      "expected": 4,
+      "fully_covered": 2,
+      "exact_boundary_matches": 2,
+      "unmatched_detections": 1,
+      "detected": 3,
+      "elapsed_ms": 145.17
+    },
+    {
+      "id": "sitr-new-development-092",
+      "expected": 5,
+      "fully_covered": 1,
+      "exact_boundary_matches": 1,
+      "unmatched_detections": 0,
+      "detected": 1,
+      "elapsed_ms": 0.23
+    },
+    {
+      "id": "sitr-new-development-093",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 1,
+      "detected": 1,
+      "elapsed_ms": 187.08
+    },
+    {
+      "id": "sitr-new-development-094",
+      "expected": 4,
+      "fully_covered": 4,
+      "exact_boundary_matches": 4,
+      "unmatched_detections": 4,
+      "detected": 8,
+      "elapsed_ms": 141.85
+    },
+    {
+      "id": "sitr-new-development-095",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 86.76
+    },
+    {
+      "id": "sitr-new-development-096",
+      "expected": 10,
+      "fully_covered": 9,
+      "exact_boundary_matches": 9,
+      "unmatched_detections": 15,
+      "detected": 24,
+      "elapsed_ms": 447.56
+    },
+    {
+      "id": "sitr-new-development-097",
+      "expected": 3,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 5,
+      "detected": 5,
+      "elapsed_ms": 100.35
+    },
+    {
+      "id": "sitr-new-development-098",
+      "expected": 1,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 2,
+      "detected": 2,
+      "elapsed_ms": 96.19
+    },
+    {
+      "id": "sitr-new-development-099",
+      "expected": 0,
+      "fully_covered": 0,
+      "exact_boundary_matches": 0,
+      "unmatched_detections": 0,
+      "detected": 0,
+      "elapsed_ms": 132.27
+    }
+  ],
+  "limits": [
+    "Publisher-labeled synthetic examples, not human-reviewed independent ground truth",
+    "Same source distribution as earlier evaluation; semantic/template overlap can remain",
+    "No project tuning on new test cases before this freeze; model pretraining overlap unknown",
+    "Regional distribution does not establish Egyptian population accuracy",
+    "Names absent from publisher ontology; unmatched detections are not confirmed false positives"
+  ]
+}

@@ -7,11 +7,12 @@ the DLP sensitivity score for the downstream Risk Engine.
 import secrets
 from typing import Dict, Any, List
 from .recognizers import scan_patterns
+from .arabic_ner import ArabicNER
 
 
 class DLPEngine:
     def __init__(self):
-        pass
+        self.arabic_ner = ArabicNER()
 
     def scan_and_redact(self, text: str) -> Dict[str, Any]:
         """
@@ -29,24 +30,7 @@ class DLPEngine:
             }
 
         raw_matches = scan_patterns(text)
-
-        # Resolve overlapping spans (longest match wins)
-        resolved_matches = []
-        for match in raw_matches:
-            overlap = False
-            for existing in resolved_matches:
-                if not (match["end"] <= existing["start"] or match["start"] >= existing["end"]):
-                    overlap = True
-                    break
-            if not overlap:
-                resolved_matches.append(match)
-
-        resolved_matches.sort(key=lambda m: m["start"])
-
-        # Construct redacted string and token mappings
-        redacted_parts = []
-        mappings = []
-        last_idx = 0
+        raw_matches.extend(self.arabic_ner.scan(text))
 
         severity_scores = {
             "CRITICAL": 0.95,
@@ -54,6 +38,34 @@ class DLPEngine:
             "MEDIUM": 0.50,
             "LOW": 0.25
         }
+
+        # Merge each connected overlap: dropping a shorter match can expose its
+        # tail, or hide a credential behind a larger PII/NER span. Keep credential
+        # classification and the strongest severity across the entire union.
+        resolved_matches = []
+        def priority(match):
+            return (match['category'] == 'CREDENTIAL',
+                    severity_scores.get(match['severity'], 0.3),
+                    match['end'] - match['start'], match['confidence'])
+
+        for match in sorted(raw_matches, key=lambda m: (m['start'], m['end'])):
+            if not resolved_matches or match['start'] >= resolved_matches[-1]['end']:
+                resolved_matches.append(dict(match))
+                winner_priority = priority(match)
+                continue
+            previous = resolved_matches[-1]
+            start, end = previous['start'], max(previous['end'], match['end'])
+            severity = max((previous['severity'], match['severity']),
+                           key=lambda value: severity_scores.get(value, 0.3))
+            if priority(match) > winner_priority:
+                previous.update(match)
+                winner_priority = priority(match)
+            previous.update(start=start, end=end, text=text[start:end], severity=severity)
+
+        # Construct redacted string and token mappings
+        redacted_parts = []
+        mappings = []
+        last_idx = 0
 
         max_severity_score = 0.0
 

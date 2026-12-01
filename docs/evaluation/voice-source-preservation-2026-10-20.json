@@ -1,0 +1,38 @@
+[
+  {
+    "path": "ai_service\\voice_deepfake\\detector.py",
+    "unchanged": true
+  },
+  {
+    "path": "ai_service\\voice_deepfake\\rawnet2.py",
+    "unchanged": true
+  },
+  {
+    "path": "ai_service\\voice_deepfake\\speaker_profiler.py",
+    "unchanged": true
+  },
+  {
+    "path": "ai_service\\voice_deepfake\\xlsr.py",
+    "unchanged": true
+  },
+  {
+    "path": "ai_service\\voice_deepfake\\__init__.py",
+    "unchanged": true
+  },
+  {
+    "path": "ai_service\\app.py",
+    "unchanged": true
+  },
+  {
+    "path": "backend\\src\\services\\aiServiceClient.js",
+    "unchanged": true
+  },
+  {
+    "path": "frontend\\src\\pages\\VoiceDeepfakePage.jsx",
+    "unchanged": true
+  },
+  {
+    "path": "frontend\\src\\components\\AudioAnalysisResults.jsx",
+    "unchanged": true
+  }
+]

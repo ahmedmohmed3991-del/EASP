@@ -1,0 +1,443 @@
+<mxfile host="app.diagrams.net" modified="2026-12-01T19:55:00.000Z" agent="EASP Architect" version="24.7.17" type="device">
+  <diagram id="layer4-ai-inspection-llm-flowchart" name="4. AI Inspection &amp; Local LLM Flowchart">
+    <mxGraphModel dx="1900" dy="1160" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2345" pageHeight="1160" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Outer Layer 4 Swimlane Container -->
+        <mxCell id="layer4_container" value="4. AI Inspection &amp; Local LLM Inference Layer (Flow Chart)" style="swimlane;whiteSpace=wrap;html=1;startSize=38;rounded=1;arcSize=3;fillColor=#fffaf0;strokeColor=#d97706;strokeWidth=2;fontSize=16;fontStyle=1;fontColor=#78350f;" vertex="1" parent="1">
+          <mxGeometry x="20" y="20" width="2305" height="1120" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-container: FastAPI Microservice -->
+        <mxCell id="fastapi_group" value="Python FastAPI AI Microservice (ai_service/gateway_app.py &amp; app.py — Port 8000)" style="swimlane;whiteSpace=wrap;html=1;startSize=32;rounded=1;arcSize=3;fillColor=#ffffff;strokeColor=#ea580c;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#9a3412;" vertex="1" parent="layer4_container">
+          <mxGeometry x="30" y="235" width="1545" height="865" as="geometry" />
+        </mxCell>
+
+        <!-- Sub-container: Ollama Local LLM -->
+        <mxCell id="ollama_group" value="Ollama Local LLM Runtime (http://127.0.0.1:11434/v1 | ollama_net -&gt; ollama:11434)" style="swimlane;whiteSpace=wrap;html=1;startSize=32;rounded=1;arcSize=3;fillColor=#ffffff;strokeColor=#059669;strokeWidth=2;fontSize=13;fontStyle=1;fontColor=#065f46;" vertex="1" parent="layer4_container">
+          <mxGeometry x="1600" y="235" width="680" height="590" as="geometry" />
+        </mxCell>
+
+        <!-- Start & Top Target Decision (Inside layer4_container) -->
+        <mxCell id="start_node" value="&lt;b&gt;START: Incoming AI / LLM Request&lt;/b&gt;&lt;br&gt;Express Backend (aiServiceClient.js / llmProvider.js)" style="ellipse;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontSize=12;fontColor=#1e3a8a;" vertex="1" parent="layer4_container">
+          <mxGeometry x="1270" y="50" width="380" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_layer" value="&lt;b&gt;Target Service Branch?&lt;/b&gt;&lt;br&gt;AI Inspection vs Local LLM" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=12;" vertex="1" parent="layer4_container">
+          <mxGeometry x="1305" y="130" width="310" height="88" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== OLLAMA LOCAL LLM FLOW ==================== -->
+        <mxCell id="llm_cfg" value="&lt;b&gt;Validate Endpoint &amp; Config&lt;/b&gt;&lt;br&gt;llmProvider.configuration()&lt;br&gt;Local HTTP/HTTPS check; model = qwen3.5:0.8b" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontSize=11;" vertex="1" parent="ollama_group">
+          <mxGeometry x="95" y="48" width="320" height="66" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_llm_up" value="&lt;b&gt;Model Loaded?&lt;/b&gt;&lt;br&gt;GET /v1/models == qwen3.5:0.8b" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=11;" vertex="1" parent="ollama_group">
+          <mxGeometry x="135" y="142" width="240" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="llm_err" value="&lt;b&gt;503 Provider Offline&lt;/b&gt;&lt;br&gt;Gateway LLM unavailable" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=11;fontColor=#991b1b;" vertex="1" parent="ollama_group">
+          <mxGeometry x="485" y="156" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="llm_infer" value="&lt;b&gt;Execute Local LLM Chat Inference&lt;/b&gt;&lt;br&gt;POST /v1/chat/completions (max 12 protected turns)&lt;br&gt;qwen3.5:0.8b | temp: 0.2 | reasoning_effort: none" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontSize=11;" vertex="1" parent="ollama_group">
+          <mxGeometry x="85" y="262" width="340" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Ollama Local Weights Cylinder placed cleanly beside Inference step -->
+        <mxCell id="ollama_weights" value="&lt;b&gt;Ollama Weights Store&lt;/b&gt;&lt;br&gt;.gateway-runtime/models&lt;br&gt;(qwen3.5:0.8b)" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#f0fdf4;strokeColor=#15803d;strokeWidth=2;fontSize=11;" vertex="1" parent="ollama_group">
+          <mxGeometry x="495" y="256" width="165" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_llm_valid" value="&lt;b&gt;Reply Valid?&lt;/b&gt;&lt;br&gt;Non-empty &amp;amp; &amp;lt;= 20,000 chars" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=11;" vertex="1" parent="ollama_group">
+          <mxGeometry x="135" y="368" width="240" height="88" as="geometry" />
+        </mxCell>
+
+        <mxCell id="llm_bad" value="&lt;b&gt;Reject Invalid Reply&lt;/b&gt;&lt;br&gt;Throw provider error" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=11;fontColor=#991b1b;" vertex="1" parent="ollama_group">
+          <mxGeometry x="485" y="382" width="175" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="llm_ok" value="&lt;b&gt;END: Return Protected Assistant Reply&lt;/b&gt;&lt;br&gt;Sent back to Express Backend for output DLP/XSS check" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=11;fontColor=#14532d;" vertex="1" parent="ollama_group">
+          <mxGeometry x="75" y="492" width="360" height="64" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== FASTAPI MICROSERVICE FLOW ==================== -->
+        <!-- Preloaded Local Checkpoints & Submodules Cylinder -->
+        <mxCell id="submodules_db" value="&lt;b&gt;AI Submodules &amp;amp; Local Model Artifacts&lt;/b&gt;&lt;br&gt;audio/ | dlp/ (regex + arabic_ner) | social_engineering/ (best_mbert)&lt;br&gt;voice_deepfake/ (XLSR + speaker_profiles)&lt;br&gt;risk_engine/ (xgboost_risk_engine.json) | models/" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=14;fillColor=#f8fafc;strokeColor=#475569;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="35" y="48" width="430" height="116" as="geometry" />
+        </mxCell>
+
+        <!-- Security Middleware -->
+        <mxCell id="mw_boundary" value="&lt;b&gt;InternalBoundary Middleware (boundary.py)&lt;/b&gt;&lt;br&gt;Inspect path, X-Service-Token / loopback IP &amp;amp; Content-Length" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#7c3aed;strokeWidth=2;fontSize=12;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="520" y="48" width="440" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="dec_auth" value="&lt;b&gt;Authorized &amp;amp; Within Cap?&lt;/b&gt;&lt;br&gt;/health public | Token/Loopback | Size Limit" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="570" y="136" width="340" height="94" as="geometry" />
+        </mxCell>
+
+        <mxCell id="err_boundary" value="&lt;b&gt;Reject HTTP 403 / 413 / 400&lt;/b&gt;&lt;br&gt;Invalid token / loopback IP, bad JSON,&lt;br&gt;or payload &amp;gt; 25MB / 3MB / 256KB" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=11;fontColor=#991b1b;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="995" y="144" width="350" height="78" as="geometry" />
+        </mxCell>
+
+        <!-- Route Category Dispatcher -->
+        <mxCell id="dec_route" value="&lt;b&gt;Endpoint Category?&lt;/b&gt;&lt;br&gt;gateway_app.py / app.py" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=12;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="590" y="256" width="300" height="86" as="geometry" />
+        </mxCell>
+
+        <!-- Column 1: Gateway Text DLP / NLP / Similarity -->
+        <mxCell id="col1_dlp" value="&lt;b&gt;POST /dlp/scan&lt;/b&gt;&lt;br&gt;DLPEngine.scan_and_redact()&lt;br&gt;scan_patterns() + ArabicNER -&amp;gt; &amp;lt;REDACTED_*&amp;gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="66" y="420" width="294" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col1_nlp" value="&lt;b&gt;POST /nlp/classify&lt;/b&gt;&lt;br&gt;SocialEngineeringDetector.analyze_text()&lt;br&gt;mBERT (120w) + bilingual patterns -&amp;gt; 4 labels" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="66" y="526" width="294" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col1_sim" value="&lt;b&gt;POST /similarity/embed&lt;/b&gt;&lt;br&gt;semantic_similarity.embed(text)&lt;br&gt;AutoModel mean-pool -&amp;gt; 384-d vectors (max 64w)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#2563eb;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="66" y="632" width="294" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- Column 2: Document Extract & PDF Redaction -->
+        <mxCell id="dec_doc_sem" value="&lt;b&gt;Document Slot Free?&lt;/b&gt;&lt;br&gt;BoundedSemaphore(2)" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="405" y="412" width="186" height="86" as="geometry" />
+        </mxCell>
+
+        <mxCell id="err_doc_503" value="&lt;b&gt;HTTP 503&lt;/b&gt;&lt;br&gt;Doc/PDF busy" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=10;fontColor=#991b1b;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="642" y="429" width="108" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col2_doc" value="&lt;b&gt;POST /documents/extract&lt;/b&gt;&lt;br&gt;Subprocess (120s): document_extract.py&lt;br&gt;Text/PDF/DOCX + Tesseract OCR (ara+eng)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ecfeff;strokeColor=#0891b2;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="434" y="532" width="294" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col2_pdf" value="&lt;b&gt;POST /documents/pdf&lt;/b&gt;&lt;br&gt;Subprocess (120s): pdf_protection.py&lt;br&gt;Mode: inspect (boxes) or render (masked PDF)" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ecfeff;strokeColor=#0891b2;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="434" y="628" width="294" height="76" as="geometry" />
+        </mxCell>
+
+        <!-- Column 3: Voice Deepfake, STT & Biometrics -->
+        <mxCell id="dec_voice_profile" value="&lt;b&gt;Voice Profile Active?&lt;/b&gt;&lt;br&gt;EASP_ENABLE_VOICE=true | app.py" style="rhombus;whiteSpace=wrap;html=1;fillColor=#fef3c7;strokeColor=#d97706;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="825" y="412" width="200" height="86" as="geometry" />
+        </mxCell>
+
+        <mxCell id="err_voice_404" value="&lt;b&gt;HTTP 404&lt;/b&gt;&lt;br&gt;Voice disabled" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=10;fontColor=#991b1b;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="1075" y="429" width="102" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col3_pre" value="&lt;b&gt;Audio Preprocess (processor.py)&lt;/b&gt;&lt;br&gt;Under _audio_inference_lock:&lt;br&gt;load_wav_bytes() -&amp;gt; 16kHz Mono + trim_silence()" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="776" y="532" width="298" height="76" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col3_voice" value="&lt;b&gt;Voice &amp;amp; Biometric Endpoints&lt;/b&gt;&lt;br&gt;/audio/analyze | /transcribe | /analyze-deepfake&lt;br&gt;/speaker-profiles | /enroll-speaker | /sync-voices&lt;br&gt;XLSR + Gemini + Whisper + F0/Formants/MFCC Profiler" style="shape=process;whiteSpace=wrap;html=1;backgroundOutline=1;fillColor=#ecfdf5;strokeColor=#059669;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="770" y="626" width="310" height="94" as="geometry" />
+        </mxCell>
+
+        <!-- Column 4: Risk Engine & Health -->
+        <mxCell id="col4_risk_rule" value="&lt;b&gt;POST /risk/evaluate&lt;/b&gt;&lt;br&gt;Deterministic Rule Fusion:&lt;br&gt;0.40*Voice + 0.35*Social + 0.25*DLP -&amp;gt; LOW/MED/HIGH" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="1212" y="420" width="294" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="col4_risk_ml" value="&lt;b&gt;POST /risk/evaluate-ml&lt;/b&gt;&lt;br&gt;XGBoostRiskEngine.predict_and_explain()&lt;br&gt;XGBClassifier + SHAP -&amp;gt; ALLOW/ESCALATE/BLOCK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fef2f2;strokeColor=#dc2626;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="1212" y="526" width="294" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ep_health" value="&lt;b&gt;GET /health&lt;/b&gt;&lt;br&gt;Public readiness probe:&lt;br&gt;DLP, NLP, OCR, Voice, Whisper, Gemini status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;fontSize=11;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="1212" y="632" width="294" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- Final Output Node -->
+        <mxCell id="end_fastapi" value="&lt;b&gt;END: Return JSON Telemetry / Masked Document (HTTP 200)&lt;/b&gt;&lt;br&gt;{ status: &quot;success&quot;, data: ... } via InternalBoundary -&amp;gt; Express Backend" style="ellipse;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontColor=#14532d;" vertex="1" parent="fastapi_group">
+          <mxGeometry x="470" y="780" width="600" height="66" as="geometry" />
+        </mxCell>
+
+        <!-- ==================== EDGES ==================== -->
+        <!-- Top Dispatcher Edges (layer4_container coords) -->
+        <mxCell id="e_start_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#2563eb;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="layer4_container" source="start_node" target="dec_layer">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_to_fastapi" value="Inspection / Audio / Risk (Port 8000)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#ea580c;fontSize=11;fontStyle=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="layer4_container" source="dec_layer" target="mw_boundary">
+          <mxGeometry x="-0.15" y="14" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="173" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_to_ollama" value="Chat Completion (Port 11434)" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;fontSize=11;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="layer4_container" source="dec_layer" target="llm_cfg">
+          <mxGeometry x="-0.1" y="-14" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1855" y="174" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Ollama Internal Edges (ollama_group coords) -->
+        <mxCell id="e_llm_1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="llm_cfg" target="dec_llm_up">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_llm_no" value="Offline" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="dec_llm_up" target="llm_err">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_llm_yes" value="Ready" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="dec_llm_up" target="llm_infer">
+          <mxGeometry x="0.1" y="18" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_llm_w" value="Loads" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;strokeWidth=2;strokeColor=#15803d;fontSize=10;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="ollama_weights" target="llm_infer">
+          <mxGeometry y="-12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_llm_2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="llm_infer" target="dec_llm_valid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_llm_bad" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="dec_llm_valid" target="llm_bad">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_llm_ok" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="ollama_group" source="dec_llm_valid" target="llm_ok">
+          <mxGeometry y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- FastAPI Middleware & Dispatcher Edges (fastapi_group coords) -->
+        <mxCell id="e_artifacts_load" value="Preloaded via load_detectors()" style="edgeStyle=orthogonalEdgeStyle;rounded=1;dashed=1;html=1;strokeWidth=1.8;strokeColor=#475569;fontSize=10;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="submodules_db" target="dec_route">
+          <mxGeometry x="0.2" y="14" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="250" y="299" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_mw_dec" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#7c3aed;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="mw_boundary" target="dec_auth">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_auth_no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_auth" target="err_boundary">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_yes" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_auth" target="dec_route">
+          <mxGeometry y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Column 1 Parallel Endpoints via Left Spine (x=42) -->
+        <mxCell id="e_rt_c1_dlp" value="/dlp, /nlp, /similarity" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#2563eb;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="col1_dlp">
+          <mxGeometry x="-0.15" y="-12" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="42" y="366" />
+              <mxPoint x="42" y="461" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rt_c1_nlp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#2563eb;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="col1_nlp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="42" y="366" />
+              <mxPoint x="42" y="567" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rt_c1_sim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#2563eb;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="col1_sim">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="42" y="366" />
+              <mxPoint x="42" y="673" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Column 2 Document / PDF Parallel Endpoints -->
+        <mxCell id="e_rt_c2" value="/documents/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#0891b2;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="dec_doc_sem">
+          <mxGeometry x="0.45" y="38" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="498" y="366" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_doc_busy" value="Busy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_doc_sem" target="err_doc_503">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_doc_ok1" value="Slot OK" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#0891b2;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_doc_sem" target="col2_doc">
+          <mxGeometry x="-0.55" y="12" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="498" y="514" />
+              <mxPoint x="412" y="514" />
+              <mxPoint x="412" y="570" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_doc_ok2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#0891b2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_doc_sem" target="col2_pdf">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="498" y="514" />
+              <mxPoint x="412" y="514" />
+              <mxPoint x="412" y="666" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Column 3 Voice Flow -->
+        <mxCell id="e_rt_c3" value="/audio/*" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="dec_voice_profile">
+          <mxGeometry x="0.45" y="-26" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="925" y="366" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_v_no" value="No" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;fontSize=10;fontStyle=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_voice_profile" target="err_voice_404">
+          <mxGeometry y="12" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_v_pre" value="Yes" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_voice_profile" target="col3_pre">
+          <mxGeometry y="14" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_v_run" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#059669;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col3_pre" target="col3_voice">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Column 4 Parallel Endpoints via Left Spine (x=1192) -->
+        <mxCell id="e_rt_c4_r1" value="/risk/* &amp; /health" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="col4_risk_rule">
+          <mxGeometry x="-0.4" y="12" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="1192" y="366" />
+              <mxPoint x="1192" y="461" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rt_c4_r2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#dc2626;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="col4_risk_ml">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="1192" y="366" />
+              <mxPoint x="1192" y="567" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rt_c4_hp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#64748b;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="dec_route" target="ep_health">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="740" y="366" />
+              <mxPoint x="1192" y="366" />
+              <mxPoint x="1192" y="673" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Output Collector Bus (y=752) -> END Terminator -->
+        <mxCell id="e_out_c1_dlp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col1_dlp" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="378" y="461" />
+              <mxPoint x="378" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out_c1_nlp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col1_nlp" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="378" y="567" />
+              <mxPoint x="378" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out_c1_sim" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col1_sim" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="378" y="673" />
+              <mxPoint x="378" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_out_c2_doc" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col2_doc" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="746" y="570" />
+              <mxPoint x="746" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out_c2_pdf" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col2_pdf" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="746" y="666" />
+              <mxPoint x="746" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_out_c3" value="Serialized Output" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=2;strokeColor=#16a34a;fontSize=10;fontStyle=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col3_voice" target="end_fastapi">
+          <mxGeometry x="-0.4" y="12" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="925" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_out_c4_r1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col4_risk_rule" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1524" y="461" />
+              <mxPoint x="1524" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out_c4_r2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="col4_risk_ml" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1524" y="567" />
+              <mxPoint x="1524" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_out_c4_hp" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeWidth=1.8;strokeColor=#16a34a;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="fastapi_group" source="ep_health" target="end_fastapi">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1524" y="673" />
+              <mxPoint x="1524" y="752" />
+              <mxPoint x="770" y="752" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

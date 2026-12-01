@@ -1,0 +1,107 @@
+[
+  {
+    "id": "arabizi-name",
+    "text": "esmi: Ahmed Hassan",
+    "entities": [
+      [
+        "ARABIZI_PERSON_NAME",
+        "Ahmed Hassan"
+      ]
+    ]
+  },
+  {
+    "id": "arabizi-address",
+    "text": "3enwani: 12 share3 Tahrir",
+    "entities": [
+      [
+        "ARABIZI_ADDRESS",
+        "12 share3 Tahrir"
+      ]
+    ]
+  },
+  {
+    "id": "arabizi-secret",
+    "text": "kelmet el ser: DemoOnly_Secret2026",
+    "entities": [
+      [
+        "PASSWORD_ASSIGNMENT",
+        "kelmet el ser: DemoOnly_Secret2026"
+      ]
+    ]
+  },
+  {
+    "id": "mixed-mobile",
+    "text": "Call العميل on ٠١٠١٢٣٤٥٦٧٨.",
+    "entities": [
+      [
+        "EGYPT_MOBILE_NUMBER",
+        "٠١٠١٢٣٤٥٦٧٨"
+      ]
+    ]
+  },
+  {
+    "id": "standalone-id",
+    "text": "Reference 29901010112345",
+    "entities": [
+      [
+        "EGYPT_NATIONAL_ID",
+        "29901010112345"
+      ]
+    ]
+  },
+  {
+    "id": "arabic-id",
+    "text": "المستند ٢٩٩٠١٠١٠١١٢٣٤٥",
+    "entities": [
+      [
+        "EGYPT_NATIONAL_ID",
+        "٢٩٩٠١٠١٠١١٢٣٤٥"
+      ]
+    ]
+  },
+  {
+    "id": "benign-arabizi",
+    "text": "momken telakhas el meeting?",
+    "entities": []
+  },
+  {
+    "id": "benign-arabic",
+    "text": "ملخص اجتماع الفريق يوم الخميس",
+    "entities": []
+  },
+  {
+    "id": "benign-en",
+    "text": "Summarize the security policy for new employees.",
+    "entities": []
+  },
+  {
+    "id": "email-mixed",
+    "text": "البريد: synthetic@example.test",
+    "entities": [
+      [
+        "EMAIL_ADDRESS",
+        "synthetic@example.test"
+      ]
+    ]
+  },
+  {
+    "id": "arabizi-name-variant",
+    "text": "esm el 3ameel: Mona Ali",
+    "entities": [
+      [
+        "ARABIZI_PERSON_NAME",
+        "Mona Ali"
+      ]
+    ]
+  },
+  {
+    "id": "address-variant",
+    "text": "address: 42 street Nile",
+    "entities": [
+      [
+        "ARABIZI_ADDRESS",
+        "42 street Nile"
+      ]
+    ]
+  }
+]

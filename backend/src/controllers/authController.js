@@ -2,23 +2,26 @@
 // Handles user registration, login, JWT issuance, and session verification.
 
 const jwt = require('jsonwebtoken');
+const { randomUUID } = require('crypto');
 const User = require('../models/User');
 const env = require('../config/env');
 
-function generateTokens(user) {
+function generateTokens(user, mfaAt) {
   const payload = {
     userId: user._id.toString(),
     username: user.username,
     email: user.email,
-    role: user.role
+    role: user.role,
+    authVersion: user.authVersion ?? 0,
+    ...(mfaAt ? { mfaAt } : {})
   };
 
   const accessToken = jwt.sign(payload, env.JWT_SECRET, {
-    expiresIn: env.JWT_EXPIRES_IN
+    expiresIn: env.JWT_EXPIRES_IN, jwtid: randomUUID(), algorithm: 'HS256'
   });
 
-  const refreshToken = jwt.sign(payload, env.JWT_REFRESH_SECRET, {
-    expiresIn: env.JWT_REFRESH_EXPIRES_IN
+  const refreshToken = jwt.sign({ ...payload, purpose: 'refresh' }, env.JWT_REFRESH_SECRET, {
+    expiresIn: env.JWT_REFRESH_EXPIRES_IN, jwtid: randomUUID(), algorithm: 'HS256'
   });
 
   return { accessToken, refreshToken };
@@ -26,6 +29,7 @@ function generateTokens(user) {
 
 // POST /api/v1/auth/register
 async function register(req, res) {
+  if (process.env.PUBLIC_REGISTRATION === 'false' || env.NODE_ENV === 'production') return res.status(403).json({ status: 'error', error: 'Use an administrator invitation to create an account' });
   try {
     const { username, email, password, role } = req.body;
 
@@ -36,10 +40,10 @@ async function register(req, res) {
       });
     }
 
-    if (password.length < 8) {
+    if (password.length < 8 || Buffer.byteLength(password) > 72) {
       return res.status(400).json({
         status: 'error',
-        error: 'Validation failed: password must be at least 8 characters long'
+        error: 'Use a password with at least 8 characters and at most 72 UTF-8 bytes'
       });
     }
 
@@ -81,7 +85,7 @@ async function register(req, res) {
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Failed to register user: ' + err.message
+      error: 'Registration unavailable. Please try again later.'
     });
   }
 }
@@ -99,7 +103,7 @@ async function login(req, res) {
     }
 
     // Find user with passwordHash explicitly selected
-    const user = await User.findOne({ email: email.toLowerCase() }).select('+passwordHash +refreshToken');
+    const user = await User.findOne({ email: email.toLowerCase() }).select('+passwordHash +refreshToken +mfaSecret +mfaLastCounter +mfaRecoveryHashes');
 
     if (!user || !user.isActive) {
       // Use uniform message to avoid user-enumeration
@@ -117,7 +121,13 @@ async function login(req, res) {
       });
     }
 
-    const { accessToken, refreshToken } = generateTokens(user);
+    let mfaAt;
+    if (user.mfaEnabled) {
+      const verified = await require('../services/mfaService').consume(user, req.body.otp);
+      if (!verified) return res.status(401).json({ error: 'Enter a valid, unused authenticator or recovery code' });
+      mfaAt = Date.now();
+    }
+    const { accessToken, refreshToken } = generateTokens(user, mfaAt);
     user.refreshToken = refreshToken;
     user.lastLoginAt = new Date();
     await user.save();
@@ -132,7 +142,7 @@ async function login(req, res) {
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Authentication failed: ' + err.message
+      error: 'Sign-in unavailable. Please try again later.'
     });
   }
 }
@@ -155,7 +165,7 @@ async function getMe(req, res) {
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Failed to retrieve profile: ' + err.message
+      error: 'Profile unavailable. Please try again later.'
     });
   }
 }
@@ -174,7 +184,8 @@ async function refreshToken(req, res) {
 
     let decoded;
     try {
-      decoded = jwt.verify(token, env.JWT_REFRESH_SECRET);
+      decoded = jwt.verify(token, env.JWT_REFRESH_SECRET, { algorithms: ['HS256'] });
+      if (decoded.purpose !== 'refresh' || !/^[a-f\d]{24}$/i.test(decoded.userId)) throw new Error('Invalid refresh identity');
     } catch {
       return res.status(401).json({
         status: 'error',
@@ -183,16 +194,18 @@ async function refreshToken(req, res) {
     }
 
     const user = await User.findById(decoded.userId).select('+refreshToken');
-    if (!user || !user.isActive || user.refreshToken !== token) {
+    if (!user || !user.isActive || user.refreshToken !== token ||
+        (decoded.authVersion ?? 0) !== (user.authVersion ?? 0) || (user.mfaEnabled && !decoded.mfaAt)) {
       return res.status(401).json({
         status: 'error',
         error: 'Revoked or invalid session'
       });
     }
 
-    const newTokens = generateTokens(user);
-    user.refreshToken = newTokens.refreshToken;
-    await user.save();
+    const newTokens = generateTokens(user, decoded.mfaAt);
+    const rotated = await User.updateOne({ _id: user._id, isActive: true, refreshToken: token, authVersion: user.authVersion ?? 0 },
+      { $set: { refreshToken: newTokens.refreshToken } });
+    if (rotated.modifiedCount !== 1) return res.status(401).json({ status: 'error', error: 'Revoked or already used session' });
 
     res.status(200).json({
       status: 'success',
@@ -202,9 +215,16 @@ async function refreshToken(req, res) {
   } catch (err) {
     res.status(500).json({
       status: 'error',
-      error: 'Failed to refresh token: ' + err.message
+      error: 'Session refresh unavailable. Please sign in again.'
     });
   }
 }
 
-module.exports = { register, login, getMe, refreshToken };
+async function logout(req, res) {
+  try {
+    await User.updateOne({ _id: req.user.id }, { $inc: { authVersion: 1 }, $unset: { refreshToken: 1 } });
+    res.json({ status: 'success' });
+  } catch { res.status(503).json({ status: 'error', error: 'Could not end the server session. Please try again.' }); }
+}
+
+module.exports = { register, login, getMe, refreshToken, generateTokens, logout };

@@ -9,6 +9,17 @@ const IncidentSchema = new mongoose.Schema({
     unique: true,
     sparse: true
   },
+  gatewayRequestId: { type: String, unique: true, sparse: true },
+  gatewayStage: String,
+  deviceId: { type: mongoose.Schema.Types.ObjectId, ref: 'EndpointDevice', index: true },
+  fileRef: String,
+  dueAt: Date,
+  escalatedAt: Date,
+  notificationConsidered: Boolean,
+  entityTypes: [String],
+  entityCount: { type: Number, default: 0 },
+  assignedAnalystId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null },
+  assignedAnalyst: { type: String, default: null },
   title: {
     type: String,
     required: true
@@ -80,6 +91,6 @@ const IncidentSchema = new mongoose.Schema({
   resolvedAt: {
     type: Date
   }
-});
+}, { optimisticConcurrency: true });
 
 module.exports = mongoose.model('Incident', IncidentSchema);

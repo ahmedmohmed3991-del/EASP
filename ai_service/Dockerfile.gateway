@@ -1,0 +1,15 @@
+FROM python:3.11-slim
+WORKDIR /app
+ENV PYTHONDONTWRITEBYTECODE=1 HOME=/tmp HF_HOME=/tmp/hf
+RUN apt-get update && apt-get install -y --no-install-recommends tesseract-ocr tesseract-ocr-ara tesseract-ocr-eng && rm -rf /var/lib/apt/lists/*
+COPY requirements-gateway.txt requirements-gateway.lock ./
+RUN pip install --no-cache-dir -r requirements-gateway.lock
+ARG ENABLE_SIMILARITY=false
+COPY requirements-similarity.txt ./
+RUN if [ "$ENABLE_SIMILARITY" = "true" ]; then pip install --no-cache-dir -r requirements-similarity.txt; fi
+COPY gateway_app.py boundary.py document_extract.py document_ocr.py pdf_protection.py semantic_similarity.py ./
+COPY dlp ./dlp
+COPY social_engineering ./social_engineering
+USER 10001:10001
+EXPOSE 8000
+CMD ["uvicorn", "gateway_app:app", "--host", "0.0.0.0", "--port", "8000"]

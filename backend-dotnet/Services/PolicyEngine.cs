@@ -50,7 +50,8 @@ namespace EASP.API.Services
             string riskLevel,
             object? dlpFindings,
             Dictionary<string, double> contributingFactors,
-            string source)
+            string source,
+            string? analysisId = null)
         {
             // Load active policies ordered by priority (lower = higher)
             var policies = await _db.Policies
@@ -72,6 +73,7 @@ namespace EASP.API.Services
             // Build details
             var details = new
             {
+                analysisId,
                 policyName,
                 action,
                 riskScore,
@@ -97,6 +99,7 @@ namespace EASP.API.Services
 
             // Create incident for escalate/block or medium+ risk
             int? incidentId = null;
+            string? stableIncidentId = null;
             if (action is "ESCALATE" or "BLOCK" || riskLevel is "MEDIUM" or "HIGH")
             {
                 var severity = riskLevel switch
@@ -109,6 +112,8 @@ namespace EASP.API.Services
 
                 var incident = new Incident
                 {
+                    AnalysisId = analysisId,
+                    EvidenceJson = detailsJson,
                     Title = $"[{source}] {action} — Risk: {riskLevel} ({riskScore:F2})",
                     Severity = severity,
                     Status = "OPEN",
@@ -126,6 +131,7 @@ namespace EASP.API.Services
                 _db.Incidents.Add(incident);
                 await _db.SaveChangesAsync();
                 incidentId = incident.Id;
+                stableIncidentId = incident.IncidentId;
             }
 
             return new PolicyDecision
@@ -134,7 +140,8 @@ namespace EASP.API.Services
                 PolicyName = policyName,
                 RequireDlpRedaction = requireDlpRedaction,
                 AuditLogId = auditLog.Id,
-                IncidentId = incidentId
+                IncidentId = incidentId,
+                StableIncidentId = stableIncidentId
             };
         }
     }
@@ -146,5 +153,6 @@ namespace EASP.API.Services
         public bool RequireDlpRedaction { get; set; }
         public int AuditLogId { get; set; }
         public int? IncidentId { get; set; }
+        public string? StableIncidentId { get; set; }
     }
 }
