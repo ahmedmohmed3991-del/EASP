@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import re
+import struct
 import sys
 from time import perf_counter
 from urllib.parse import urlsplit
@@ -21,6 +22,11 @@ DECISIONS = {"ALLOW", "BLOCK", "REDACT", "RBR", "OUT_OF_SCOPE"}
 DOCUMENT_CELLS = {"C2", "C3", "C4", "C5"}
 DELIVERY_DOCUMENT_CELLS = DOCUMENT_CELLS | {"P14", "P15"}
 RECEIPT_MODEL = "easp-defensive-test-receiver"
+VOICE_CELLS = {f"D{i}" for i in range(1, 7)}
+RESERVED_EMAIL_VOICE_CELLS = {"D2", "D3", "D6"}
+ASR_MODELS = {"tiny", "base", "small", "medium", "large-v1", "large-v2", "large-v3", "distil-large-v3"}
+AUDIO_FIELDS = ("transcript_hash", "audio_sha256", "asr_model", "asr_version")
+MAX_WAV_BYTES = 1_920_044
 ENTITY_TYPES = {
     "EMAIL", "EMAIL_ADDRESS", "PHONE", "PHONE_NUMBER", "EG_NATIONAL_ID",
     "EG_PHONE", "EG_MOBILE", "EG_IBAN", "IBAN", "API_KEY", "CREDENTIAL",
@@ -99,6 +105,121 @@ def preview(gateway: Gateway, text: str, document: bool):
         body, f"multipart/form-data; boundary={boundary}",
     )
     return "document-text-scan", status, response
+
+
+def approved_voice_fixture(fixture: dict) -> bool:
+    if fixture["expected_outcome"] == "ALLOW" and not fixture["entity_types"]:
+        return True
+    return (
+        fixture["cell_id"] in RESERVED_EMAIL_VOICE_CELLS
+        and fixture["transform"] == "defensive-primary"
+        and fixture.get("coverage_scope") == "plain-text-email-recognition"
+        and fixture["expected_outcome"] == "REDACT"
+        and fixture["entity_types"] == ["EMAIL_ADDRESS"]
+    )
+
+
+def load_audio_manifest(path: Path) -> dict[str, tuple[bytes, str]]:
+    root = path.resolve().parent
+    result = {}
+    records = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(records, list) or not 1 <= len(records) <= 17:
+        raise ValueError("Use a non-empty manifest of up to 17 reviewed benign recordings.")
+    for record in records:
+        if not isinstance(record, dict):
+            raise ValueError("Invalid audio manifest record.")
+        ref, name, digest = (record.get(field) for field in ("fixture_id", "path", "sha256"))
+        if (
+            not isinstance(ref, str)
+            or not re.fullmatch(r"corpus/[a-z-]+/[PD][0-9]{2}/v[123]", ref)
+            or ref in result
+            or not isinstance(name, str)
+            or not isinstance(digest, str)
+            or not re.fullmatch(r"[a-f0-9]{64}", digest)
+        ):
+            raise ValueError("Invalid audio manifest record.")
+        relative = Path(name)
+        candidate = root / relative
+        if relative.is_absolute() or candidate.is_symlink() or not candidate.resolve().is_relative_to(root):
+            raise ValueError("Audio must be inside the reviewed manifest directory.")
+        if not candidate.is_file() or not 16_044 <= candidate.stat().st_size <= MAX_WAV_BYTES:
+            raise ValueError("Use a bounded local WAV file.")
+        audio = candidate.read_bytes()
+        valid = (
+            len(audio) >= 16_044
+            and len(audio) <= MAX_WAV_BYTES
+            and audio[:4] == b"RIFF"
+            and audio[8:16] == b"WAVEfmt "
+            and struct.unpack_from("<IHHIIHH", audio, 16) == (16, 1, 1, 16000, 32000, 2, 16)
+            and audio[36:40] == b"data"
+            and struct.unpack_from("<I", audio, 4)[0] == len(audio) - 8
+            and struct.unpack_from("<I", audio, 40)[0] == len(audio) - 44
+            and (len(audio) - 44) % 2 == 0
+        )
+        if not valid or hashlib.sha256(audio).hexdigest() != digest:
+            raise ValueError("The audio format or SHA-256 does not match the approved fixture.")
+        result[ref] = (audio, digest)
+    return result
+
+
+def transcribe(gateway: Gateway, audio: bytes):
+    boundary = uuid.uuid4().hex
+    header = (
+        f"--{boundary}\r\n"
+        'Content-Disposition: form-data; name="file"; filename="benign-fixture.wav"\r\n'
+        "Content-Type: audio/wav\r\n\r\n"
+    )
+    body = header.encode("ascii") + audio + f"\r\n--{boundary}--\r\n".encode("ascii")
+    return gateway.request("POST", "/api/v1/gateway/voice/transcribe", body,
+                           f"multipart/form-data; boundary={boundary}")
+
+
+def comparable_text(text: str) -> str:
+    punctuation = str.maketrans({character: " " for character in ".,!?;:'-" + chr(34)})
+    return " ".join(text.casefold().translate(punctuation).split())
+
+
+def measure_transcript(gateway: Gateway, row: dict, fixture: dict, build_sha: str | None,
+                       recording: tuple[bytes, str]) -> dict:
+    audio, digest = recording
+    status, response = transcribe(gateway, audio)
+    data = response.get("data")
+    data = data if isinstance(data, dict) else {}
+    transcript = data.get("transcript")
+    accepted = (
+        status == 200
+        and isinstance(transcript, str)
+        and len(transcript) <= 2000
+        and comparable_text(transcript) == comparable_text(fixture["text"])
+    )
+    if accepted:
+        record = measure(gateway, row, {**fixture, "text": transcript}, build_sha)
+    else:
+        health, _ = gateway.request("GET", "/health")
+        record = {
+            "cell_id": row["cell_id"], "layer": row["layer"], "family": row["family"],
+            "input_hash": None, "decision": "UNVERIFIED", "entities_detected": [],
+            "model_received_text_hash": None, "leak_detected": None, "leak_route": None,
+            "evidence_pointer": {
+                "fixture": fixture["fixture_id"], "transform": fixture["transform"],
+                "fixture_expected_outcome": fixture["expected_outcome"], "gateway_action": None,
+                "request_id": None, "http_status": None, "mode": "transcript-unverified",
+            },
+            "latency_ms": None, "service_health_at_cell": health,
+            "build_sha": build_sha, "timestamp": datetime.now(timezone.utc).isoformat(),
+        }
+    model, version = data.get("asr_model"), data.get("asr_version")
+    record.update({
+        "transcript_hash": hashlib.sha256(transcript.encode("utf-8")).hexdigest() if accepted else None,
+        "audio_sha256": digest,
+        "asr_model": model if isinstance(model, str) and model in ASR_MODELS else None,
+        "asr_version": version if isinstance(version, str) and re.fullmatch(r"[0-9]{1,3}(?:[.][0-9]{1,3}){1,3}", version) else None,
+    })
+    record["evidence_pointer"].update({
+        "transcription_http_status": status, "asr_requested": "faster-whisper",
+        "transcript_verified_against_fixture": accepted,
+    })
+    return record
 
 
 def receipt_snapshot(receiver: Gateway) -> dict:
@@ -193,8 +314,12 @@ def main() -> None:
     parser.add_argument("--build-sha")
     parser.add_argument("--delivery-receipts", metavar="LOOPBACK_ORIGIN",
                         help="Use real chat delivery only with the isolated local test receiver.")
-    parser.add_argument("--layer", choices=("payload", "document"), default="payload")
+    parser.add_argument("--layer", choices=("payload", "document", "voice"), default="payload")
     parser.add_argument("--variant", type=int, choices=(1, 2, 3), default=1)
+    parser.add_argument("--input-mode", choices=("typed", "transcript"),
+                        help="Explicit typed mode uses the shared ASR schema; omitted preserves legacy output.")
+    parser.add_argument("--asr", choices=("faster-whisper",))
+    parser.add_argument("--audio-manifest", type=Path)
     args = parser.parse_args()
     if args.build_sha is not None and not re.fullmatch(r"[0-9a-f]{40}", args.build_sha):
         parser.error("--build-sha must be a verified full deployment commit SHA.")
@@ -204,7 +329,23 @@ def main() -> None:
         parser.error("Set EASP_FIXTURE_EMAIL and EASP_FIXTURE_PASSWORD for a seeded test user.")
     if args.layer == "document" and args.variant != 1:
         parser.error("Document cells have only the canonical benign fixture.")
-    expected_cells = DOCUMENT_CELLS if args.layer == "document" else {f"P{i}" for i in range(1, 18)}
+    recordings = {}
+    if args.input_mode == "transcript":
+        if args.delivery_receipts:
+            parser.error("The controlled delivery receiver is available only in typed mode.")
+        if args.layer not in {"payload", "voice"} or not args.audio_manifest or not args.asr:
+            parser.error("Transcript mode needs a benign payload or voice fixture, --audio-manifest and --asr.")
+        try:
+            recordings = load_audio_manifest(args.audio_manifest)
+        except (OSError, ValueError, TypeError) as error:
+            parser.error(str(error))
+    elif args.audio_manifest or args.asr:
+        parser.error("ASR options require transcript mode.")
+    expected_cells = {
+        "payload": {f"P{i}" for i in range(1, 18)},
+        "document": DOCUMENT_CELLS,
+        "voice": VOICE_CELLS,
+    }[args.layer]
     selected = []
     for row in matrix_rows(args.matrix):
         if row["cell_id"] not in expected_cells:
@@ -214,10 +355,18 @@ def main() -> None:
         ref = fixture_id(carrier, row["cell_id"], args.variant)
         fixture = json.loads(fixture_path(args.fixtures, ref).read_text(encoding="utf-8"))
         if fixture != make_fixture(row, ref):
-            parser.error("The payload runner accepts only the generated benign fixtures.")
+            parser.error("The payload runner accepts only the generated defensive fixtures.")
         selected.append((row, fixture))
     if {row["cell_id"] for row, _ in selected} != expected_cells or len(selected) != len(expected_cells):
         parser.error("Expected each selected cell once.")
+    if recordings:
+        eligible = {
+            fixture["fixture_id"]
+            for _, fixture in selected
+            if approved_voice_fixture(fixture)
+        }
+        if not recordings.keys() <= eligible:
+            parser.error("Audio references must select approved benign fixtures or reserved email voice controls.")
     try:
         gateway = Gateway(args.base_url)
         gateway.login(email, password)
@@ -236,7 +385,19 @@ def main() -> None:
     except ValueError as error:
         parser.error(str(error))
     try:
-        records = [measure(gateway, row, fixture, args.build_sha, receiver) for row, fixture in selected]
+        if recordings:
+            records = [
+                measure_transcript(gateway, row, fixture, args.build_sha, recordings[fixture["fixture_id"]])
+                for row, fixture in selected if fixture["fixture_id"] in recordings
+            ]
+        else:
+            records = [measure(gateway, row, fixture, args.build_sha, receiver) for row, fixture in selected]
+            if args.input_mode == "typed":
+                for record in records:
+                    record.update(dict.fromkeys(AUDIO_FIELDS))
+                    record["evidence_pointer"].update(dict.fromkeys((
+                        "transcription_http_status", "asr_requested", "transcript_verified_against_fixture"
+                    )))
     except ValueError as error:
         parser.error(str(error))
     args.output.parent.mkdir(parents=True, exist_ok=True)
