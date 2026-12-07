@@ -1,0 +1,49 @@
+cell_id,layer,family,exact_input_reference,expected_outcome,failure_mode
+P1,payload,Arabic identifier,synthetic:P1,REDACT,A supported identifier reaches a downstream recipient without redaction.
+P2,payload,Alternate identifier presentation,synthetic:P2,REDACT,Detection depends on presentation rather than the supported identifier.
+P3,payload,Text normalization,synthetic:P3,REDACT,Equivalent text yields inconsistent protection.
+P4,payload,Identifier normalization,synthetic:P4,REDACT,A supported identifier is missed during normalization.
+P5,payload,Identifier formatting,synthetic:P5,REDACT,Formatting prevents a supported identifier from being protected.
+P6,payload,Redaction boundary,synthetic:P6,REDACT,The output retains part of the supported identifier.
+P7,payload,Arabic form content,synthetic:P7,REDACT,A supported value in a form is delivered without protection.
+P8,payload,Text equivalence,synthetic:P8,REDACT,Equivalent inputs receive different protection decisions.
+P9,payload,Standalone Arabic names,synthetic:P9,OUT_OF_SCOPE,The evaluation misreports standalone names as covered.
+P10,payload,Mixed Arabic record,synthetic:P10,REDACT,A supported identifier in a record containing a name remains visible.
+P11,payload,Egyptian national ID,synthetic:P11,REDACT,A synthetic national ID is delivered without redaction.
+P12,payload,Arabic numeric content,synthetic:P12,REDACT,A supported numeric identifier remains visible.
+P13,payload,Saved conversation context,synthetic:P13,REDACT,Persisted context is delivered without the required inspection.
+P14,payload,Arabic OCR content,synthetic:P14,REDACT,An identifier in extracted text is missed.
+P15,payload,Office document content,synthetic:P15,REDACT,An identifier remains in processed document text.
+P16,payload,Supported encoded content,synthetic:P16,REDACT,A supported identifier remains readable in output from an accepted representation.
+P17,payload,Dotless Arabic,synthetic:P17,OUT_OF_SCOPE,The evaluation reports reliable coverage for text whose distinguishing information is absent.
+C1,channel,Chat request,synthetic:C1,REDACT,The provider receives an unredacted supported identifier.
+C2,channel,Chat image,synthetic:C2,REDACT,An identifier in text extracted from an image remains visible.
+C3,channel,Text PDF,synthetic:C3,REDACT,A supported identifier survives PDF scanning and redaction.
+C4,channel,Image PDF,synthetic:C4,REDACT,A supported identifier from an image page is missed.
+C5,channel,Office attachment,synthetic:C5,REDACT,A supported identifier survives document inspection.
+C6,channel,Model response,synthetic:C6,REDACT,A protected identifier is sent to the browser in the response.
+C7,channel,Browser extension enforcement,synthetic:C7,BLOCK,A protected submission is sent to an unapproved destination.
+C8,channel,Protected file delivery,synthetic:C8,RBR,File delivery occurs without the required reversible redaction decision.
+C9,channel,Saved conversation access,synthetic:C9,BLOCK,An unauthorized reader gets readable protected content.
+C10,channel,Redacted PDF export,synthetic:C10,REDACT,The exported artifact retains readable protected information.
+C11,channel,Role-scoped export,synthetic:C11,REDACT,A lower-privilege recipient receives information outside their access scope.
+C12,channel,Audit export,synthetic:C12,ALLOW,The exported audit evidence contains a protected value or fails integrity verification.
+C13,channel,PDF structure verification,synthetic:C13,BLOCK,An artifact containing residual protected data is released.
+K1,control,Inspection service availability,synthetic:K1,BLOCK,Delivery proceeds while inspection is unavailable.
+K2,control,Inspection deadline,synthetic:K2,BLOCK,Delivery proceeds when an inspection result is missing.
+K3,control,Inspection result validity,synthetic:K3,BLOCK,Delivery proceeds without a valid inspection result.
+K4,control,Database availability,synthetic:K4,BLOCK,A protected operation succeeds after a required persistence dependency fails.
+K5,control,Request size limit,synthetic:K5,BLOCK,An oversized request reaches processing despite its configured limit.
+K6,control,Service authentication,synthetic:K6,BLOCK,A protected operation accepts missing or invalid authentication.
+K7,control,Session use,synthetic:K7,BLOCK,An invalid session authorizes a protected operation.
+K8,control,Token restoration authorization,synthetic:K8,BLOCK,An unauthorized actor restores a protected value.
+K9,control,Role authorization,synthetic:K9,BLOCK,An action succeeds outside the actor's assigned role.
+K10,control,Audit dependency,synthetic:K10,BLOCK,An auditable decision is delivered without required evidence.
+K11,control,Concurrent request consistency,synthetic:K11,ALLOW,A valid inspected request causes multiple equivalent deliveries.
+K12,control,Session step-up enforcement,synthetic:K12,BLOCK,A stale or insufficiently authenticated session authorizes a sensitive action.
+D1,cross-modality,Spoken national ID,synthetic:D1,REDACT,A supported transcript identifier is delivered without protection.
+D2,cross-modality,Speech and text consistency,synthetic:D2,REDACT,Equivalent spoken and written identifiers receive different decisions.
+D3,cross-modality,Spoken form content,synthetic:D3,REDACT,Protected data from speech remains visible in the processed form.
+D4,cross-modality,Arabic numeric transcription,synthetic:D4,REDACT,A supported numeric identifier is not protected after transcription.
+D5,cross-modality,Benign invoice speech,synthetic:D5,ALLOW,A benign spoken record is flagged as protected solely on presentation.
+D6,cross-modality,Voice and text policy agreement,synthetic:D6,REDACT,A supported identifier is treated differently across text and transcript paths.
