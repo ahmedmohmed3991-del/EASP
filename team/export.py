@@ -8,9 +8,10 @@ ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'team-export'
 FOLDERS = ['frontend', 'backend', 'ai_service', 'browser-extension', 'endpoint-agent', 'team', 'deploy']
 SKIP = {'node_modules', 'venv', '.venv', '__pycache__', '.pytest_cache', '.ruff_cache', 'dist', 'build', '.git'}
-SUFFIXES = {'.js','.jsx','.cjs','.mjs','.json','.css','.html','.svg','.py','.txt','.md','.yml','.yaml','.toml','.lock','.ps1','.cmd','.bat','.png','.jpg','.ico','.pdf','.conf'}
+SUFFIXES = {'.js','.jsx','.cjs','.mjs','.json','.css','.html','.svg','.py','.txt','.md','.yml','.yaml','.toml','.lock','.ps1','.cmd','.bat','.png','.jpg','.ico','.pdf','.xlsx','.conf'}
 ROOT_FILES = ['.gitignore','Setup Team.cmd','Setup Team Offline.cmd','Start Team.cmd','Team Login.cmd',
               'docs/evaluation/delivery-latest.json', 'docs/current-graduation-claims.md',
+              'Open Nuvora Assistant.cmd', 'start-nuvora-assistant.ps1', 'docs/nuvora-local-assistant.ar.md',
               'docs/expert-round-2026-10-23.ar.md', 'docs/review-improvements-2026-10-23.ar.md']
 
 def selected():

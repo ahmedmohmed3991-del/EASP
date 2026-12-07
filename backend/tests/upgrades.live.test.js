@@ -79,7 +79,12 @@ test('upgrade workflows enforce privacy, fresh inspection, redaction and retry b
       let res = await request('/pdf-protection/preview', body()); assert.equal(res.code, 200, JSON.stringify(res.body)); assert.ok(res.body.data.regions.length > 0);
       const regions = res.body.data.regions;
       const form = body(); form.append('regions', '[]'); res = await request('/pdf-protection/export', form); assert.equal(res.code, 200, JSON.stringify(res.body));
-      res.body = Buffer.from(res.body.data.content, 'base64');
+      const { content, receipt } = res.body.data;
+      res.body = Buffer.from(content, 'base64');
+      const hash = buffer => require('node:crypto').createHash('sha256').update(buffer).digest('hex');
+      assert.equal(receipt.sourceSha256, hash(bytes));
+      assert.equal(receipt.exportSha256, hash(res.body));
+      assert.ok(receipt.requestId && Number.isFinite(Date.parse(receipt.recordedAt)));
       const output = path.join(__dirname, '../../docs/previews/upgrade-redacted.pdf'); fs.writeFileSync(output, res.body);
       const python = process.env.TEST_PYTHON || path.join(__dirname, '../../ai_service/venv/Scripts/python.exe');
       require('node:child_process').execFileSync(python, [path.join(__dirname, '../../ai_service/tests/verify_redacted_pdf.py'), output, JSON.stringify(regions)], { timeout: 30000 });

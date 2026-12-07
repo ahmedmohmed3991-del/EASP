@@ -49,6 +49,8 @@ app.use('/api/v1/metrics', metricsRoutes);
 app.use('/api/v1/gateway', gatewayRoutes);
 app.use('/api/v1/conversations', require('./routes/conversations'));
 app.use('/api/v1/pdf-protection', require('./routes/pdfProtection'));
+app.use('/api/v1/document-sharing', require('./routes/documentSharing'));
+app.use('/api/v1/assistant', require('./routes/assistant'));
 app.use('/api/v1/incident-operations', require('./routes/incidentOperations'));
 app.use('/api/v1/similarity', require('./routes/similarity'));
 app.use('/api/v1/detection-feedback', require('./routes/detectionFeedback'));

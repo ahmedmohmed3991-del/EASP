@@ -22,7 +22,7 @@ router.post('/simulate', async (req, res) => {
   let validated = false;
   try {
     if (typeof text !== 'string' || !text.trim() || text.length > 20000 || !rules.ROLES.slice(1).includes(role) || !rules.SOURCES.slice(1).includes(source) || !rules.DESTINATIONS.slice(1).includes(destination) ||
-        Object.keys(req.body).some(key => !['text', 'role', 'source', 'destination', 'draft', 'replacingId'].includes(key)) ||
+        Object.keys(req.body).some(key => !['text', 'role', 'source', 'destination', 'draft', 'applicationId', 'replacingId'].includes(key)) ||
         (replacingId !== undefined && (typeof replacingId !== 'string' || !/^[a-f\d]{24}$/i.test(replacingId)))) throw new Error('Invalid simulation settings');
     const candidate = draft ? rules.validateRule(draft) : null;
     validated = true;
@@ -39,7 +39,7 @@ router.post('/simulate', async (req, res) => {
     const policies = await Policy.find().sort({ priority: 1 });
     const simulated = policies.filter(p => !(candidate && (p._id?.toString() === replacingId || p.name === candidate.name)));
     if (candidate) simulated.push(candidate);
-    const decision = rules.decide(simulated, { userRole: role, source, destination, riskScore: assessment.fusedRisk, dlpFindings: dlp.entities });
+    const decision = rules.decide(simulated, { applicationId: req.body.applicationId, userRole: role, source, destination, riskScore: assessment.fusedRisk, dlpFindings: dlp.entities });
     res.json({ status: 'success', data: { ...decision, riskScore: assessment.fusedRisk, entityTypes: [...new Set(dlp.entities.map(e => e.entity_type))],
       protectedText: ['BLOCK', 'ESCALATE'].includes(decision.action) ? null : dlp.redacted_text, persisted: false, forwarded: false } });
   } catch (error) {
@@ -54,6 +54,7 @@ async function save(req, res) {
     if (req.params.id && !/^[a-f\d]{24}$/i.test(req.params.id)) return res.status(400).json({ status: 'error', error: 'Invalid policy ID' });
     const previous = req.params.id ? await Policy.findById(req.params.id) : null;
     if (req.params.id && !previous) return res.status(404).json({ status: 'error', error: 'Policy not found' });
+    if (previous?.deskSimulation) return res.status(409).json({error:'Manage this policy from Support policy simulation.'});
     // Record the change intent before changing enforcement. No sample text is logged.
     await AuditLog.logEvent({ eventType: 'POLICY_DECISION', userId: req.user.id, username: req.user.username, userRole: req.user.role,
       actionTaken: 'INFO', details: { action: previous ? 'POLICY_UPDATE_REQUESTED' : 'POLICY_CREATE_REQUESTED', policyName: data.name, settings: data } });

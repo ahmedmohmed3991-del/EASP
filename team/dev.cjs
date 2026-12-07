@@ -7,21 +7,8 @@ const { spawn, spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
 const runtime = path.join(root, '.team-runtime');
 const win = process.platform === 'win32';
-function resolvePython() {
-  if (process.env.TEAM_PYTHON && fs.existsSync(process.env.TEAM_PYTHON)) return process.env.TEAM_PYTHON;
-  const conda = 'C:\\Users\\kimoa\\miniconda3\\python.exe';
-  if (fs.existsSync(conda)) return conda;
-  const venvPy = path.join(runtime, 'venv', win ? 'Scripts/python.exe' : 'bin/python');
-  if (fs.existsSync(venvPy)) {
-    try {
-      const probe = spawnSync(venvPy, ['--version'], { windowsHide: true });
-      if (probe.status === 0) return venvPy;
-    } catch {}
-  }
-  return win ? 'python' : 'python3';
-}
-const py = resolvePython();
-const python = py;
+const python = process.env.TEAM_PYTHON || (win ? 'python' : 'python3');
+const py = path.join(runtime, 'venv', win ? 'Scripts/python.exe' : 'bin/python');
 const npmCli = path.join(path.dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js');
 const action = process.argv[2] || 'start';
 const role = process.argv[3] || 'full';
@@ -48,16 +35,26 @@ function settings() {
   }
   return JSON.parse(fs.readFileSync(file));
 }
+function demoSigningKey() {
+  const file = path.join(runtime, 'university-demo-private.pem');
+  if (!fs.existsSync(file)) {
+    const { privateKey } = crypto.generateKeyPairSync('ed25519');
+    fs.writeFileSync(file, privateKey.export({ type: 'pkcs8', format: 'pem' }), { mode: 0o600, flag: 'wx' });
+  }
+  return file;
+}
 function environment() {
   const local = settings();
   const database = local.TEAM_DATABASE || 'nuvora_team_dev';
   if (!/^nuvora_team_[a-z0-9_]+$/.test(database)) throw Error('Invalid isolated team database name.');
+  const localOllama = process.env.NUVORA_LOCAL_OLLAMA === 'true';
   return { ...process.env, ...local, NODE_ENV: 'development', API_HOST: '127.0.0.1', PORT: '5090',
     MONGO_URI: `mongodb://127.0.0.1:27017/${database}`, EASP_GATEWAY_ONLY: 'true',
-    AI_SERVICE_URL: 'http://127.0.0.1:8090', LLM_BASE_URL: 'http://127.0.0.1:11445/v1',
-    LLM_MODEL: 'nuvora-team-fixture', LLM_API_KEY: '', ARABIC_NER_PATH: '', EASP_ENABLE_VOICE: 'true',
+    AI_SERVICE_URL: 'http://127.0.0.1:8090', LLM_BASE_URL: localOllama ? 'http://127.0.0.1:11434/v1' : 'http://127.0.0.1:11445/v1',
+    LLM_MODEL: localOllama ? (process.env.LLM_MODEL || 'qwen3.5:0.8b') : 'nuvora-team-fixture', LLM_API_KEY: '', ARABIC_NER_PATH: '', EASP_ENABLE_VOICE: 'false',
     ALLOWED_ORIGINS: 'http://localhost:3090,http://127.0.0.1:3090',
-    EASP_BACKEND_PROXY: 'http://127.0.0.1:5090', VITE_TEAM_DEVELOPMENT: 'true' };
+    EASP_BACKEND_PROXY: 'http://127.0.0.1:5090', VITE_TEAM_DEVELOPMENT: localOllama ? 'ollama' : 'true',
+    NUVORA_SIGNING_KEY_FILE: process.env.NUVORA_SIGNING_KEY_FILE || demoSigningKey() };
 }
 function portOpen(port) {
   return new Promise(resolve => {
@@ -102,11 +99,12 @@ async function main() {
     return;
   }
   if (action !== 'start' || !['full', 'frontend', 'backend', 'dlp'].includes(role)) throw Error('Usage: node team/dev.cjs setup|accounts|start [full|frontend|backend|dlp]');
-  const required = role === 'frontend' ? [3090] : role === 'dlp' ? [8090] : role === 'backend' ? [5090,8090,11445] : [3090,5090,8090,11445];
+  const required = role === 'frontend' ? [3090] : role === 'dlp' ? [8090] : role === 'backend' ? [5090,8090] : [3090,5090,8090];
+  if (['full','backend'].includes(role) && process.env.NUVORA_LOCAL_OLLAMA !== 'true') required.push(11445);
   for (const port of required) if (await portOpen(port)) throw Error(`Port ${port} is busy. Stop the previous team launcher first.`);
   if (['full', 'backend'].includes(role) && !await portOpen(27017)) throw Error('Start MongoDB locally on port 27017. The team database is nuvora_team_dev, separate from your existing project.');
   if (role === 'frontend' && !await portOpen(5090)) throw Error('Frontend-only mode needs the team backend on port 5090. Use start full for independent work.');
-  if (role !== 'frontend' && !py) throw Error('Run node team/dev.cjs setup first.');
+  if (role !== 'frontend' && !fs.existsSync(py)) throw Error('Run node team/dev.cjs setup first.');
   const children = [];
   let stopping = false;
   function stop() {
@@ -121,13 +119,20 @@ async function main() {
     child.on('error', error => { console.error(error.message); process.exitCode = 1; stop(); });
     child.on('exit', code => { if (!stopping) { process.exitCode = code || 1; stop(); } });
   }
-  if (role !== 'frontend') start(py, ['-m','uvicorn','app:app','--host','127.0.0.1','--port','8090','--reload'], path.join(root,'ai_service'));
+  if (role !== 'frontend') start(py, ['-m','uvicorn','gateway_app:app','--host','127.0.0.1','--port','8090'], path.join(root,'ai_service'));
   if (['full','backend'].includes(role)) {
-    start(process.execPath, [path.join(__dirname,'dev-provider.cjs')], root);
+    if (env.NUVORA_LOCAL_OLLAMA !== 'true') start(process.execPath, [path.join(__dirname,'dev-provider.cjs')], root);
     start(process.execPath, ['src/server.js'], path.join(root,'backend'));
   }
   if (['full','frontend'].includes(role)) start(process.execPath, ['node_modules/vite/bin/vite.js','--host','127.0.0.1','--port','3090','--strictPort'], path.join(root,'frontend'));
-  console.log('TEAM DEVELOPMENT: http://localhost:3090 | real regex DLP; fixed chat reply; NO voice/NER models.');
+  if (['full','backend'].includes(role) && env.NUVORA_LOCAL_OLLAMA === 'true' && env.NUVORA_ASSISTANT_PRELOAD === 'true') {
+    fetch('http://127.0.0.1:11434/api/generate', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: env.LLM_MODEL, keep_alive: '15m' }), signal: AbortSignal.timeout(90000) })
+      .then(result => { console.log(result.ok ? 'Local assistant model is loaded.' : 'Model preloading did not complete.'); })
+      .catch(() => console.log('Model preloading did not complete.'));
+  }
+  console.log('TEAM DEVELOPMENT: http://localhost:3090 | regex DLP; ' +
+    (env.NUVORA_LOCAL_OLLAMA === 'true' ? 'local Ollama ' + env.LLM_MODEL : 'fixed chat reply') + '; no voice/NER models.');
   console.log('Login passwords: node team/dev.cjs accounts | Stop: Ctrl+C. Backend/Python edits need restart; UI updates live.');
 }
 if (require.main === module) main().catch(error => { console.error(error.message); process.exitCode = 1; });

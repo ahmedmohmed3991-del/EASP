@@ -65,7 +65,7 @@ def similarity_embed(request: TextRequest):
 
 class DocumentRequest(BaseModel):
     content: str = Field(min_length=1, max_length=2796204)
-    format: Literal['txt', 'csv', 'pdf', 'docx', 'png', 'jpg', 'jpeg']
+    format: Literal['txt', 'csv', 'pdf', 'docx', 'pptx', 'png', 'jpg', 'jpeg']
 
 
 class PdfRequest(BaseModel):
@@ -84,6 +84,26 @@ def protected_pdf(request: PdfRequest):
         return {'status': 'success', 'data': json.loads(result.stdout)}
     except Exception:
         raise HTTPException(422, 'Complete PDF inspection unavailable') from None
+    finally:
+        document_slots.release()
+
+
+class WorkbookRequest(BaseModel):
+    mode: Literal['inspect', 'build']
+    content: str = Field(default='', max_length=2796204)
+    rows: list[list[str | int | float | bool | None]] = Field(default_factory=list, max_length=2001)
+
+
+@app.post('/documents/workbook')
+def workbook(request: WorkbookRequest):
+    if not document_slots.acquire(blocking=False):
+        raise HTTPException(503, 'Document inspection busy')
+    try:
+        result = subprocess.run([sys.executable, str(Path(__file__).with_name('university_workbook.py'))],
+            input=request.model_dump_json().encode(), capture_output=True, timeout=45, check=True)
+        return {'status': 'success', 'data': json.loads(result.stdout)}
+    except Exception:
+        raise HTTPException(422, 'Complete workbook processing unavailable') from None
     finally:
         document_slots.release()
 

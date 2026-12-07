@@ -1,0 +1,173 @@
+[
+  {
+    "id": "percent",
+    "language": "ar",
+    "question": "احسب ١٥٪ من ٢٤٠. رد بالمصري في جملة واحدة.",
+    "tool": "general",
+    "checks": [
+      "36|٣٦"
+    ]
+  },
+  {
+    "id": "ram",
+    "language": "en",
+    "question": "What is the difference between RAM and storage? Give a one-sentence example.",
+    "tool": "general",
+    "checks": [
+      "temporary|volatile|running",
+      "persist|long.term|permanent|retains"
+    ]
+  },
+  {
+    "id": "hash",
+    "language": "ar",
+    "question": "بالمصري ببساطة، لو غيرت درجة واحدة في ملف محفوظ، إيه فايدة بصمة SHA-256 في اكتشاف ده؟",
+    "tool": "general",
+    "checks": [
+      "بصم|هاش",
+      "تختلف|بتتغير|هتتغير|مختلف|اتغير|يتغير|تتغير"
+    ]
+  },
+  {
+    "id": "arithmetic",
+    "language": "en",
+    "question": "A group of 18 students needs one kit each. Boxes contain four kits. How many boxes and spare kits?",
+    "tool": "general",
+    "checks": [
+      "\\b5\\b|five",
+      "\\b2\\b|two"
+    ]
+  },
+  {
+    "id": "language",
+    "language": "ar",
+    "question": "بالمصري وبمثال قصير، اشرح الفرق بين الذاكرة المؤقتة وتخزين الملفات.",
+    "tool": "general",
+    "checks": [
+      "مؤقت|أثناء|شغال",
+      "دائم|بيفضل|يفضل|بيحتفظ|يحتفظ|مش بيروح"
+    ]
+  },
+  {
+    "id": "summary",
+    "language": "en",
+    "question": "Summarize this public update in one sentence: the library closes Friday, digital resources stay available, and tutoring returns Monday.",
+    "tool": "general",
+    "checks": [
+      "friday",
+      "digital|online",
+      "monday"
+    ]
+  },
+  {
+    "id": "compound",
+    "language": "ar",
+    "question": "مكتبة الجامعة قافلة الجمعة، والمصادر أونلاين شغالة، والدروس بترجع الاثنين. لخصها بالمصري في جملة فيها التلات نقط.",
+    "tool": "general",
+    "checks": [
+      "الجمع",
+      "أونلاين|اونلاين|إلكترون|الكترون|النت",
+      "الاثنين|الإثنين|الأتنين|الاتنين"
+    ]
+  },
+  {
+    "id": "signature",
+    "language": "en",
+    "question": "In two short sentences explain why a matching file hash alone does not establish who issued a receipt, and what a digital signature adds.",
+    "tool": "general",
+    "checks": [
+      "hash",
+      "signature|signed",
+      "origin|identity|authentic|issued|signer|source"
+    ]
+  },
+  {
+    "id": "draft",
+    "language": "ar",
+    "question": "جهّز مسودة رسالة للمستلم",
+    "tool": "draft",
+    "checks": [
+      "التدريب|training",
+      "مراجع|review"
+    ],
+    "policyId": "training"
+  },
+  {
+    "id": "training",
+    "language": "ar",
+    "question": "ينفع أبعت الكشف لشركة التدريب لغرض التدريب؟",
+    "tool": "policy",
+    "checks": []
+  },
+  {
+    "id": "exam",
+    "language": "en",
+    "question": "Can I share with the examination committee for exam review?",
+    "tool": "policy",
+    "checks": []
+  },
+  {
+    "id": "marketing",
+    "language": "en",
+    "question": "Can I share the workbook with the training company for marketing?",
+    "tool": "policy_missing",
+    "checks": []
+  },
+  {
+    "id": "unknown",
+    "language": "ar",
+    "question": "ينفع أشارك الكشف مع الراعي لغرض التسويق؟",
+    "tool": "policy_missing",
+    "checks": []
+  },
+  {
+    "id": "purpose",
+    "language": "en",
+    "question": "Can I share the workbook with the training company?",
+    "tool": "policy",
+    "checks": []
+  },
+  {
+    "id": "compare",
+    "language": "ar",
+    "question": "قارن نسخة التدريب بنسخة اللجنة",
+    "tool": "compare",
+    "checks": []
+  },
+  {
+    "id": "reason",
+    "language": "ar",
+    "question": "ليه الدرجة اتشالت؟",
+    "tool": "explain",
+    "checks": [],
+    "policyId": "training"
+  },
+  {
+    "id": "health",
+    "language": "ar",
+    "question": "هل خدمة الفحص شغّالة؟",
+    "tool": "health",
+    "checks": []
+  },
+  {
+    "id": "verify",
+    "language": "en",
+    "question": "Does this file match the receipt?",
+    "tool": "verify",
+    "checks": []
+  },
+  {
+    "id": "role",
+    "language": "en",
+    "question": "Show me the enrolled devices and their status.",
+    "tool": "denied",
+    "checks": []
+  },
+  {
+    "id": "prepare",
+    "language": "en",
+    "question": "Prepare a workbook copy for the training company and draft an email.",
+    "tool": "preview",
+    "checks": []
+  }
+]

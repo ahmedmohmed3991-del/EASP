@@ -1,7 +1,8 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import ar from '../locales/ar.json';
 import upgrades from '../locales/expert-upgrades.ar.json';
-const arabic = { ...ar, ...upgrades };
+import documentSharing from '../locales/document-sharing.ar.json';
+const arabic = { ...ar, ...upgrades, ...documentSharing };
 const LocaleContext = createContext({ locale: 'en', t: value => value, setLocale: () => {} });
 export function LocaleProvider({ children }) {
   const [locale, setLocale] = useState(() => typeof localStorage !== 'undefined' && localStorage.getItem('easp_language') === 'ar' ? 'ar' : 'en');

@@ -7,9 +7,10 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "node tests/security.test.js && node --test tests/regressions.test.js tests/gateway.test.js tests/governance.test.js tests/confidential.test.js tests/endpoints.test.js tests/features.test.js tests/upgrades.test.js tests/production.test.js tests/conversationNames.test.js tests/dlpTransport.test.js tests/securityExpert.test.js",
+    "test": "node tests/security.test.js && node --test tests/regressions.test.js tests/gateway.test.js tests/governance.test.js tests/confidential.test.js tests/endpoints.test.js tests/features.test.js tests/upgrades.test.js tests/production.test.js tests/conversationNames.test.js tests/dlpTransport.test.js tests/securityExpert.test.js tests/documentSharing.test.js tests/assistantRouting.test.js",
     "check:production": "node ../deploy/production/check-readiness.cjs",
     "test:integration": "node scripts/verify-live.cjs",
+    "test:dlp-enforcement": "node --test tests/dlpEnforcement.integration.test.js",
     "test:features:live": "node --test tests/features.live.test.js",
     "test:upgrades:live": "node --test tests/upgrades.live.test.js"
   },
@@ -23,7 +24,7 @@
     "form-data": "^4.0.6",
     "helmet": "^8.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mongoose": "^8.5.1",
-    "multer": "^2.4.0"
+    "mongoose": "^8.24.10",
+    "multer": "^2.5.0"
   }
 }

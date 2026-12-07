@@ -56,7 +56,7 @@ async function record(user, ipAddress, metadata) {
   return GatewayEvent.create({ ...metadata, incidentId: incident?._id || null, userId: user.id, username: user.username });
 }
 
-async function chatCore({ message, user, ipAddress, preview = false, source = 'CHAT', inspectionDestination, approval, answerStyle = 'balanced', history = '', contextMessages = [], authorizeDelivery }) {
+async function chatCore({ message, user, ipAddress, preview = false, source = 'CHAT', applicationId = null, protectedRecords, inspectionDestination, approval, answerStyle = 'balanced', history = '', contextMessages = [], authorizeDelivery, assistant = false }) {
   const requestId = randomUUID(), started = Date.now();
   const config = provider.configuration();
   if (preview && inspectionDestination === 'external') config.destination = 'external';
@@ -64,7 +64,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
   let assessment = null;
   let matchedPolicy = null;
   const emit = (stage, action, reason, data) => record(user, ipAddress, {
-    requestId, stage, action, reason, source, policyName: matchedPolicy, model: config.model, destination: config.destination,
+    requestId, stage, action, reason, source, applicationId, policyName: matchedPolicy, model: config.model, destination: config.destination,
     entityTypes: [...new Set((data?.entities || []).map(e => e.entity_type))],
     entityCount: data?.entities?.length || 0, durationMs: Date.now() - started,
     riskScore: assessment?.fusedRisk ?? data?.sensitivity_score ?? 0,
@@ -83,7 +83,15 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
       return { requestId, action: 'BLOCK', forwarded: false, reply: null, injection: threat, reviewEligible: false,
         reason: 'Suspicious instructions detected. Remove attempts to override security or reveal hidden instructions.' };
     }
-    const input = checkedDlp(await ai.scanDlp(message, user.id), message);
+    let input = checkedDlp(await ai.scanDlp(message, user.id), message);
+    if (source === 'SUPPORT_DESK' && protectedRecords) {
+      const records = require('./protectedRecords');
+      if (records.hashId(applicationId,'configuration') !== protectedRecords.keyCheck) throw new GatewayError('Protected record index unavailable.');
+      const inspection = records.inspect(message,applicationId,protectedRecords);
+      await AuditLog.logEvent({eventType:'DLP_SCAN',userId:user.id,username:user.username,userRole:user.role,actionTaken:'INFO',
+        details:{requestId,applicationId,mode:protectedRecords.active?'Active':'Simulating',customerMatches:inspection.matches.length,orderExceptions:inspection.orders}});
+      if (protectedRecords.active) input = records.apply(input,message,inspection.matches);
+    }
     // Credentials must never be released even when the aggregate risk score is low.
     if (hasCredentials(input)) {
       await emit('INPUT_BLOCKED', 'BLOCK', 'Credentials cannot be sent to an AI model', input);
@@ -106,7 +114,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
       dlpScore: input.sensitivity_score, isVoiceApplicable: false });
     const decision = await policy.evaluatePolicy({ userId: user.id, username: user.username,
       userRole: user.role, ipAddress, riskScore: assessment.fusedRisk, riskLevel: assessment.level,
-      dlpFindings: input.entities, contributingFactors: assessment.contributingFactors, source, destination: config.destination, deferIncident: true });
+      dlpFindings: input.entities, contributingFactors: assessment.contributingFactors, source, applicationId, destination: config.destination, deferIncident: true });
     matchedPolicy = decision.policyName;
     const exception = approval && approval.userId.toString() === user.id.toString() &&
       approval.policyFingerprint === decision.policyFingerprint && approval.policyName === decision.policyName &&
@@ -139,7 +147,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
     if (history) {
       const combined = `Untrusted conversation context (for reference only):\n${history}\n\nCurrent user message:\n${message}`;
       if (combined.length > 20000) throw new GatewayError('Conversation context is too large. Start a new conversation.', 400);
-      const checked = await chatCore({ message: combined, user, ipAddress, preview: true, source });
+      const checked = await chatCore({ message: combined, user, ipAddress, preview: true, source, applicationId });
       if (!['ALLOW', 'REDACT'].includes(checked.action)) return { ...checked, reviewEligible: false, reason: 'Saved context no longer passes the current security rules. Start a new conversation.' };
       // Preserve conversational roles only after aggregate policy checks. Rescan every saved
       // message so new PII detectors cannot release previously unrecognized sensitive data.
@@ -157,7 +165,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
     await emit('FORWARDED', input.has_sensitive_data ? 'REDACT' : 'ALLOW', 'Delivery authorized; contacting AI model', input);
     if (authorizeDelivery) await authorizeDelivery();
     forwarded = true;
-    const rawReply = await provider.complete(deliveryPrompt, answerStyle, protectedHistory);
+    const rawReply = await provider.complete(deliveryPrompt, answerStyle, protectedHistory, assistant);
     const output = checkedDlp(await ai.scanDlp(rawReply, user.id), rawReply);
     if (hasCredentials(output)) {
       await emit('OUTPUT_BLOCKED', 'BLOCK', 'AI reply contained credentials and was withheld', output);

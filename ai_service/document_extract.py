@@ -1,6 +1,7 @@
 """Bounded, text-only extraction. No original attachment is released or retained."""
 import io
 import json
+import subprocess
 import sys
 import zipfile
 from defusedxml import ElementTree as ET
@@ -86,9 +87,28 @@ if __name__ == '__main__':
             resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
         content = sys.stdin.buffer.read(MAX_BYTES + 1)
         if not content or len(content) > MAX_BYTES: raise ValueError('File size invalid')
-        if sys.argv[1] in ('png', 'jpg', 'jpeg'):
+        kind = sys.argv[1]
+        if kind in ('png', 'jpg', 'jpeg'):
             from document_ocr import extract_ocr
-            result = extract_ocr(content, sys.argv[1])
+            from office_inspection import inspect_image
+            findings, payloads = inspect_image(content)
+            try:
+                result = extract_ocr(content, kind)
+            except (ValueError, OSError, subprocess.SubprocessError):
+                if not findings:
+                    raise
+                result = {'text': '', 'method': 'metadata', 'boxes': [], 'pages': [], 'partial': True}
+            result['findings'] = findings
+            lines = [result['text'], *(label + ':\n' + value for label, value in payloads)]
+            if any(item['type'] == 'gps_metadata' for item in findings):
+                lines.append('Image has EXIF GPS metadata.')
+            result['text'] = '\n'.join(line for line in lines if line)
+        elif kind in ('docx', 'pptx'):
+            from office_inspection import inspect_office
+            result = inspect_office(content, kind)
+            result.update(method='office', boxes=[], pages=[])
+            if not result['text'] and result['findings']:
+                result['text'] = 'Office review metadata was detected.'
         else:
             try: result = {'text': extract(content, sys.argv[1]), 'method': 'text', 'boxes': [], 'pages': []}
             except ValueError:

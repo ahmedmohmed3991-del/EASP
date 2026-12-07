@@ -132,8 +132,6 @@ export const securityApi = {
     }),
   getSpeakerProfiles: () =>
     request('/api/v1/security/speaker-profiles'),
-  syncVoices: () =>
-    request('/api/v1/security/sync-voices', { method: 'POST' }),
   evaluateRisk: (voiceScore, socialScore, dlpScore) =>
     request('/api/v1/security/evaluate-risk', {
       method: 'POST',
@@ -242,7 +240,28 @@ export const feedbackApi = {
   list: signal => request('/api/v1/detection-feedback', { signal }),
   review: id => request('/api/v1/detection-feedback/' + id, { method: 'PATCH', body: { status: 'REVIEWED' } })
 };
+export const assistantApi = {
+  ask: body => request('/api/v1/assistant/ask', { method: 'POST', body })
+};
+
+const sharingRoot = '/api/v1/document-sharing';
+export const sharingApi = {
+  policies: () => request(sharingRoot + '/policies'),
+  updatePolicy: (id, body) => request(sharingRoot + '/policies/' + encodeURIComponent(id), { method: 'PUT', body }),
+  workbook: (action, file, options = {}) => {
+    const body = new FormData();
+    body.append('file', file);
+    for (const [key, value] of Object.entries(options)) if (value !== undefined && value !== '') body.append(key, value);
+    return request(sharingRoot + '/' + action, { method: 'POST', body });
+  },
+  history: () => request(sharingRoot + '/history'),
+  review: (reference, body) => request(sharingRoot + '/exceptions/' + encodeURIComponent(reference) + '/review', { method: 'POST', body }),
+  verify: (requestId, exportSha256) => request(sharingRoot + '/verify', { method: 'POST', body: { requestId, exportSha256 } }),
+  publicKey: () => request(sharingRoot + '/public-key')
+};
+
 export const pdfApi = {
+  verify: (requestId, exportSha256) => request('/api/v1/pdf-protection/verify', { method: 'POST', body: { requestId, exportSha256 } }),
   preview: file => { const body = new FormData(); body.append('file', file); return request('/api/v1/pdf-protection/preview', { method: 'POST', body }); },
   export: async (file, regions) => {
     const body = new FormData(); body.append('file', file); body.append('regions', JSON.stringify(regions));
@@ -250,6 +269,7 @@ export const pdfApi = {
     const binary = atob(result.data.content);
     if (!binary.startsWith('%PDF-')) throw Error('PDF export unavailable');
     downloadBlob(new Blob([Uint8Array.from(binary, character => character.charCodeAt(0))], { type: 'application/pdf' }), 'nuvora-redacted.pdf');
+    return result.data.receipt;
   }
 };
 export const similarityApi = {

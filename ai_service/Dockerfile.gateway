@@ -7,7 +7,7 @@ RUN pip install --no-cache-dir -r requirements-gateway.lock
 ARG ENABLE_SIMILARITY=false
 COPY requirements-similarity.txt ./
 RUN if [ "$ENABLE_SIMILARITY" = "true" ]; then pip install --no-cache-dir -r requirements-similarity.txt; fi
-COPY gateway_app.py boundary.py document_extract.py document_ocr.py pdf_protection.py semantic_similarity.py ./
+COPY gateway_app.py boundary.py document_extract.py document_ocr.py university_workbook.py office_inspection.py pdf_protection.py semantic_similarity.py ./
 COPY dlp ./dlp
 COPY social_engineering ./social_engineering
 USER 10001:10001

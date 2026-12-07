@@ -7,9 +7,24 @@ const { checkedDlp } = require('../services/gatewayService');
 const confidential = require('../services/confidentialDetection');
 const Audit = require('../models/AuditLog');
 const { randomUUID } = require('crypto');
+const { fingerprint, validDigest, validReference, signingKey, signReceipt } = require('../services/exportReceipt');
 router.use(authenticateJWT, (req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 router.use(rateLimit({ windowMs: 15 * 60000, limit: 15, keyGenerator: req => req.user.id, standardHeaders: true, legacyHeaders: false }));
 const upload = multer({ storage: multer.memoryStorage(), limits: { fileSize: 2 * 1024 * 1024, files: 1, fields: 1, fieldSize: 20000, parts: 2 } }).single('file');
+router.post('/verify', async (req, res) => {
+  const { requestId, exportSha256 } = req.body || {};
+  if (!validReference(requestId) || !validDigest(exportSha256)) {
+    return res.status(400).json({ error: 'Invalid export reference or fingerprint' });
+  }
+  try {
+    const record = await Audit.findOne({ userId: req.user.id, 'details.action': 'PDF_REDACTED_EXPORT',
+      'details.requestId': requestId, 'details.exportSha256': { $exists: true } }).select('details.exportSha256').lean();
+    const status = record ? (record.details.exportSha256 === exportSha256 ? 'match' : 'different') : 'unavailable';
+    return res.json({ data: { status } });
+  } catch {
+    return res.status(503).json({ error: 'Verification unavailable' });
+  }
+});
 function validRegion(r, pages) {
   return r && Object.keys(r).every(k => ['page', 'left', 'top', 'width', 'height'].includes(k)) && Number.isInteger(r.page) && r.page >= 1 && r.page <= pages &&
     ['left', 'top', 'width', 'height'].every(k => typeof r[k] === 'number' && Number.isFinite(r[k]) && r[k] >= 0 && r[k] <= 1) && r.width > 0 && r.height > 0 && r.left + r.width <= 1.000001 && r.top + r.height <= 1.000001;
@@ -31,15 +46,24 @@ router.post(['/preview', '/export'], (req, res, next) => upload(req, res, error 
     if (entities.some(e => !scanned.data.boxes.some(b => e.start < b.end && e.end > b.start))) throw Error('Unmapped detection');
     const regions = [...automatic, ...additional];
     const requestId = randomUUID();
-    await Audit.logEvent({ eventType: 'POLICY_DECISION', userId: req.user.id, username: req.user.username, userRole: req.user.role, actionTaken: 'INFO', details: { action: req.path === '/export' ? 'PDF_REDACTED_EXPORT' : 'PDF_REDACTION_PREVIEW', requestId, detectedFields: entities.length, regions: regions.length } });
-    if (req.path === '/preview') return res.json({ data: { requestId, pages: scanned.data.pages, regions: automatic, detectedFields: entities.length } });
+    const logDecision = details => Audit.logEvent({ eventType: 'POLICY_DECISION', userId: req.user.id, username: req.user.username, userRole: req.user.role, actionTaken: 'INFO', details: { requestId, detectedFields: entities.length, regions: regions.length, ...details } });
+    if (req.path === '/preview') {
+      await logDecision({ action: 'PDF_REDACTION_PREVIEW' });
+      return res.json({ data: { requestId, pages: scanned.data.pages, regions: automatic, detectedFields: entities.length } });
+    }
     const exported = await ai.pdfDocument(req.file.buffer, 'render', regions);
     if (!exported.success) throw Error('Export unavailable');
     const bytes = Buffer.from(exported.data.pdf, 'base64');
     if (!bytes.subarray(0, 5).equals(Buffer.from('%PDF-'))) throw Error('Invalid PDF output');
     // Return an explicit download payload. The browser creates the final PDF Blob;
     // PDF viewers/download interception must not consume the fetch response first.
-    res.json({ data: { content: exported.data.pdf, contentType: 'application/pdf', filename: 'nuvora-redacted.pdf' } });
+    const sourceSha256 = fingerprint(req.file.buffer);
+    const exportSha256 = fingerprint(bytes);
+    const key = signingKey();
+    const event = await logDecision({ action: 'PDF_REDACTED_EXPORT', sourceSha256, exportSha256 });
+    const reference = { requestId, recordedAt: event.timestamp, sourceSha256, exportSha256 };
+    const receipt = key ? signReceipt({ ...reference, format: 'pdf' }, key) : reference;
+    res.json({ data: { content: exported.data.pdf, contentType: 'application/pdf', filename: 'nuvora-redacted.pdf', receipt } });
   } catch { res.status(503).json({ error: 'PDF protection unavailable; no original file was released' }); }
   finally { req.file?.buffer.fill(0); }
 });

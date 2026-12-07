@@ -19,20 +19,35 @@ async function evaluatePolicy({
   injectionFindings = [],
   contributingFactors = {},
   source = 'PROMPT_SCAN',
+  applicationId = null,
   destination = 'local',
   deferIncident = false
 }) {
   // Query all active policies sorted by priority (lowest number = highest priority)
-  const policies = await Policy.find({
-    isActive: true,
-    $or: [{ targetRole: 'All' }, { targetRole: userRole }]
-  }).sort({ priority: 1 });
+  const shadowName = source === 'SUPPORT_DESK' && process.env.SUPPORT_SHADOW_POLICY;
+  const statusFilter = source === 'SUPPORT_DESK'
+    ? { $or: [{ isActive: true }, { isActive:false, source, applicationId, deskSimulation:true }, ...(shadowName ? [{ isActive:false, source, name:shadowName }] : [])] }
+    : { isActive: true };
+  const rows = await Policy.find({ ...statusFilter, targetRole: { $in: ['All', userRole] } }).sort({ priority: 1 });
+  const policies = rows.filter(rule => rule.isActive !== false);
+  const candidate = rows.find(rule => rule.deskSimulation && rule.applicationId === applicationId && rule.source === source && !rule.isActive) || shadowName && rows.find(rule => rule.isActive === false && rule.source === source && rule.name === shadowName);
 
   const decision = injectionFindings.length ? { action: 'BLOCK', policyName: 'Prompt injection protection',
     requireDlpRedaction: true, reason: 'Prompt injection signals are always blocked', policyId: null }
-    : decide(policies, { userRole, source, destination, riskScore, dlpFindings });
+    : decide(policies, { applicationId, userRole, source, destination, riskScore, dlpFindings });
   const enforcedAction = decision.action, requireDlpRedaction = decision.requireDlpRedaction;
   const selectedPolicy = policies.find(p => p.name === decision.policyName);
+
+  let simulation;
+  if (candidate) {
+    const draft = typeof candidate.toObject === 'function' ? candidate.toObject() : candidate;
+    const predicted = injectionFindings.length ? decision : decide([...policies, { ...draft, isActive: true }],
+      { applicationId, userRole, source, destination, riskScore, dlpFindings });
+    const matches = dlpFindings.filter(item => draft.entityTypes?.includes(item.entity_type)).length;
+    const reason = predicted.policyName === candidate.name ? 'The candidate rule matched.'
+      : draft.deskSimulation && matches < 2 ? 'Fewer than two national ID occurrences.' : 'Another rule determined the decision.';
+    simulation = { ruleId: candidate._id?.toString(), reason, candidate: candidate.name, predictedAction: predicted.action, changed: predicted.action !== decision.action };
+  }
 
   // 1. Immutable Audit Logging with SHA-256 hash chaining
   const auditEntry = await AuditLog.logEvent({
@@ -45,7 +60,8 @@ async function evaluatePolicy({
     riskScore,
     riskLevel,
     details: {
-      source,
+      source, applicationId,
+      ...(simulation && { simulation }),
       policyName: decision.policyName,
       injectionFindings,
       dlpCount: dlpFindings ? dlpFindings.length : 0,
@@ -61,7 +77,7 @@ async function evaluatePolicy({
       title: `Security Policy Triggered: [${enforcedAction}] on ${source}`,
       severity,
       status: 'OPEN',
-      source,
+      source, applicationId,
       userId,
       username,
       riskScore,

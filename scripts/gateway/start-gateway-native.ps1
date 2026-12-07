@@ -39,10 +39,10 @@ if ($Voice) {
     if ($LASTEXITCODE -ne 0) { throw 'Speech model preparation failed. Retry with an internet connection, or use Start EASP Lite.cmd.' }
     $env:EASP_ENABLE_VOICE = 'true'
 } else { $env:EASP_ENABLE_VOICE = 'false' }
-$null = & $gatewayPython -c 'import pypdf, defusedxml' 2>$null
+$null = & $gatewayPython -c 'import pypdf, defusedxml, openpyxl, zxingcpp' 2>$null
 if ($LASTEXITCODE -ne 0) {
-    & $gatewayPython -m pip install pypdf==6.20.1 defusedxml==0.7.1
-    if ($LASTEXITCODE -ne 0) { throw 'PDF inspection dependency installation failed.' }
+    & $gatewayPython -m pip install pypdf==6.21.4 defusedxml==0.7.1 openpyxl==3.1.5 zxing-cpp==3.2.1
+    if ($LASTEXITCODE -ne 0) { throw 'Document inspection dependency installation failed.' }
 }
 $gatewayOllama = Join-Path $gatewayRuntime 'ollama/ollama.exe'
 $env:ARABIC_NER_PATH = Join-Path $gatewayRuntime 'arabic-ner'
@@ -59,7 +59,7 @@ if (!(Test-Path -LiteralPath (Join-Path $env:ARABIC_NER_PATH 'model.onnx'))) {
 }
 & $gatewayPython -c 'import PIL, pypdfium2, onnxruntime, tokenizers' 2>$null
 if ($LASTEXITCODE -ne 0) {
-    & $gatewayPython -m pip install pillow==12.3.0 pypdfium2==4.30.0 onnxruntime==1.30.0 tokenizers==0.23.1
+    & $gatewayPython -m pip install pillow==13.0.0 pypdfium2==4.30.0 onnxruntime==1.30.0 tokenizers==0.23.1
     if ($LASTEXITCODE -ne 0) { throw 'OCR / Arabic runtime dependencies unavailable.' }
 }
 & wsl.exe -d Ubuntu -- tesseract --list-langs 1> (Join-Path $gatewayRuntime 'ocr-languages.log') 2>$null
@@ -85,8 +85,6 @@ $env:OLLAMA_HOST = '127.0.0.1:11434'
 $env:OLLAMA_MODELS = Join-Path $gatewayRuntime 'models'
 $env:OLLAMA_CONTEXT_LENGTH = '4096'
 $env:OLLAMA_NUM_PARALLEL = '1'
-$env:OLLAMA_FLASH_ATTENTION = '1'
-$env:OLLAMA_KV_CACHE_TYPE = 'q8_0'
 if (!$Gpu) {
     $env:CUDA_VISIBLE_DEVICES = '-1'
     $env:ROCR_VISIBLE_DEVICES = '-1'
@@ -141,7 +139,7 @@ for ($gatewayAttempt = 0; $gatewayAttempt -lt 180; $gatewayAttempt++) {
 }
 if (!$gatewayHealthy) { throw 'Gateway startup incomplete. Check the service logs under .gateway-runtime.' }
 if ($Voice -and $gatewayInspection.voice -ne 'ready') { Write-Warning 'Chat and document protection are ready, but a voice model is unavailable. Check System health and the inspection log.' }
-if (Test-Path -LiteralPath (Join-Path $gatewayRoot '.gateway-runtime/endpoint-agent/config-3080.json')) { & (Join-Path (Split-Path -Parent $PSScriptRoot) 'agent\start-endpoint-agent.ps1') -Port 3080 }
+if (Test-Path -LiteralPath (Join-Path $gatewayRoot '.gateway-runtime/endpoint-agent/config-3080.json')) { & (Join-Path (Split-Path -Parent $PSScriptRoot) 'agent/start-endpoint-agent.ps1') -Port 3080 }
 Write-Host 'Gateway: http://localhost:3080. Open Secure AI chat as employee and Live activity as analyst/admin.'
 Write-Host 'Each account password is stored in .env.gateway under GATEWAY_ADMIN_PASSWORD, GATEWAY_ANALYST_PASSWORD or GATEWAY_EMPLOYEE_PASSWORD.'
 if ($Lan) {

@@ -21,15 +21,21 @@ import ApprovalsPage from './pages/ApprovalsPage.jsx';
 import EvaluationLabPage from './pages/EvaluationLabPage.jsx';
 import AccountSecurityPage from './pages/AccountSecurityPage.jsx';
 import DemoPage from './pages/DemoPage.jsx';
+import DocumentSharingPage from './pages/DocumentSharingPage.jsx';
+import AssistantDrawer from './components/AssistantDrawer.jsx';
 import ProtectionScopePage from './pages/ProtectionScopePage.jsx';
 import useWorkspaceNavigation from './components/useWorkspaceNavigation';
 import { LocaleProvider, LanguageSwitch, useLocale } from './components/Locale';
 
 export default function App() {
-  return <LocaleProvider><Workspace /></LocaleProvider>;
+  return <LocaleProvider>{import.meta.env.DEV && import.meta.env.VITE_TEAM_DEVELOPMENT === 'true' && <div role="status" style={{ padding: '8px 16px', background: '#5a3b00', color: '#fff' }}>TEAM DEVELOPMENT — ردود المحادثة تجريبية، فحص DLP بالقواعد فقط، موديلات الصوت غير محمّلة.</div>}<Workspace /></LocaleProvider>;
 }
 function Workspace() {
-  const { t } = useLocale();
+  const { t, locale } = useLocale();
+  const [assistantOpen, setAssistantOpen] = useState(() => typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('assistant') === '1');
+  const [sharingContext, setSharingContext] = useState(null);
+  const [documentsContext, setDocumentsContext] = useState(null);
+  const [handoff, setHandoff] = useState(null);
   const [inviteToken, setInviteToken] = useState(() => typeof window === 'undefined' ? null : new URLSearchParams(window.location.hash.slice(1)).get('invite'));
   const [currentUser, setLocalCurrentUser] = useState(getCurrentUser());
   const demoEnabled = import.meta.env.DEV === true || import.meta.env.VITE_ENABLE_DEMO_ACCOUNTS === 'true';
@@ -41,7 +47,18 @@ function Workspace() {
   const [logoutBusy, setLogoutBusy] = useState(false);
   const [logoutError, setLogoutError] = useState('');
   const pageHeading = useRef(null);
+  const assistantLauncher = useRef(null);
   const previousTab = useRef(activeTab);
+  useEffect(() => {
+    if (!currentUser) return;
+    const shortcut = event => {
+      if (!event.repeat && event.altKey && event.shiftKey && event.code === 'KeyN') {
+        event.preventDefault(); setAssistantOpen(value => !value);
+      }
+    };
+    window.addEventListener('keydown',shortcut);
+    return () => window.removeEventListener('keydown',shortcut);
+  }, [currentUser]);
 
   useEffect(() => {
     if (previousTab.current === activeTab) return;
@@ -58,6 +75,7 @@ function Workspace() {
     }
 
     const onAuthLogout = () => {
+      setSharingContext(null); setDocumentsContext(null); setHandoff(null); setAssistantOpen(false);
       setLocalCurrentUser(null);
     };
     window.addEventListener('auth:logout', onAuthLogout);
@@ -74,6 +92,7 @@ function Workspace() {
     setLogoutBusy(true); setLogoutError('');
     try {
       await authApi.logout();
+      setSharingContext(null); setDocumentsContext(null); setHandoff(null); setAssistantOpen(false);
       setAuthToken(null); setCurrentUser(null); setLocalCurrentUser(null);
     } catch (err) { setLogoutError(err.message); }
     finally { setLogoutBusy(false); }
@@ -91,6 +110,7 @@ function Workspace() {
   const pages = {
     'protection-scope': ['Protection coverage', 'Understand what each channel protects and where review is still needed.', 'shield'],
     'demo': ['Graduation demo', 'Present four guided security scenarios using fictional data.', 'shield'],
+    'document-sharing': ['Document sharing', 'Choose a recipient, inspect the release and verify the exported version.', 'shield'],
     'approvals': ['Submission reviews', 'Review policy exceptions and use approved submissions.', 'policy'],
     'evaluation-lab': ['Evaluation lab', 'Measure detection quality with repeatable security tests.', 'chart'],
     'account-security': ['Account security', 'Protect sign-in and sensitive actions with an authenticator.', 'lock'],
@@ -132,6 +152,7 @@ function Workspace() {
           {demoEnabled && navItem('demo', 'Graduation demo')}
           {navItem('prompt-scanner', 'Prompt security')}
           {navItem('voice-deepfake', 'Voice intelligence')}
+          {navItem('document-sharing', 'Document sharing')}
           {navItem('approvals', 'Submission reviews')}
           {isAnalystOrAdmin && <>
             <div className="nav-section-label">{t("Security operations")}</div>
@@ -167,6 +188,8 @@ function Workspace() {
         <PageGuide page={activeTab} />
         <PageBoundary key={activeTab}>
         {activeTab === 'protection-scope' && <ProtectionScopePage />}
+        {activeTab === 'document-sharing' && <DocumentSharingPage currentUser={currentUser}
+          onContextChange={setSharingContext} handoff={handoff} onHandoff={() => setHandoff(null)} />}
         {activeTab === 'approvals' && <ApprovalsPage currentUser={currentUser} />}
         {activeTab === 'evaluation-lab' && isAnalystOrAdmin && <EvaluationLabPage />}
         {activeTab === 'account-security' && <AccountSecurityPage onUserChanged={setLocalCurrentUser} />}
@@ -184,9 +207,15 @@ function Workspace() {
         {activeTab === 'platform-metrics' && isAnalystOrAdmin && <PlatformMetricsPage currentUser={currentUser} />}
         {activeTab === 'system-status' && <SystemStatusPage />}
         </PageBoundary>
-        <div hidden={activeTab !== 'secure-chat'}><PageBoundary><NuvoraAiPage /></PageBoundary></div>
+        <div hidden={activeTab !== 'secure-chat'}><PageBoundary><NuvoraAiPage onDocumentContext={setDocumentsContext} /></PageBoundary></div>
         </main>
-        {activeTab !== 'secure-chat' && <button type="button" className="ai-chat-launcher" aria-label={t('Open AI chat')} title={t('Open AI chat')} onClick={() => { setActiveTab('secure-chat'); setMenuOpen(false); }}><Icon name="chat" /><span>{t('Chat with Nuvora')}</span></button>}
+        <button ref={assistantLauncher} type="button" className="ai-chat-launcher" aria-haspopup="dialog" aria-keyshortcuts="Alt+Shift+N"
+          aria-label={locale === 'ar' ? 'مساعد Nuvora' : 'Nuvora Assistant'}
+          onClick={() => setAssistantOpen(true)}><Icon name="chat" /><span>{locale === 'ar' ? 'مساعد Nuvora' : 'Nuvora Assistant'}</span></button>
+        {assistantOpen && <PageBoundary><AssistantDrawer
+          context={activeTab === 'document-sharing' ? sharingContext : activeTab === 'secure-chat' ? documentsContext : null}
+          onClose={() => { setAssistantOpen(false); requestAnimationFrame(() => assistantLauncher.current?.focus()); }}
+          onReview={review => { setHandoff(review); setActiveTab('document-sharing'); setAssistantOpen(false); }} /></PageBoundary>}
         <footer className="workspace-footer"><span>Nuvora Â· AI Data Protection</span><span>Your data. Your AI. Your control.</span></footer>
       </div>
     </div>

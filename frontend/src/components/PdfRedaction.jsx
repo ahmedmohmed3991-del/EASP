@@ -1,12 +1,18 @@
 import React, { useState } from 'react';
-import { pdfApi } from '../services/apiClient';
+import { downloadBlob, pdfApi } from '../services/apiClient';
 import { useLocale } from './Locale';
 export default function PdfRedaction({ file, onBusy, onExport }) {
   const { t } = useLocale();
+  const [receipt, setReceipt] = useState(null);
   const [preview, setPreview] = useState(null), [extra, setExtra] = useState([]), [busy, setBusy] = useState(false), [error, setError] = useState('');
   const [box, setBox] = useState({ page: 1, left: 10, top: 10, width: 30, height: 5 });
   async function inspect() { setBusy(true); onBusy?.(true); setError(''); try { setPreview((await pdfApi.preview(file)).data); setExtra([]); } catch (err) { setError(err.message); } finally { setBusy(false); onBusy?.(false); } }
-  async function download() { setBusy(true); onBusy?.(true); setError(''); try { await pdfApi.export(file, extra); onExport?.(); } catch (err) { setError(err.message); } finally { setBusy(false); onBusy?.(false); } }
+  async function download() {
+    setBusy(true); onBusy?.(true); setError(''); setReceipt(null);
+    try { setReceipt(await pdfApi.export(file, extra)); onExport?.(); }
+    catch (err) { setError(err.message); }
+    finally { setBusy(false); onBusy?.(false); }
+  }
   function add(event) {
     event.preventDefault();
     if (box.left + box.width > 100 || box.top + box.height > 100 || extra.length >= 100) { setError(t('Keep the rectangle within the page (maximum 100 additional areas).')); return; }
@@ -28,6 +34,10 @@ export default function PdfRedaction({ file, onBusy, onExport }) {
       </form>
       {extra.map((r, i) => <p key={i}>{t('Additional area')} {i + 1} · {t('Page')} {r.page} <button className="btn-secondary" disabled={busy} onClick={() => setExtra(rows => rows.filter((_, index) => index !== i))}>{t('Remove area')}</button></p>)}
       <button className="btn-primary" disabled={busy} onClick={download}>{t('Download redacted PDF')}</button>
+      {receipt && <button className="btn-secondary" onClick={() => downloadBlob(
+        new Blob([JSON.stringify(receipt, null, 2)], { type: 'application/json' }),
+        `pdf-receipt-${receipt.requestId}.json`
+      )}>{t('Download receipt for last export')}</button>}
       <p className="gateway-footnote">{t('Export repeats detection on the original upload and always includes its automatic redactions. PDF limits: 2 MB, six pages, readable Arabic/English text.')}</p>
     </>}
   </section>;

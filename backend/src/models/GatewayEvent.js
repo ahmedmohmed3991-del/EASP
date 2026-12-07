@@ -3,7 +3,8 @@ const mongoose = require('mongoose');
 // Metadata only: prompts, replies, token mappings and provider errors never belong here.
 const schema = new mongoose.Schema({
   requestId: { type: String, required: true, index: true },
-  source: { type: String, enum: ['CHAT', 'DOCUMENT', 'BROWSER_EXTENSION', 'ENDPOINT_AGENT'], default: 'CHAT' },
+  applicationId: { type: String, default: null },
+  source: { type: String, enum: ['CHAT', 'SUPPORT_DESK', 'DOCUMENT', 'BROWSER_EXTENSION', 'ENDPOINT_AGENT'], default: 'CHAT' },
   deviceId: { type: mongoose.Schema.Types.ObjectId, ref: 'EndpointDevice' },
   classification: String,
   policyName: String,

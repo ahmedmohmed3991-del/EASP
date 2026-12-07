@@ -5,8 +5,14 @@
 const mongoose = require('mongoose');
 
 const PolicySchema = new mongoose.Schema({
-  source: { type: String, enum: ['All', 'CHAT', 'DOCUMENT', 'BROWSER_EXTENSION', 'PROMPT_SCAN', 'CALL_ANALYSIS', 'AI_GATEWAY'], default: 'All' },
+  revision: {type:Number, default:0},
+  revisions: [{_id:false, version:Number, operation:String, actor:String, actorId:String,
+    at:Date, previousActive:Boolean, active:Boolean, restoredVersion:Number}],
+  deskSimulation: {type:Boolean, default:false},
+  applicationId: { type: String, default: null },
+  source: { type: String, enum: ['All', 'CHAT', 'SUPPORT_DESK', 'DOCUMENT', 'BROWSER_EXTENSION', 'PROMPT_SCAN', 'CALL_ANALYSIS', 'AI_GATEWAY'], default: 'All' },
   destination: { type: String, enum: ['All', 'local', 'external'], default: 'All' },
+  minOccurrences: { type: Number, default: 1, min: 1, max: 10000, validate: Number.isInteger },
   entityTypes: [String],
   name: {
     type: String,

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nuvora · Verify a signed export</title>
+  <link rel="stylesheet" href="/verify-export.css">
+  <script type="module" src="/verify-export.mjs"></script>
+</head>
+<body>
+  <main>
+    <p class="brand">Nuvora</p>
+    <h1 data-label="title">Verify a signed export</h1>
+    <p data-label="description">Use the public key you received through a trusted university channel. Your files are checked in this browser.</p>
+    <form>
+      <label><span data-label="file">Exported Excel or PDF file</span><input name="document" type="file" accept=".xlsx,.pdf" required></label>
+      <label><span data-label="receipt">Signed receipt (JSON)</span><input name="receipt" type="file" accept=".json" required></label>
+      <label><span data-label="key">Trusted university public key (PEM)</span><input name="key" type="file" accept=".pem" required></label>
+      <button data-label="verify">Verify signature and file</button>
+    </form>
+    <p id="status" role="status" aria-live="polite"></p>
+    <dl id="details" hidden>
+      <dt data-label="reference">Export reference</dt><dd id="reference"></dd>
+      <dt data-label="fingerprint">Signed file fingerprint (SHA-256)</dt><dd id="fingerprint"></dd>
+      <dt data-label="keyFingerprint">Public key fingerprint (SHA-256)</dt><dd id="keyFingerprint"></dd>
+    </dl>
+  </main>
+</body>
+</html>
+
