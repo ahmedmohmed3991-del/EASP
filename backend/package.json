@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node src/server.js",
     "dev": "node src/server.js",
-    "test": "node tests/security.test.js && node --test tests/configEnv.test.js tests/regressions.test.js tests/gateway.test.js tests/governance.test.js tests/confidential.test.js tests/endpoints.test.js tests/features.test.js tests/upgrades.test.js tests/production.test.js tests/conversationNames.test.js tests/dlpTransport.test.js tests/securityExpert.test.js",
+    "test": "node tests/security.test.js && node --test tests/configEnv.test.js tests/regressions.test.js tests/gateway.test.js tests/failClosed.test.js tests/t23_dedupe.unit.test.js tests/governance.test.js tests/confidential.test.js tests/endpoints.test.js tests/features.test.js tests/upgrades.test.js tests/production.test.js tests/conversationNames.test.js tests/dlpTransport.test.js tests/securityExpert.test.js",
     "check:production": "node ../deploy/production/check-readiness.cjs",
     "test:integration": "node scripts/verify-live.cjs",
     "test:features:live": "node --test tests/features.live.test.js",
