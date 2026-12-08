@@ -7,6 +7,7 @@ import sys
 from PIL import ImageDraw
 from pypdf import PdfReader
 import pypdfium2 as pdfium
+from dlp.masking import merge_regions
 from document_ocr import recognize, MAX_PIXELS
 
 
@@ -57,7 +58,9 @@ def process(content, mode, regions):
                 preview.close()
             else:
                 draw = ImageDraw.Draw(image)
-                for box in regions:
+                # A value split across boxes by bidi reordering is masked as one region,
+                # so the gap between the boxes cannot stay readable.
+                for box in merge_regions(regions):
                     if box['page'] != number + 1:
                         continue
                     left = max(0, math.floor(box['left'] * image.width) - 3)
