@@ -149,6 +149,22 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
         protectedHistory.push({ role: turn.role, content: contextDlp.redacted_text });
       }
       if (!protectedHistory.length) deliveryPrompt = checked.protectedPrompt;
+      // A value split across two saved messages is invisible to either message alone: the
+      // first message ends with part of it and the second message completes it. Scan the
+      // saved user turns with the current message, adjacent and unseparated, and stop the
+      // request when the value reaches the current message.
+      const savedUserTurns = contextMessages.filter(turn => turn.role === 'user').map(turn => turn.content);
+      const adjacent = [...savedUserTurns, message].join('');
+      if (savedUserTurns.length && adjacent !== message) {
+        const boundary = adjacent.length - message.length;
+        const splitCheck = await chatCore({ message: adjacent, user, ipAddress, preview: true, source });
+        const reachesCurrent = (splitCheck.inputEntities || []).some(entity => entity.end > boundary);
+        if (!['ALLOW', 'REDACT'].includes(splitCheck.action) || reachesCurrent) {
+          await emit('INPUT_BLOCKED', 'BLOCK', 'A value split across saved messages was stopped before delivery', splitCheck);
+          return { requestId, action: 'BLOCK', forwarded: false, reply: null, reviewEligible: true,
+            reviewPreview: splitCheck.protectedPrompt, reason: 'A value spread across saved messages was detected. Nothing was released.' };
+        }
+      }
     }
     for (const mapping of input.mappings) await tokens.saveTokenMapping({ tokenId: mapping.token_id,
       entityType: mapping.entity_type, plaintextValue: mapping.original_value, userId: user.id });
