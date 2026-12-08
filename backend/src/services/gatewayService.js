@@ -205,7 +205,37 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
   }
 }
 
+// One delivery per logical request. A caller that supplies a logical request id (a retry, a double
+// submit, a reconnect) receives the first delivery for that id instead of a second model call.
+// This is in-process only: it does not survive a restart and does not span instances.
+const LOGICAL_REQUEST_LIMIT = 500;
+const LOGICAL_REQUEST_TTL_MS = 10 * 60 * 1000;
+const logicalRequests = new Map();
+
+function pruneLogicalRequests(now) {
+  for (const [key, entry] of logicalRequests) if (now - entry.at > LOGICAL_REQUEST_TTL_MS) logicalRequests.delete(key);
+}
+
+function oncePerLogicalRequest(key, run) {
+  if (!key) return run();
+  const now = Date.now();
+  pruneLogicalRequests(now);
+  const existing = logicalRequests.get(key);
+  if (existing) return existing.promise;
+  const promise = Promise.resolve().then(run);
+  logicalRequests.set(key, { promise, at: now });
+  promise.catch(() => { if (logicalRequests.get(key)?.promise === promise) logicalRequests.delete(key); });
+  while (logicalRequests.size > LOGICAL_REQUEST_LIMIT) logicalRequests.delete(logicalRequests.keys().next().value);
+  return promise;
+}
+
 async function chat(options) {
+  const logicalRequestId = options.logicalRequestId === undefined || options.logicalRequestId === null ? '' : String(options.logicalRequestId);
+  if (logicalRequestId && !/^[A-Za-z0-9_-]{8,128}$/.test(logicalRequestId)) throw new GatewayError('Logical request id is invalid.', 400);
+  return oncePerLogicalRequest(logicalRequestId, () => deliver(options));
+}
+
+async function deliver(options) {
   const result = await chatCore(options);
   result.protectionEvidence = require('./protectionEvidence').create(result, options);
   if (['ALLOW', 'REDACT'].includes(result.action)) {
@@ -216,4 +246,4 @@ async function chat(options) {
   }
   return result;
 }
-module.exports = { chat, checkedDlp, GatewayError };
+module.exports = { chat, checkedDlp, oncePerLogicalRequest, GatewayError };
