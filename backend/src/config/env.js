@@ -37,12 +37,27 @@ if (env.NODE_ENV === 'production') {
     }
   }
   if (env.ENCRYPTION_SECRET_KEY === '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef') {
-    throw new Error('Configure a unique production encryption key');
+    throw new Error('ENCRYPTION_SECRET_KEY must be a unique production key, not the development default');
   }
-  if (env.JWT_SECRET === env.JWT_REFRESH_SECRET) throw new Error('Access and refresh secrets must be different');
-  if (!process.env.AI_SERVICE_TOKEN || process.env.AI_SERVICE_TOKEN.length < 32) throw new Error('Configure a strong production AI service token');
-  const secrets = [env.JWT_SECRET, env.JWT_REFRESH_SECRET, env.ENCRYPTION_SECRET_KEY, process.env.AI_SERVICE_TOKEN];
-  if (new Set(secrets).size !== secrets.length) throw new Error('Production security keys must be independent');
+  if (env.JWT_SECRET === env.JWT_REFRESH_SECRET) {
+    throw new Error('JWT_SECRET and JWT_REFRESH_SECRET must be different');
+  }
+  if (!process.env.AI_SERVICE_TOKEN || process.env.AI_SERVICE_TOKEN.length < 32) {
+    throw new Error('AI_SERVICE_TOKEN must be explicitly configured with a strong production secret');
+  }
+  // Name the variables that share a value; never print the value itself.
+  const productionKeys = {
+    JWT_SECRET: env.JWT_SECRET,
+    JWT_REFRESH_SECRET: env.JWT_REFRESH_SECRET,
+    ENCRYPTION_SECRET_KEY: env.ENCRYPTION_SECRET_KEY,
+    AI_SERVICE_TOKEN: process.env.AI_SERVICE_TOKEN
+  };
+  const byValue = new Map();
+  for (const [name, value] of Object.entries(productionKeys)) {
+    byValue.set(value, [...(byValue.get(value) || []), name]);
+  }
+  const shared = [...byValue.values()].find(names => names.length > 1);
+  if (shared) throw new Error(`${shared.join(' and ')} must be independent production secrets`);
 }
 
 module.exports = env;
