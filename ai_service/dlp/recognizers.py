@@ -12,6 +12,8 @@ from typing import List, Dict, Any
 
 # One code point per digit: retain exact offsets in the original Unicode text.
 DIGIT_TRANSLATION = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
+from dlp.dotless import dotless_literal
+
 ARABIC_WORD = r'[\u0621-\u063A\u0641-\u064A][\u0621-\u063A\u0641-\u064A\u064B-\u065F\u0670\u0640]*'
 
 # Arabic context words arrive with clitics attached: بالهوية, ورقمه القومي, هويتي.
@@ -52,14 +54,19 @@ def strip_arabic_clitics(token: str) -> str:
     return word
 
 
-def arabic_context(word: str, prefixes=None, suffixes=None) -> str:
-    """Regex fragment matching one context word with a clitic prefix and possessive suffix."""
+def arabic_context(word: str, prefixes=None, suffixes=None, dots=True) -> str:
+    """Regex fragment matching one context word with a clitic prefix and possessive suffix.
+
+    dots=True lets the context word match when its dots were dropped: ب ت ث ن ي may be written
+    as one another or as ٮ and ى. Only the context word is folded; the value after it is not.
+    """
     stem = strip_arabic_clitics(word)
     if not stem:
-        return re.escape(word)
+        return dotless_literal(word) if dots else re.escape(word)
     prefix = _clitic_alternation(ARABIC_CLITIC_PREFIXES if prefixes is None else prefixes)
     suffix = _clitic_alternation(ARABIC_POSSESSIVE_SUFFIXES if suffixes is None else suffixes)
-    return f'{prefix}{re.escape(stem)}(?:[{ARABIC_STEM_ENDINGS}])?{suffix}'
+    body = dotless_literal(stem) if dots else re.escape(stem)
+    return f'{prefix}{body}(?:[{ARABIC_STEM_ENDINGS}])?{suffix}'
 
 
 # Context words used by the Arabic recognizers, each tolerant of clitics.
@@ -234,7 +241,11 @@ RECOGNIZER_PATTERNS.extend([
     {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
      'regex': re.compile(rf'''(?<!\w)(?:{CTX_PASSWORD}[ \t]+(?:{CTX_PASSWORD_WORD}|{CTX_SECRET_WORD}))[ \t]+(?:حقي|الخاصة[ \t]+بي|هي)[ \t]+(?P<value>[A-Za-z0-9_./+*=-]{{4,}})(?!\w)''')},
     {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
-     'regex': re.compile(r'''(?<!\w)(?:(?:رمز|كود)[ \t]+(?:التحقق|الدخول)|(?:الرمز|الرقم)[ \t]+السري|دخلت[ \t]+الرمز|طالب[ \t]+رمز)(?:[ \t]*[:=：][ \t]*|[ \t]+(?:هو[ \t]+)?)(?P<value>[0-9]{4,8})(?![\w])''')}
+     # Built by concatenation, not an f-string, so the {4,8} quantifier is a quantifier.
+     'regex': re.compile(
+         r'(?<!\w)(?:(?:رمز|كود)[ \t]+(?:' + dotless_literal('التحقق') + '|' + dotless_literal('الدخول') + ')'
+         r'|(?:الرمز|الرقم)[ \t]+' + dotless_literal('السري') + r'|دخلت[ \t]+الرمز|طالب[ \t]+رمز)'
+         r'(?:[ \t]*[:=：][ \t]*|[ \t]+(?:هو[ \t]+)?)(?P<value>[0-9]{4,8})(?![\w])')}
 ])
 
 # Context is required for names and national IDs: these are privacy candidates,
@@ -296,6 +307,7 @@ RECOGNIZER_PATTERNS.extend([
      'regex': re.compile(r'(?i)(?<!\w)(?:server|data source|host)[ \t]*=[ \t]*[^;\r\n]{1,255};(?:[ \t]*(?:database|initial catalog|user id|uid|username|port|password|pwd|ssl mode|encrypt|trustservercertificate)[ \t]*=[^;\r\n]{0,256};?){1,12}'),
      'validator': lambda value: bool(re.search(r'(?i)(?:^|;)[ \t]*(?:password|pwd)[ \t]*=[ \t]*[^;\s]', value))}
 ])
+
 
 
 def scan_patterns(text: str) -> List[Dict[str, Any]]:
