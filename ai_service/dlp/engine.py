@@ -7,6 +7,7 @@ the DLP sensitivity score for the downstream Risk Engine.
 import secrets
 from typing import Dict, Any, List
 from .recognizers import scan_patterns
+from .canonicalize import canonicalize, map_span
 from .arabic_ner import ArabicNER
 
 
@@ -29,7 +30,15 @@ class DLPEngine:
                 "has_sensitive_data": False
             }
 
-        raw_matches = scan_patterns(text)
+        # Patterns run on the canonical text so folded digits and presentation forms
+        # match, then every span is mapped back to the characters the user typed.
+        canonical_text, offsets = canonicalize(text)
+        raw_matches = []
+        for match in scan_patterns(canonical_text) if canonical_text else []:
+            start, end = map_span(offsets, match["start"], match["end"], len(text))
+            match["start"], match["end"] = start, end
+            match["text"] = text[start:end]
+            raw_matches.append(match)
         raw_matches.extend(self.arabic_ner.scan(text))
 
         severity_scores = {
