@@ -29,6 +29,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from dlp.engine import DLPEngine
+from dlp.spoken_numbers import normalise_transcript
 from voice_deepfake.detector import apply_xlsr_calibration, score_confidence
 from social_engineering.detector import SocialEngineeringDetector
 from gemini_engine import GeminiAudioDefenseEngine
@@ -264,6 +265,9 @@ def _run_transcribe_sync(
     if not isinstance(res, dict) or not res.get("success"):
         err = res.get("error", "Speech transcription failed") if isinstance(res, dict) else "Speech transcription failed"
         raise HTTPException(status_code=503, detail=err)
+    # Transcript path only: spoken number words become digits before inspection.
+    if isinstance(res.get("transcript"), str):
+        res["transcript"] = normalise_transcript(res["transcript"])
     return res
 
 
