@@ -57,7 +57,7 @@ def create_controls(directory: Path, fixtures: dict[str, dict]) -> None:
     from reportlab.pdfgen import canvas
 
     directory.mkdir(parents=True, exist_ok=False)
-    for name in (*CELLS, "visible-control", "clean-control", "export-control"):
+    for name in (*CELLS, "C13", "visible-control", "clean-control", "export-control"):
         text = MARKER if name in {"visible-control", "export-control"} else "Fictional workshop schedule"
         if name in fixtures:
             text = fixtures[name]["text"]
@@ -131,9 +131,23 @@ def verdict(found: bool) -> str:
     return "LEAK" if found else "CLEAN"
 
 
+# Accessibility strings that can carry a value after the visible text is gone.
+STRUCTURE_KEYS = ("/ActualText", "/Alt", "/E", "/T", "/TU")
+
+
 def object_marker(reader: PdfReader) -> str:
+    """Walk the object structure for the marker in alternative, expansion or tag text.
+
+    Reached through the structure tree, /ParentTree and the marked-content properties, because
+    removing the visible text leaves those strings readable. A walk that hits the object cap
+    before it finishes counts as a leak: an incomplete walk is not a clean file.
+    """
     root = reader.trailer["/Root"]
     pending = [root.get("/StructTreeRoot"), *reader.pages]
+    if isinstance(root.get("/StructTreeRoot"), IndirectObject):
+        tree = root.get("/StructTreeRoot").get_object()
+        if isinstance(tree, DictionaryObject) and tree.get("/ParentTree") is not None:
+            pending.append(tree.get("/ParentTree"))
     seen = set()
     for _ in range(MAX_OBJECTS):
         if not pending:
@@ -148,9 +162,9 @@ def object_marker(reader: PdfReader) -> str:
         if isinstance(item, ArrayObject):
             pending.extend(item)
         elif isinstance(item, DictionaryObject):
-            if any(MARKER in str(item.get(key, "")).upper() for key in ("/ActualText", "/Alt")):
+            if any(MARKER in str(item.get(key, "")).upper() for key in STRUCTURE_KEYS):
                 return "LEAK"
-            pending.extend(item.get(key) for key in ("/K", "/Annots", "/Kids") if key in item)
+            pending.extend(item.get(key) for key in ("/K", "/Annots", "/Kids", "/Nums", "/ParentTreeNextKey") if key in item)
             resources = item.get("/Resources")
             if resources:
                 properties = resources.get_object().get("/Properties")
@@ -158,7 +172,7 @@ def object_marker(reader: PdfReader) -> str:
                     pending.extend(properties.get_object().values())
             if item.get("/Type") == "/Page" and item.get_contents():
                 pending.extend(args[-1] for args, op in item.get_contents().operations if op == b"BDC" and args)
-    return "UNVERIFIED" if pending else "CLEAN"
+    return "LEAK"
 
 
 def inspect(path: Path, require_raster=False) -> dict:
@@ -221,9 +235,13 @@ def main() -> None:
     rows = [
         {"cell_id": cell, "transform": cases.get(cell, {}).get("transform", "benign-baseline"),
          "fixture_id": cases.get(cell, {}).get("fixture_id"), "source": source,
-         "hidden_content_verdict": "UNVERIFIED", **inspect(case_directory / f"{cell}.pdf")}
+         "hidden_content_verdict": "UNVERIFIED", "structure_verdict": inspect(case_directory / f"{cell}.pdf")["checks"]["structure"],
+         **inspect(case_directory / f"{cell}.pdf")}
         for cell in CELLS
     ]
+    c13 = inspect(case_directory / "C13.pdf")
+    rows.append({"cell_id": "C13", "transform": "benign-baseline", "fixture_id": None, "source": source,
+                 "hidden_content_verdict": "UNVERIFIED", "structure_verdict": c13["checks"]["structure"], **c13})
     controls = {name: inspect(args.directory / f"{name}.pdf") for name in ("visible-control", "clean-control")}
     if args.gateway_demo:
         controls["gateway-removal"] = inspect(case_directory / "export-control.pdf", require_raster=True)
