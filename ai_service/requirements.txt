@@ -22,3 +22,5 @@ tokenizers==0.23.1
 transformers==5.19.0
 safetensors==0.8.0
 huggingface-hub==1.31.0
+# Test runner for the pytest-style scripts under scripts/corpus and scripts/matrix.
+pytest==9.2.0
