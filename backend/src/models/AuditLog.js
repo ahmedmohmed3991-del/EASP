@@ -97,6 +97,11 @@ const AuditLogSchema = new mongoose.Schema({
     required: true,
     immutable: true
   }
+}, {
+  // Store the document exactly as it is hashed. Mongoose minimizes empty objects by default,
+  // which silently dropped an empty `details` after the hash was computed and made honest
+  // records fail verification.
+  minimize: false
 });
 
 // Only new-format edges are unique; historical data is neither rewritten nor reindexed as unique.
@@ -117,7 +122,7 @@ AuditLogSchema.statics.computeEntryHash = function (entry) {
     timestamp: new Date(entry.timestamp).toISOString(), eventType: entry.eventType,
     userId: entry.userId ? String(entry.userId) : null, username: entry.username,
     userRole: entry.userRole, ipAddress: entry.ipAddress, actionTaken: entry.actionTaken,
-    riskScore: entry.riskScore, riskLevel: entry.riskLevel, details: entry.details };
+    riskScore: entry.riskScore, riskLevel: entry.riskLevel, details: entry.details ?? {} };
   return crypto.createHash('sha256').update(JSON.stringify(canonical(content))).digest('hex');
 };
 
