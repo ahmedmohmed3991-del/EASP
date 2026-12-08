@@ -78,6 +78,39 @@ def extract(content, kind):
     raise ValueError('Unsupported format')
 
 
+IMAGE_KINDS = ('png', 'jpg', 'jpeg')
+
+
+def extract_document(content, kind):
+    """Extract one document, falling through to OCR when a PDF page carries no usable text.
+
+    A scanned PDF, or one whose text layer is unusable, is rendered and read by the local
+    OCR engine instead of failing. Encrypted, interactive and annotated PDFs are rejected
+    before any page is rendered, and the OCR engine keeps its own page and confidence limits.
+    """
+    if not content or len(content) > MAX_BYTES:
+        raise ValueError('Document size invalid')
+    if kind in IMAGE_KINDS:
+        from document_ocr import extract_ocr
+        result = extract_ocr(content, kind)
+    else:
+        try:
+            result = {'text': extract(content, kind), 'method': 'text', 'boxes': [], 'pages': []}
+        except ValueError:
+            if kind != 'pdf':
+                raise
+            from pypdf import PdfReader
+            reader = PdfReader(io.BytesIO(content), strict=True)
+            root = reader.trailer['/Root']
+            if (reader.is_encrypted or root.get('/AcroForm') or root.get('/Names')
+                    or root.get('/OpenAction') or any(p.get('/Annots') for p in reader.pages)):
+                raise ValueError('Unsupported PDF') from None
+            from document_ocr import extract_ocr
+            result = extract_ocr(content, kind)
+    checked(result['text'])
+    return result
+
+
 if __name__ == '__main__':
     try:
         if sys.platform != 'win32':
@@ -86,21 +119,7 @@ if __name__ == '__main__':
             resource.setrlimit(resource.RLIMIT_CPU, (60, 60))
         content = sys.stdin.buffer.read(MAX_BYTES + 1)
         if not content or len(content) > MAX_BYTES: raise ValueError('File size invalid')
-        if sys.argv[1] in ('png', 'jpg', 'jpeg'):
-            from document_ocr import extract_ocr
-            result = extract_ocr(content, sys.argv[1])
-        else:
-            try: result = {'text': extract(content, sys.argv[1]), 'method': 'text', 'boxes': [], 'pages': []}
-            except ValueError:
-                if sys.argv[1] != 'pdf': raise
-                # Only image/text extraction failures may use OCR; reject encrypted/interactive PDFs first.
-                from pypdf import PdfReader
-                reader = PdfReader(io.BytesIO(content), strict=True)
-                root = reader.trailer['/Root']
-                if reader.is_encrypted or root.get('/AcroForm') or root.get('/Names') or root.get('/OpenAction') or any(p.get('/Annots') for p in reader.pages): raise ValueError('Unsupported PDF')
-                from document_ocr import extract_ocr
-                result = extract_ocr(content, sys.argv[1])
-        checked(result['text'])
+        result = extract_document(content, sys.argv[1])
         sys.stdout.write(json.dumps(result, ensure_ascii=True))
     except Exception:
         # Never echo parsing errors: they can contain document content.
