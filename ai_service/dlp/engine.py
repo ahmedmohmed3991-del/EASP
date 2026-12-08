@@ -9,6 +9,7 @@ from typing import Dict, Any, List
 from .recognizers import scan_patterns
 from .canonicalize import canonicalize, map_span
 from .arabic_ner import ArabicNER
+from .encoded import inspect_encoded
 
 
 class DLPEngine:
@@ -40,6 +41,9 @@ class DLPEngine:
             match["text"] = text[start:end]
             raw_matches.append(match)
         raw_matches.extend(self.arabic_ner.scan(text))
+        # A value wrapped in base64, percent-encoding or JSON escapes is reported against the
+        # encoded span, with the encoding and the decode depth that found it.
+        raw_matches.extend(inspect_encoded(text, scan_patterns))
 
         severity_scores = {
             "CRITICAL": 0.95,
