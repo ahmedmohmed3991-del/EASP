@@ -2,7 +2,9 @@
 EASP Phase 2 ML Risk Engine (XGBoost + SHAP Explainability)
 Task T-P13-063 & Proposal Compliance
 Predicts risk fusion action (ALLOW, ESCALATE, BLOCK) and provides
-local mathematical SHAP feature attributions per decision.
+local mathematical SHAP feature attributions per decision. When the installed SHAP cannot
+parse the checkpoint's per-class base score, the decision and probabilities are still
+returned and the attribution is reported as unavailable instead of failing the request.
 """
 
 import os
@@ -39,7 +41,13 @@ class XGBoostRiskEngine:
             raise RuntimeError("Risk model checkpoint is missing")
         self.model = xgb.XGBClassifier()
         self.model.load_model(self.model_path)
-        self.explainer = shap.TreeExplainer(self.model)
+        self.explainer = None
+        self.explainer_error = None
+        try:
+            self.explainer = shap.TreeExplainer(self.model)
+        except Exception as exc:
+            # SHAP cannot parse the per-class base score this multi-class checkpoint stores.
+            self.explainer_error = f"{type(exc).__name__}: {exc}"
 
     def predict_and_explain(self, incident: Dict[str, Any]) -> Dict[str, Any]:
         """
@@ -60,17 +68,18 @@ class XGBoostRiskEngine:
         pred_idx = int(self.model.predict(df_in)[0])
         probs = self.model.predict_proba(df_in)[0]
 
-        # Calculate SHAP local attribution for the chosen class
-        shap_explanation = self.explainer(df_in)
-        raw_shaps = shap_explanation.values[0][:, pred_idx]
-
-        attributions = {
-            feat: round(float(val), 4)
-            for feat, val in zip(self.feature_names, raw_shaps)
-        }
-
-        # Find primary driver
-        primary_driver = max(attributions.items(), key=lambda item: abs(item[1]))[0]
+        # Calculate SHAP local attribution for the chosen class when the explainer is available.
+        attributions: Optional[Dict[str, float]] = None
+        primary_driver: Optional[str] = None
+        if self.explainer is not None:
+            shap_explanation = self.explainer(df_in)
+            raw_shaps = shap_explanation.values[0][:, pred_idx]
+            attributions = {
+                feat: round(float(val), 4)
+                for feat, val in zip(self.feature_names, raw_shaps)
+            }
+            # Find primary driver
+            primary_driver = max(attributions.items(), key=lambda item: abs(item[1]))[0]
 
         latency_ms = round((time.perf_counter() - start) * 1000, 2)
 
@@ -85,6 +94,8 @@ class XGBoostRiskEngine:
             },
             "shap_attributions": attributions,
             "primary_driver": primary_driver,
+            "explanation_status": "available" if self.explainer is not None else "unavailable",
+            "explanation_error": self.explainer_error,
             "latency_ms": latency_ms,
             "engine": "Phase 2 XGBoost + SHAP TreeExplainer"
         }
