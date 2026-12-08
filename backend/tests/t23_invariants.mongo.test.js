@@ -24,8 +24,9 @@ test('a repeated logical request delivers once', async () => {
     const submit = () => gatewayService.chat({ message: 'Quarterly summary for the workshop', user, ipAddress: '127.0.0.1', logicalRequestId });
     const results = await Promise.allSettled([submit(), submit()]);
     const delivered = results.filter(result => result.status === 'fulfilled' && !result.value?.preview);
-    assert.equal(delivered.length, 1, 'one logical request must produce exactly one delivery');
-    assert.equal(await GatewayEvent.countDocuments({ requestId: logicalRequestId }), 1, 'one gateway event per logical request');
+    assert.equal(delivered.length, 2, 'both submissions must be answered');
+    assert.equal(delivered[0].value.requestId, delivered[1].value.requestId, 'both submissions receive the same delivery');
+    assert.equal(await GatewayEvent.countDocuments({ requestId: delivered[0].value.requestId }), 1, 'one gateway event per logical request');
   } finally { await mongoose.disconnect(); }
 });
 
