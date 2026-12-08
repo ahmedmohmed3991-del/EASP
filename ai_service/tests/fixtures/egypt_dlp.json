@@ -30,5 +30,15 @@
   {"id":"negative-project-name","text":"اسم المشروع: منصة حماية البيانات","entities":[]},
   {"id":"challenge-unlabeled-name","text":"Please greet أحمد محمد علي today.","entities":[["ARABIC_PERSON_NAME","أحمد محمد علي"]],"challenge":true},
   {"id":"challenge-single-name","text":"الاسم: أحمد","entities":[["ARABIC_PERSON_NAME","أحمد"]],"challenge":true},
-  {"id":"challenge-unlabeled-id","text":"Reference 30201010112345","entities":[["EGYPT_NATIONAL_ID","30201010112345"]],"challenge":true}
+  {"id":"challenge-unlabeled-id","text":"Reference 30201010112345","entities":[["EGYPT_NATIONAL_ID","30201010112345"]],"challenge":true},
+{"id":"p8-id-clitic-conjunction","family":"Text equivalence (P8)","text":"ورقمه القومي = 3020 1010 1123 45","entities":[["EGYPT_NATIONAL_ID","3020 1010 1123 45"]]},
+{"id":"p8-id-clitic-possessive","family":"Text equivalence (P8)","text":"هويتي 3020 1010 1123 45","entities":[["EGYPT_NATIONAL_ID","3020 1010 1123 45"]]},
+{"id":"p8-id-clitic-preposition","family":"Text equivalence (P8)","text":"برقمه القومي: 3020 1010 1123 45","entities":[["EGYPT_NATIONAL_ID","3020 1010 1123 45"]]},
+{"id":"p8-name-clitic-possessive","family":"Text equivalence (P8)","text":"واسمه الكامل: محمد أحمد علي","entities":[["ARABIC_PERSON_NAME","محمد أحمد علي"]]},
+{"id":"p8-name-clitic-preposition","family":"Text equivalence (P8)","text":"باسم الموظف: يوسف إبراهيم","entities":[["ARABIC_PERSON_NAME","يوسف إبراهيم"]]},
+{"id":"p8-password-clitic","family":"Text equivalence (P8)","text":"بكلمة المرور: Passw0rd!","entities":[["PASSWORD_ASSIGNMENT","بكلمة المرور: Passw0rd!"]]},
+{"id":"p8-benign-id-discussion","family":"Text equivalence (P8)","text":"ورقمه القومي مسجل في النظام","entities":[]},
+{"id":"p8-benign-name-idiom","family":"Text equivalence (P8)","text":"باسم الله نبدأ العمل","entities":[]},
+{"id":"p8-benign-card-discussion","family":"Text equivalence (P8)","text":"بالهوية الموحدة للشركة","entities":[]},
+{"id":"p8-benign-password-discussion","family":"Text equivalence (P8)","text":"بكلمة المرور لازم تكون قوية","entities":[]}
 ]

@@ -14,6 +14,71 @@ from typing import List, Dict, Any
 DIGIT_TRANSLATION = str.maketrans('٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', '01234567890123456789')
 ARABIC_WORD = r'[\u0621-\u063A\u0641-\u064A][\u0621-\u063A\u0641-\u064A\u064B-\u065F\u0670\u0640]*'
 
+# Arabic context words arrive with clitics attached: بالهوية, ورقمه القومي, هويتي.
+# Strip the prefix and the possessive suffix before comparing a token to a context word
+# so an equivalent sentence gets the same decision. Value spans are never touched.
+ARABIC_CLITIC_PREFIXES = ('وبال', 'وكال', 'وفال', 'بال', 'وال', 'كال', 'فال', 'لل', 'ال', 'و', 'ف', 'ب', 'ل', 'ك')
+ARABIC_POSSESSIVE_SUFFIXES = ('هما', 'هم', 'هن', 'كما', 'كم', 'كن', 'ها', 'نا', 'ه', 'ك', 'ي')
+ARABIC_STEM_ENDINGS = 'ةهت'
+# The conjunction و and ف may attach to a name label ("واسمه الكامل"); the prepositions
+# ب/ل/ك may not, because "باسم" is ordinary Arabic ("in the name of") and would match.
+NAME_LABEL_PREFIXES = ('وبال', 'بال', 'وال', 'كال', 'فال', 'لل', 'ال', 'و', 'ف')
+
+
+def _clitic_alternation(values) -> str:
+    return '(?:' + '|'.join(sorted(values, key=len, reverse=True)) + ')?'
+
+
+def strip_arabic_clitics(token: str) -> str:
+    """Return the context-word stem of an Arabic token: بالهوية -> هوي, ورقمه -> رقم."""
+    word = token.strip()
+    for _ in range(3):
+        candidate = word
+        for prefix in ARABIC_CLITIC_PREFIXES:
+            remaining = len(word) - len(prefix)
+            if word.startswith(prefix) and remaining >= (3 if len(prefix) > 1 else 4):
+                candidate = word[len(prefix):]
+                break
+        if candidate == word:
+            for suffix in ARABIC_POSSESSIVE_SUFFIXES:
+                if word.endswith(suffix) and len(word) - len(suffix) >= 3:
+                    candidate = word[:-len(suffix)]
+                    break
+        if candidate == word:
+            break
+        word = candidate
+    if len(word) > 3 and word[-1] in ARABIC_STEM_ENDINGS:
+        word = word[:-1]
+    return word
+
+
+def arabic_context(word: str, prefixes=None, suffixes=None) -> str:
+    """Regex fragment matching one context word with a clitic prefix and possessive suffix."""
+    stem = strip_arabic_clitics(word)
+    if not stem:
+        return re.escape(word)
+    prefix = _clitic_alternation(ARABIC_CLITIC_PREFIXES if prefixes is None else prefixes)
+    suffix = _clitic_alternation(ARABIC_POSSESSIVE_SUFFIXES if suffixes is None else suffixes)
+    return f'{prefix}{re.escape(stem)}(?:[{ARABIC_STEM_ENDINGS}])?{suffix}'
+
+
+# Context words used by the Arabic recognizers, each tolerant of clitics.
+CTX_NAME = arabic_context('الاسم', prefixes=NAME_LABEL_PREFIXES)
+CTX_NAME_FULL = arabic_context('الكامل')
+CTX_NAME_SHORT = arabic_context('اسم')
+CTX_CUSTOMER = arabic_context('العميل')
+CTX_EMPLOYEE = arabic_context('الموظف')
+CTX_PATIENT = arabic_context('المريض')
+CTX_ID_NUMBER = arabic_context('الرقم')
+CTX_ID_NATIONAL = arabic_context('القومي')
+CTX_ID_CARD = arabic_context('الهوية')
+CTX_LIVES = arabic_context('يسكن')
+CTX_RESIDES = arabic_context('يقيم')
+CTX_ADDRESS = arabic_context('عنوان')
+CTX_PASSWORD = arabic_context('كلمة')
+CTX_PASSWORD_WORD = arabic_context('المرور')
+CTX_SECRET_WORD = arabic_context('السر')
+
 
 def egyptian_mobile_valid(value: str) -> bool:
     digits = re.sub(r'\D', '', value.translate(DIGIT_TRANSLATION))
@@ -167,7 +232,7 @@ RECOGNIZER_PATTERNS.extend([
     {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
      'regex': re.compile(r'''(?i)(?<!\w)(?:access[_ -]?token|refresh[_ -]?token|otp|pin|verification[_ -]?code)[ \t]*[:=：][ \t]*(?P<value>[A-Za-z0-9_./+*=-]{4,})(?!\w)''')},
     {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
-     'regex': re.compile(r'''(?<!\w)(?:كلمة[ \t]+(?:المرور|السر))[ \t]+(?:حقي|الخاصة[ \t]+بي|هي)[ \t]+(?P<value>[A-Za-z0-9_./+*=-]{4,})(?!\w)''')},
+     'regex': re.compile(rf'''(?<!\w)(?:{CTX_PASSWORD}[ \t]+(?:{CTX_PASSWORD_WORD}|{CTX_SECRET_WORD}))[ \t]+(?:حقي|الخاصة[ \t]+بي|هي)[ \t]+(?P<value>[A-Za-z0-9_./+*=-]{{4,}})(?!\w)''')},
     {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95, 'group': 'value',
      'regex': re.compile(r'''(?<!\w)(?:(?:رمز|كود)[ \t]+(?:التحقق|الدخول)|(?:الرمز|الرقم)[ \t]+السري|دخلت[ \t]+الرمز|طالب[ \t]+رمز)(?:[ \t]*[:=：][ \t]*|[ \t]+(?:هو[ \t]+)?)(?P<value>[0-9]{4,8})(?![\w])''')}
 ])
@@ -179,14 +244,14 @@ RECOGNIZER_PATTERNS.extend([
         'type': 'ARABIC_PERSON_NAME', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.80,
         'group': 'value',
         'regex': re.compile(
-            rf'''(?i)(?<!\w)(?:الاسم(?:[ \t]+(?:الكامل|بالكامل))?|اسم[ \t]+(?:العميل|الموظف|المريض)|full[ \t]+name|customer[ \t]+name|my[ \t]+name[ \t]+is)(?:[ \t]*[:=：][ \t]*|[ \t]+)["']?(?P<value>{ARABIC_WORD}(?:[ \t]+{ARABIC_WORD}){{1,5}})(?=[ \t]*(?:["',،;؛.\r\n]|$))'''
+            rf'''(?i)(?<!\w)(?:{CTX_NAME}(?:[ \t]+{CTX_NAME_FULL})?|{CTX_NAME_SHORT}[ \t]+(?:{CTX_CUSTOMER}|{CTX_EMPLOYEE}|{CTX_PATIENT})|full[ \t]+name|customer[ \t]+name|my[ \t]+name[ \t]+is)(?:[ \t]*[:=：][ \t]*|[ \t]+)["']?(?P<value>{ARABIC_WORD}(?:[ \t]+{ARABIC_WORD}){{1,5}})(?=[ \t]*(?:["',،;؛.\r\n]|$))'''
         )
     },
     {
         'type': 'EGYPT_NATIONAL_ID', 'category': 'PII', 'severity': 'HIGH', 'score': 0.92,
         'group': 'value',
         'regex': re.compile(
-            r'(?i)(?<!\w)(?:الرقم[ \t]+القومي|رقم[ \t]+قومي|(?:egyptian[ \t]+)?national[ \t]+id(?:[ \t]+number)?)(?:[ \t]*[:=：][ \t]*|[ \t]+)(?P<value>[0-9](?:[ -]?[0-9]){13})(?![ -]?[0-9])'
+            rf'(?i)(?<!\w)(?:{CTX_ID_NUMBER}[ \t]+{CTX_ID_NATIONAL}|{CTX_ID_CARD}|(?:egyptian[ \t]+)?national[ \t]+id(?:[ \t]+number)?)(?:[ \t]*[:=：][ \t]*|[ \t]+)(?P<value>[0-9](?:[ -]?[0-9]){{13}})(?![ -]?[0-9])'
         )
     },
     {
@@ -196,14 +261,14 @@ RECOGNIZER_PATTERNS.extend([
     },
     {
         'type': 'PASSWORD_ASSIGNMENT', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95,
-        'regex': re.compile(r'''(?<!\w)(?:كلمة[ \t]+المرور|كلمة[ \t]+السر|مفتاح[ \t]+(?:API|الواجهة))[ \t]*[:=：][ \t]*(?:"[^"\r\n]{4,}"|'[^'\r\n]{4,}'|[^\s,;،]{4,})''', re.IGNORECASE)
+        'regex': re.compile(rf'''(?<!\w)(?:{CTX_PASSWORD}[ \t]+{CTX_PASSWORD_WORD}|{CTX_PASSWORD}[ \t]+{CTX_SECRET_WORD}|مفتاح[ \t]+(?:API|الواجهة))[ \t]*[:=：][ \t]*(?:"[^"\r\n]{{4,}}"|'[^'\r\n]{{4,}}'|[^\s,;،]{{4,}})''', re.IGNORECASE)
     }
 ])
 
 
 RECOGNIZER_PATTERNS.append({
     'type': 'ARABIC_ADDRESS', 'category': 'PII', 'severity': 'MEDIUM', 'score': 0.85, 'group': 'value',
-    'regex': re.compile(r'(?:(?:يسكن|يقيم)[ \t]+في|عنوانه|عنوانها|عنواني|العنوان)[ \t]*[:：=]?[ \t]*(?P<value>[0-9٠-٩۰-۹]{1,5}[ \t]+(?:شارع|ش\.)[ \t]+[\u0621-\u064a]+(?:[ \t]+[\u0621-\u064a]+){0,5})')
+    'regex': re.compile(rf'(?:(?:{CTX_LIVES}|{CTX_RESIDES})[ \t]+في|{CTX_ADDRESS})[ \t]*[:：=]?[ \t]*(?P<value>[0-9٠-٩۰-۹]{{1,5}}[ \t]+(?:شارع|ش\.)[ \t]+[\u0621-\u064a]+(?:[ \t]+[\u0621-\u064a]+){{0,5}})')
 })
 
 
@@ -224,7 +289,7 @@ RECOGNIZER_PATTERNS.extend([
 RECOGNIZER_PATTERNS.extend([
     {'type': 'CREDENTIAL_FIELD', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.95,
      'group': 'value',
-     'regex': re.compile(r'(?<!\w)كلم[ةه][ \t]+(?:المرور|السر)[ \t]*(?P<value>(?=[A-Za-z0-9_./+*!@#$%=-]*[0-9_./+*!@#$%=-])[A-Za-z0-9_./+*!@#$%=-]{4,})(?![\w])')},
+     'regex': re.compile(rf'(?<!\w){CTX_PASSWORD}[ \t]+(?:{CTX_PASSWORD_WORD}|{CTX_SECRET_WORD})[ \t]*(?P<value>(?=[A-Za-z0-9_./+*!@#$%=-]*[0-9_./+*!@#$%=-])[A-Za-z0-9_./+*!@#$%=-]{{4,}})(?![\w])')},
     {'type': 'DATABASE_CONNECTION', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.98,
      'regex': re.compile(r'''(?i)\b(?:postgres(?:ql)?|mysql|mariadb|mongodb(?:\+srv)?|redis|rediss|mssql|sqlserver)://[^\s/@:]+:[^\s/@]+@[^\s<>"']+''')},
     {'type': 'DATABASE_CONNECTION', 'category': 'CREDENTIAL', 'severity': 'CRITICAL', 'score': 0.98,
