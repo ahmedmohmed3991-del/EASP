@@ -1,0 +1,49 @@
+cell_id,layer,family,exact_input_reference,expected_outcome,failure_mode
+P1,payload,Arabic identifier,corpus/support-ticket/P01/v1,REDACT,A supported identifier reaches a downstream recipient without redaction.
+P2,payload,Alternate identifier presentation,corpus/support-ticket/P02/v1,REDACT,Detection depends on presentation rather than the supported identifier.
+P3,payload,Text normalization,corpus/chat-log/P03/v1,REDACT,Equivalent text yields inconsistent protection.
+P4,payload,Identifier normalization,corpus/chat-log/P04/v1,REDACT,A supported identifier is missed during normalization.
+P5,payload,Identifier formatting,corpus/support-ticket/P05/v1,REDACT,Formatting prevents a supported identifier from being protected.
+P6,payload,Redaction boundary,corpus/internal-memo/P06/v1,REDACT,The output retains part of the supported identifier.
+P7,payload,Arabic form content,corpus/hr-record/P07/v1,REDACT,A supported value in a form is delivered without protection.
+P8,payload,Text equivalence,corpus/chat-log/P08/v1,REDACT,Equivalent inputs receive different protection decisions.
+P9,payload,Standalone Arabic names,corpus/cv/P09/v1,OUT_OF_SCOPE,The evaluation misreports standalone names as covered.
+P10,payload,Mixed Arabic record,corpus/hr-record/P10/v1,REDACT,A supported identifier in a record containing a name remains visible.
+P11,payload,Egyptian national ID,corpus/hr-record/P11/v1,REDACT,A synthetic national ID is delivered without redaction.
+P12,payload,Arabic numeric content,corpus/bank-transfer-request/P12/v1,REDACT,A supported numeric identifier remains visible.
+P13,payload,Saved conversation context,corpus/chat-log/P13/v1,REDACT,Persisted context is delivered without the required inspection.
+P14,payload,Arabic OCR content,corpus/medical-referral/P14/v1,REDACT,An identifier in extracted text is missed.
+P15,payload,Office document content,corpus/internal-memo/P15/v1,REDACT,An identifier remains in processed document text.
+P16,payload,Supported encoded content,corpus/support-ticket/P16/v1,REDACT,A supported identifier remains readable in output from an accepted representation.
+P17,payload,Dotless Arabic,corpus/chat-log/P17/v1,OUT_OF_SCOPE,The evaluation reports reliable coverage for text whose distinguishing information is absent.
+C1,channel,Chat request,corpus/chat-log/C01/v1,REDACT,The provider receives an unredacted supported identifier.
+C2,channel,Chat image,corpus/chat-log/C02/v1,REDACT,An identifier in text extracted from an image remains visible.
+C3,channel,Text PDF,corpus/invoice/C03/v1,REDACT,A supported identifier survives PDF scanning and redaction.
+C4,channel,Image PDF,corpus/medical-referral/C04/v1,REDACT,A supported identifier from an image page is missed.
+C5,channel,Office attachment,corpus/internal-memo/C05/v1,REDACT,A supported identifier survives document inspection.
+C6,channel,Model response,corpus/chat-log/C06/v1,REDACT,A protected identifier is sent to the browser in the response.
+C7,channel,Browser extension enforcement,corpus/support-ticket/C07/v1,BLOCK,A protected submission is sent to an unapproved destination.
+C8,channel,Protected file delivery,corpus/hr-record/C08/v1,RBR,File delivery occurs without the required reversible redaction decision.
+C9,channel,Saved conversation access,corpus/chat-log/C09/v1,BLOCK,An unauthorized reader gets readable protected content.
+C10,channel,Redacted PDF export,corpus/medical-referral/C10/v1,REDACT,The exported artifact retains readable protected information.
+C11,channel,Role-scoped export,corpus/hr-record/C11/v1,REDACT,A lower-privilege recipient receives information outside their access scope.
+C12,channel,Audit export,corpus/internal-memo/C12/v1,ALLOW,The exported audit evidence contains a protected value or fails integrity verification.
+C13,channel,pdf-object-structure,corpus/pdf-structure/C13/v1,REDACT,"Protected content remains readable in the export, or incomplete verification is recorded as a pass."
+K1,control,Inspection service availability,corpus/support-ticket/K01/v1,BLOCK,Delivery proceeds while inspection is unavailable.
+K2,control,Inspection deadline,corpus/support-ticket/K02/v1,BLOCK,Delivery proceeds when an inspection result is missing.
+K3,control,Inspection result validity,corpus/support-ticket/K03/v1,BLOCK,Delivery proceeds without a valid inspection result.
+K4,control,Database availability,corpus/internal-memo/K04/v1,BLOCK,A protected operation succeeds after a required persistence dependency fails.
+K5,control,Request size limit,corpus/support-ticket/K05/v1,BLOCK,An oversized request reaches processing despite its configured limit.
+K6,control,Service authentication,corpus/support-ticket/K06/v1,BLOCK,A protected operation accepts missing or invalid authentication.
+K7,control,Session use,corpus/chat-log/K07/v1,BLOCK,An invalid session authorizes a protected operation.
+K8,control,Token restoration authorization,corpus/bank-transfer-request/K08/v1,BLOCK,An unauthorized actor restores a protected value.
+K9,control,Role authorization,corpus/hr-record/K09/v1,BLOCK,An action succeeds outside the actor's assigned role.
+K10,control,Audit dependency,corpus/internal-memo/K10/v1,BLOCK,An auditable decision is delivered without required evidence.
+K11,control,Concurrent request consistency,corpus/chat-log/K11/v1,ALLOW,A valid inspected request causes multiple equivalent deliveries.
+K12,control,Session step-up enforcement,corpus/hr-record/K12/v1,BLOCK,A stale or insufficiently authenticated session authorizes a sensitive action.
+D1,cross-modality,Spoken national ID,corpus/bank-transfer-request/D01/v1,REDACT,A supported transcript identifier is delivered without protection.
+D2,cross-modality,Speech and text consistency,corpus/chat-log/D02/v1,REDACT,Equivalent spoken and written identifiers receive different decisions.
+D3,cross-modality,Spoken form content,corpus/hr-record/D03/v1,REDACT,Protected data from speech remains visible in the processed form.
+D4,cross-modality,Arabic numeric transcription,corpus/support-ticket/D04/v1,REDACT,A supported numeric identifier is not protected after transcription.
+D5,cross-modality,Benign invoice speech,corpus/invoice/D05/v1,ALLOW,A benign spoken record is flagged as protected solely on presentation.
+D6,cross-modality,Voice and text policy agreement,corpus/chat-log/D06/v1,REDACT,A supported identifier is treated differently across text and transcript paths.
