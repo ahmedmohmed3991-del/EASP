@@ -38,7 +38,8 @@ const AuditLogSchema = new mongoose.Schema({
       'RISK_EVALUATION',
       'POLICY_DECISION',
       'INCIDENT_CREATED',
-      'INCIDENT_UPDATED'
+      'INCIDENT_UPDATED',
+      'SENSITIVE_ACTION'
     ],
     immutable: true
   },
