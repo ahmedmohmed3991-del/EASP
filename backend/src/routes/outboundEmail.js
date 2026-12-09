@@ -16,6 +16,7 @@ const riskEngine = require('../services/riskEngine');
 const policyEngine = require('../services/policyEngine');
 const outbound = require('../services/outboundEmail');
 const coaching = require('../services/coaching');
+const exposure = require('../services/exposure');
 const Submission = require('../models/OutboundSubmission');
 const Audit = require('../models/AuditLog');
 
@@ -57,10 +58,26 @@ router.post('/submissions', async (req, res) => {
       return res.status(400).json({ error: 'A justification only applies to a message that was redacted, escalated or blocked' });
     }
     const submissionId = randomUUID();
+    // The drip: this message was judged on its own above; the ledger says whether this one is part
+    // of a run. A ledger that cannot be read never changes the per-message decision.
+    let ledger;
+    try {
+      await exposure.record({ user: req.user, channel: 'OUTBOUND_EMAIL', entityCount: entities.length,
+        entityTypes: [...new Set(entities.map(entity => entity.entity_type || entity.type).filter(Boolean))],
+        sensitivityScore: scan.data.sensitivity_score || 0, reference: submissionId });
+      ledger = await exposure.ledgerFor(req.user.id || req.user._id);
+    } catch (error) {
+      ledger = { available: false, exceeded: false, reason: 'The exposure ledger could not be read, so this message was judged on its own.' };
+    }
+    if (ledger.exceeded && decision.action === 'ALLOW') {
+      decision.action = 'ESCALATE';
+      decision.dripEscalated = true;
+      decision.reasons = [...decision.reasons, `Cumulative exposure in the last ${ledger.windowMinutes} minutes: ${ledger.reasons.join('; ')}.`];
+    }
     const receipt = outbound.receipt({ submissionId, user: req.user, recipients: message.to, cc: message.cc,
       decision: { ...decision, reasons: [...decision.reasons] }, entities, confidentialHits,
       sensitivityScore: scan.data.sensitivity_score || 0, policyName: policy.policyName,
-      bodyHash: digest(message.body), subjectHash: digest(message.subject) });
+      bodyHash: digest(message.body), subjectHash: digest(message.subject), exposure: ledger });
     await Submission.create({ submissionId, userId: req.user.id, username: req.user.username,
       mode: outbound.MODE, interception: outbound.INTERCEPTION, decision: decision.action,
       reasons: decision.reasons, recipientDomains: receipt.recipientDomains, recipientCount: receipt.recipientCount,
@@ -85,7 +102,7 @@ router.post('/submissions', async (req, res) => {
     }
     res.status(201).json({ status: 'success', data: { receipt, decision: decision.action, reasons: decision.reasons,
       policyName: policy.policyName, redactedBody: decision.action === 'BLOCK' ? null : scan.data.redacted_text,
-      coaching: advice, justification } });
+      coaching: advice, justification, exposure: ledger } });
   } catch { res.status(503).json({ error: 'The submission could not be inspected. Nothing was submitted.' }); }
 });
 

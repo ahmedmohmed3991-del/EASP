@@ -59,7 +59,7 @@ function assess({ entities = [], confidentialHits = [], floor = null, destinatio
   return { action, reasons, destination };
 }
 
-function receipt({ submissionId, user, recipients, cc, decision, entities, confidentialHits, sensitivityScore, policyName, bodyHash, subjectHash }) {
+function receipt({ submissionId, user, recipients, cc, decision, entities, confidentialHits, sensitivityScore, policyName, bodyHash, subjectHash, exposure }) {
   return {
     submissionId,
     mode: MODE,
@@ -76,6 +76,7 @@ function receipt({ submissionId, user, recipients, cc, decision, entities, confi
     policyName: policyName || null,
     subjectHash,
     bodyHash,
+    exposure: exposure || null,
     submittedBy: user.username,
     submittedAt: new Date().toISOString()
   };

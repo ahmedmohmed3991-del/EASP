@@ -8,6 +8,7 @@ const app = require('../src/server');
 const User = require('../src/models/User');
 const Audit = require('../src/models/AuditLog');
 const Submission = require('../src/models/OutboundSubmission');
+const ExposureEvent = require('../src/models/ExposureEvent');
 const ai = require('../src/services/aiServiceClient');
 const confidential = require('../src/services/confidentialDetection');
 const policyEngine = require('../src/services/policyEngine');
@@ -65,6 +66,8 @@ test('the decision follows the content, and only the receipt is kept', () => {
 });
 
 test('the gateway inspects a submitted message and never claims to see a mailbox', async t => {
+  t.mock.method(ExposureEvent, 'create', async value => value);
+  t.mock.method(ExposureEvent, 'find', () => ({ lean: async () => [] }));
   t.mock.method(User, 'findById', async () => employee);
   t.mock.method(Audit, 'logEvent', async () => ({ _id: 'audit-1' }));
   t.mock.method(Submission, 'create', async value => value);

@@ -9,6 +9,7 @@ const app = require('../src/server');
 const User = require('../src/models/User');
 const Audit = require('../src/models/AuditLog');
 const Submission = require('../src/models/OutboundSubmission');
+const ExposureEvent = require('../src/models/ExposureEvent');
 const ai = require('../src/services/aiServiceClient');
 const confidential = require('../src/services/confidentialDetection');
 const policyEngine = require('../src/services/policyEngine');
@@ -59,6 +60,8 @@ test('a justification has to be a real sentence', () => {
 
 test('a justification is appended to the audit chain with its digest', async t => {
   const entries = [];
+  t.mock.method(ExposureEvent, 'create', async value => value);
+  t.mock.method(ExposureEvent, 'find', () => ({ lean: async () => [] }));
   t.mock.method(User, 'findById', async id => (String(id) === analyst._id ? analyst : employee));
   t.mock.method(Audit, 'logEvent', async entry => { entries.push(entry); return { _id: 'audit-77', hash: 'chain-hash', timestamp: new Date('2026-12-09T09:20:00Z') }; });
 
@@ -85,6 +88,8 @@ test('a justification is appended to the audit chain with its digest', async t =
 });
 
 test('the plan endpoint answers for each decision and rejects nonsense', async t => {
+  t.mock.method(ExposureEvent, 'create', async value => value);
+  t.mock.method(ExposureEvent, 'find', () => ({ lean: async () => [] }));
   t.mock.method(User, 'findById', async () => employee);
   const plan = await call('/api/v1/coaching/plan', { decision: 'REDACT', reasons: ['1 personal value.'], channel: 'email' }, employee);
   assert.equal(plan.code, 200);
@@ -95,6 +100,8 @@ test('the plan endpoint answers for each decision and rejects nonsense', async t
 });
 
 test('a reviewer can read the justifications recorded for one submission', async t => {
+  t.mock.method(ExposureEvent, 'create', async value => value);
+  t.mock.method(ExposureEvent, 'find', () => ({ lean: async () => [] }));
   t.mock.method(User, 'findById', async () => analyst);
   const rows = [{ _id: 'audit-77', actionTaken: 'BLOCK', username: 'employee', timestamp: new Date('2026-12-09T09:20:00Z'),
     hash: 'chain-hash', details: { submissionId: 'sub-123', submissionType: 'OUTBOUND_EMAIL', decision: 'BLOCK',
@@ -107,6 +114,8 @@ test('a reviewer can read the justifications recorded for one submission', async
 });
 
 test('a blocked outbound message comes back with coaching and records the justification', async t => {
+  t.mock.method(ExposureEvent, 'create', async value => value);
+  t.mock.method(ExposureEvent, 'find', () => ({ lean: async () => [] }));
   t.mock.method(User, 'findById', async () => employee);
   t.mock.method(Submission, 'create', async value => value);
   t.mock.method(policyEngine, 'evaluatePolicy', async () => ({ action: 'ALLOW', policyName: 'Baseline' }));
