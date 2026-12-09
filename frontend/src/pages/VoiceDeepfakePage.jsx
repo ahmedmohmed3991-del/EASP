@@ -626,10 +626,18 @@ export default function VoiceDeepfakePage() {
 
               <div className="voice-kv-cell">
                 <span>{t('Verdict')}</span>
-                <strong style={{ color: voice?.isSynthetic ? 'var(--danger-color)' : 'var(--success-color)' }}>
-                  {voice?.isSynthetic ? t('AI Deepfake Detected') : t('Authentic Human Voice')}
+                <strong style={{ color: voice?.cannotVerify ? 'var(--warning-color)' : voice?.isSynthetic ? 'var(--danger-color)' : 'var(--success-color)' }}>
+                  {voice?.cannotVerify
+                    ? t('Cannot verify this recording')
+                    : voice?.isSynthetic ? t('AI Deepfake Detected') : t('Authentic Human Voice')}
                 </strong>
               </div>
+              {voice?.cannotVerify && (
+                <div style={{ fontSize: 12, color: 'var(--text-secondary)', display: 'grid', gap: 4 }}>
+                  {(voice.cannotVerifyReasons || []).map(reason => <span key={reason}>{reason}</span>)}
+                  <span style={{ color: 'var(--warning-color)' }}>{t('The score above is not trustworthy for this clip and unlocks nothing.')}</span>
+                </div>
+              )}
 
               {/* Clean Active Engine Breakdown (1 Local Model + 1 Gemini Cloud Model) */}
               <div style={{ display: 'grid', gap: 8 }}>

@@ -71,8 +71,10 @@ export default function AudioAnalysisResults({ result }) {
               <div style={{ fontSize: '0.85rem', color: 'var(--text-secondary)', display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 <div>
                   <strong>Model prediction:</strong>{' '}
-                  <span style={{ fontWeight: 600, color: result.voiceAnalysis?.isSynthetic ? 'var(--danger-color)' : 'var(--success-color)' }}>
-                    {result.voiceAnalysis?.isSynthetic ? 'Flagged as synthetic' : 'Not flagged as synthetic'}
+                  <span style={{ fontWeight: 600, color: result.voiceAnalysis?.cannotVerify ? 'var(--warning-color)' : result.voiceAnalysis?.isSynthetic ? 'var(--danger-color)' : 'var(--success-color)' }}>
+                    {result.voiceAnalysis?.cannotVerify
+                      ? 'Cannot verify this recording'
+                      : result.voiceAnalysis?.isSynthetic ? 'Flagged as synthetic' : 'Not flagged as synthetic'}
                   </span>
                 </div>
                 <div><strong>Inference Mode:</strong> {result.voiceAnalysis?.inferenceMode || 'DSP Acoustic Analysis'}</div>

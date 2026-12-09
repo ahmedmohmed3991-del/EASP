@@ -11,6 +11,7 @@ const { apiLimiter } = require('../middleware/rateLimiter');
 const aiClient = require('../services/aiServiceClient');
 const contract = require('../services/aiContract');
 const riskEngine = require('../services/riskEngine');
+const voiceQuality = require('../services/voiceQuality');
 const policyEngine = require('../services/policyEngine');
 const tokenService = require('../services/tokenService');
 const { safeEntities, protectText } = require('../services/dlpOutput');
@@ -175,6 +176,17 @@ router.post(
       }
 
       const voiceScore = pipelineData.voice_deepfake?.spoof_score || 0.0;
+      // A clip that is too short, noisy or distorted has no trustworthy score: it gets CANNOT_VERIFY
+      // instead of being reported as a clean voice, and it keeps a risk floor so nothing opens on it.
+      const audioQuality = voiceQuality.assess({
+        buffer: req.file.buffer,
+        durationSeconds: pipelineData.transcription?.duration_seconds ?? pipelineData.voice_deepfake?.duration_seconds
+      });
+      const voiceVerdict = voiceQuality.resolveVerdict({
+        pipelineVerdict: pipelineData.voice_deepfake?.verdict || (pipelineData.voice_deepfake?.is_deepfake ? 'AI_DEEPFAKE' : 'AUTHENTIC_HUMAN'),
+        spoofScore: voiceScore,
+        quality: audioQuality
+      });
       const transcript = pipelineData.transcription?.transcript || '';
       const socialScore = pipelineData.social_engineering?.social_engineering_score || 0.0;
       const dlpData = pipelineData.dlp || { sensitivity_score: 0.0, entities: [], mappings: [] };
@@ -182,7 +194,7 @@ router.post(
 
       // If an executive profile was checked, fuse the higher of RawNet2 spoof score vs Impersonation discrepancy
       const impersonationRisk = freqProfileData?.evaluation?.impersonation_risk_score ?? 0.0;
-      const effectiveVoiceScore = Math.max(voiceScore, impersonationRisk);
+      const effectiveVoiceScore = Math.max(voiceVerdict.voiceScore, impersonationRisk);
 
       // Step 2: Store any detected DLP tokens from the transcription
       await persistDlpMappings(dlpData.mappings, user.id);
@@ -208,7 +220,9 @@ router.post(
         riskLevel: riskAssessment.level,
         dlpFindings: dlpData.entities,
         contributingFactors: riskAssessment.contributingFactors,
-        source: 'CALL_ANALYSIS'
+        source: 'CALL_ANALYSIS',
+        // A recording we could not judge is escalated for a human decision; it never reads as a clean pass.
+        classification: voiceVerdict.cannotVerify ? { action: 'ESCALATE' } : null
       });
 
       res.status(200).json({
@@ -216,7 +230,9 @@ router.post(
         data: {
           action: policyDecision.action,
           policyTriggered: isFreqMismatch ? `${policyDecision.policyName} (Acoustic Frequency Discrepancy)` : policyDecision.policyName,
-          policyReason: isFreqMismatch ? freqProfileData.evaluation.explanation : 'Automated security policy evaluation complete.',
+          policyReason: voiceVerdict.cannotVerify
+            ? `The voice could not be verified: ${voiceVerdict.reasons.join(' ')}`
+            : isFreqMismatch ? freqProfileData.evaluation.explanation : 'Automated security policy evaluation complete.',
           risk: {
             scoringProfile: riskAssessment.scoringProfile,
             score: riskAssessment.fusedRisk,
@@ -230,8 +246,10 @@ router.post(
           voiceDeepfake: {
             spoofScore: voiceScore,
             rawSpoofScore: pipelineData.voice_deepfake?.raw_spoof_score ?? null,
-            isDeepfake: pipelineData.voice_deepfake?.is_deepfake || false,
-            verdict: pipelineData.voice_deepfake?.verdict || (pipelineData.voice_deepfake?.is_deepfake ? 'AI_DEEPFAKE' : 'AUTHENTIC_HUMAN'),
+            isDeepfake: voiceVerdict.cannotVerify ? false : (pipelineData.voice_deepfake?.is_deepfake || false),
+            verdict: voiceVerdict.verdict,
+            cannotVerify: voiceVerdict.cannotVerify,
+            quality: { ...audioQuality.metrics, measured: audioQuality.measured, reasons: audioQuality.reasons },
             inferenceEngine: pipelineData.voice_deepfake?.inference_engine || 'Wav2Vec2-XLSR-Large',
             confidence: pipelineData.voice_deepfake?.confidence || 'MODERATE',
             decisionPolicy: pipelineData.voice_deepfake?.decision_policy || 'SINGLE_BEST_LOCAL_XLSR',

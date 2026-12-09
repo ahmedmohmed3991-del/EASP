@@ -17,6 +17,8 @@ export function normalizeAudioAnalysis(raw) {
       rawSpoofScore: voice.rawSpoofScore ?? null,
       isSynthetic: voice.isDeepfake ?? legacyVoice.isSynthetic ?? false,
       verdict: voice.verdict || ((voice.isDeepfake ?? legacyVoice.isSynthetic) ? 'AI_DEEPFAKE' : 'AUTHENTIC_HUMAN'),
+      cannotVerify: voice.cannotVerify === true || voice.verdict === 'CANNOT_VERIFY',
+      cannotVerifyReasons: voice.quality?.reasons || [],
       confidence: voice.confidence || 'MODERATE',
       decisionPolicy: voice.decisionPolicy || 'SINGLE_BEST_LOCAL_XLSR',
       inferenceMode: voice.inferenceEngine ?? legacyVoice.inferenceMode ?? 'Wav2Vec2-XLSR-Large',
