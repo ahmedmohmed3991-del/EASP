@@ -20,6 +20,7 @@ async function evaluatePolicy({
   contributingFactors = {},
   source = 'PROMPT_SCAN',
   destination = 'local',
+  classification = null,
   deferIncident = false
 }) {
   // Query all active policies sorted by priority (lowest number = highest priority)
@@ -31,7 +32,10 @@ async function evaluatePolicy({
   const decision = injectionFindings.length ? { action: 'BLOCK', policyName: 'Prompt injection protection',
     requireDlpRedaction: true, reason: 'Prompt injection signals are always blocked', policyId: null }
     : decide(policies, { userRole, source, destination, riskScore, dlpFindings });
-  const enforcedAction = decision.action, requireDlpRedaction = decision.requireDlpRedaction;
+  // The destination matrix is a floor: a matched rule may tighten it, never weaken it.
+  const classificationFloor = classification?.action || null;
+  const enforcedAction = require('./destinationPolicy').raise(decision.action, classificationFloor);
+  const requireDlpRedaction = decision.requireDlpRedaction;
   const selectedPolicy = policies.find(p => p.name === decision.policyName);
 
   // 1. Immutable Audit Logging with SHA-256 hash chaining
@@ -46,6 +50,10 @@ async function evaluatePolicy({
     riskLevel,
     details: {
       source,
+      destination,
+      classification: classification?.label || null,
+      classificationReason: classification?.reason || null,
+      classificationFloor,
       policyName: decision.policyName,
       injectionFindings,
       dlpCount: dlpFindings ? dlpFindings.length : 0,
@@ -85,6 +93,9 @@ async function evaluatePolicy({
     policyId: decision.policyId,
     reason: decision.reason,
     action: enforcedAction,
+    classification: classification?.label || null,
+    destination,
+    classificationFloor,
     policyName: decision.policyName,
     riskScore,
     riskLevel,

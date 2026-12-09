@@ -9,6 +9,8 @@ const GatewayEvent = require('../models/GatewayEvent');
 const AuditLog = require('../models/AuditLog');
 const incidents = require('./gatewayIncidentService');
 const confidential = require('./confidentialDetection');
+const documentClassification = require('./documentClassification');
+const destinationPolicy = require('./destinationPolicy');
 const injection = require('./promptInjection');
 
 class GatewayError extends Error {
@@ -102,11 +104,15 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
     }
     const nlp = await ai.classifyNlp(message);
     if (!nlp.success || !contract.nlp(nlp.data)) throw new GatewayError('Threat analysis unavailable. Nothing was sent.');
+    // Classification comes from the content; the floor comes from where it is going.
+    const classification = documentClassification.classify(message, input.entities, []);
+    const classificationAction = destinationPolicy.decide(classification, input.entities, config.destination);
     assessment = risk.calculateRisk({ socialScore: nlp.data.social_engineering_score,
       dlpScore: input.sensitivity_score, isVoiceApplicable: false });
     const decision = await policy.evaluatePolicy({ userId: user.id, username: user.username,
       userRole: user.role, ipAddress, riskScore: assessment.fusedRisk, riskLevel: assessment.level,
-      dlpFindings: input.entities, contributingFactors: assessment.contributingFactors, source, destination: config.destination, deferIncident: true });
+      dlpFindings: input.entities, contributingFactors: assessment.contributingFactors, source, destination: config.destination, deferIncident: true,
+      classification: { ...classification, action: classificationAction } });
     matchedPolicy = decision.policyName;
     const exception = approval && approval.userId.toString() === user.id.toString() &&
       approval.policyFingerprint === decision.policyFingerprint && approval.policyName === decision.policyName &&
@@ -120,6 +126,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
       await emit('INPUT_BLOCKED', decision.action === 'ESCALATE' ? 'ESCALATE' : 'BLOCK', 'Security policy stopped delivery', input);
       return { requestId, action: decision.action, forwarded: false, reply: null, policyName: matchedPolicy,
         inputEntityCount: input.entities.length, entityTypes: [...new Set(input.entities.map(e => e.entity_type))],
+        classification: { label: classification.label, reason: classification.reason, destination: config.destination, floor: classificationAction },
         policyFingerprint: decision.policyFingerprint, destination: config.destination, model: config.model,
         reviewEligible: source === 'CHAT' && !!decision.policyFingerprint && !!decision.policyId,
         reviewPreview: input.redacted_text, reason: 'Security policy stopped this request.' };
@@ -132,6 +139,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
         protectedPrompt: input.redacted_text, inputEntityCount: input.entities.length,
         entityTypes: [...new Set(input.entities.map(e => e.entity_type))],
         inputEntities: input.entities.map(e => ({ type: e.entity_type, start: e.start, end: e.end })),
+        classification: { label: classification.label, reason: classification.reason, destination: config.destination, floor: classificationAction },
         policyName: matchedPolicy, reason: 'Content inspected. No model call was made.' };
     }
     let deliveryPrompt = input.redacted_text;
@@ -193,6 +201,7 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
       protectedPrompt: input.redacted_text, inputEntityCount: input.entities.length,
       inputEntities: input.entities.map(e => ({ type: e.entity_type, start: e.start, end: e.end })),
       outputEntityCount: output.entities.length, entityTypes: [...new Set(input.entities.map(e => e.entity_type))], policyName: matchedPolicy, model: config.model, durationMs: Date.now() - started,
+      classification: { label: classification.label, reason: classification.reason, destination: config.destination, floor: classificationAction },
       outputProtection: { inspected: true, action: output.has_sensitive_data ? 'REDACT' : 'ALLOW', entityCount: output.entities.length },
       reason: action === 'REDACT' ? 'Delivered with data protection' : 'Delivered after security inspection' };
   } catch (error) {

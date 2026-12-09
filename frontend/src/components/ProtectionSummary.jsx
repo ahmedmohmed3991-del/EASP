@@ -10,6 +10,7 @@ export default function ProtectionSummary({ result }) {
     <div><span>{t('Sensitive fields detected')}</span><strong>{count}</strong></div>
     <div><span>{t('AI delivery')}</span><strong>{t(result.forwarded ? 'Attempted' : 'Not sent')}</strong></div>
     <div><span>{t('Reply protection')}</span><strong>{t(result.outputProtection?.inspected ? 'Inspected' : 'No released reply')}</strong></div>
+    {result.classification?.label && <div><span>{t('Classification')}</span><strong>{t(result.classification.label)} · {t(result.classification.destination === 'external' ? 'external destination' : 'local destination')}</strong></div>}
     {!!types.length && <p className="protection-types">{types.map(type => <span key={type}>{type.replaceAll('_', ' ')}</span>)}</p>}
   </div><ProtectionEvidence result={result} /></>;
 }
