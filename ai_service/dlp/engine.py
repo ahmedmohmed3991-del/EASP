@@ -10,11 +10,13 @@ from .recognizers import scan_patterns
 from .canonicalize import canonicalize, map_span
 from .arabic_ner import ArabicNER
 from .encoded import inspect_encoded
+from .exact import ExactMatcher
 
 
 class DLPEngine:
     def __init__(self):
         self.arabic_ner = ArabicNER()
+        self.exact = ExactMatcher()
 
     def scan_and_redact(self, text: str) -> Dict[str, Any]:
         """
@@ -36,6 +38,13 @@ class DLPEngine:
         canonical_text, offsets = canonicalize(text)
         raw_matches = []
         for match in scan_patterns(canonical_text) if canonical_text else []:
+            start, end = map_span(offsets, match["start"], match["end"], len(text))
+            match["start"], match["end"] = start, end
+            match["text"] = text[start:end]
+            raw_matches.append(match)
+        # Registered identifiers match literally, on the same canonical text and with the same
+        # mapping back to what the user typed.
+        for match in self.exact.scan(canonical_text) if canonical_text else []:
             start, end = map_span(offsets, match["start"], match["end"], len(text))
             match["start"], match["end"] = start, end
             match["text"] = text[start:end]

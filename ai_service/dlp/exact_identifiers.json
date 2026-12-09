@@ -1,0 +1,406 @@
+{
+ "synthetic": true,
+ "note": "Synthetic identifiers for exact data matching. No real person, account, device or contract is represented.",
+ "identifiers": [
+  {
+   "value": "NUV-EMP-0001",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0002",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0003",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0004",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0005",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0006",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0007",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0008",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0009",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0010",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0011",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0012",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0013",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0014",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0015",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0016",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0017",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0018",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0019",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0020",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0021",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0022",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0023",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0024",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-EMP-0025",
+   "label": "EMPLOYEE_ID"
+  },
+  {
+   "value": "NUV-ACC-0001",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0002",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0003",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0004",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0005",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0006",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0007",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0008",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0009",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0010",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0011",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0012",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0013",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0014",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0015",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0016",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0017",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0018",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0019",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0020",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0021",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0022",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0023",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0024",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-ACC-0025",
+   "label": "ACCOUNT"
+  },
+  {
+   "value": "NUV-DEV-0001",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0002",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0003",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0004",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0005",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0006",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0007",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0008",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0009",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0010",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0011",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0012",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0013",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0014",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0015",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0016",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0017",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0018",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0019",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0020",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0021",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0022",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0023",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0024",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-DEV-0025",
+   "label": "DEVICE"
+  },
+  {
+   "value": "NUV-CON-0001",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0002",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0003",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0004",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0005",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0006",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0007",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0008",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0009",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0010",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0011",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0012",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0013",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0014",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0015",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0016",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0017",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0018",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0019",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0020",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0021",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0022",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0023",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0024",
+   "label": "CONTRACT"
+  },
+  {
+   "value": "NUV-CON-0025",
+   "label": "CONTRACT"
+  }
+ ]
+}
