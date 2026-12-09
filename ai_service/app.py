@@ -72,6 +72,7 @@ transcriber = _init_engine(
 social_detector = SocialEngineeringDetector()
 xgb_risk_engine = _init_engine("risk_engine", "XGBoostRiskEngine")
 caller_behaviour = importlib.import_module("risk_engine.behaviour")
+enrolment_integrity = importlib.import_module("enrollment_integrity")
 gemini_engine = GeminiAudioDefenseEngine()
 
 # Prevent concurrent heavy audio inference from starving event loop / OOMing CPU
@@ -751,6 +752,28 @@ def risk_evaluate_ml(request: MLRiskEvaluateRequest):
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"XGBoost risk inference failed: {str(e)}")
+
+
+class EnrollmentIntegrityRequest(BaseModel):
+    clean: List[Dict[str, float]] = Field(default_factory=list)
+    compressed: List[Dict[str, float]] = Field(default_factory=list)
+    cohort: List[Dict[str, float]] = Field(default_factory=list)
+    samples: Optional[int] = None
+    duration_seconds: Optional[float] = Field(None, ge=0.0)
+
+
+@app.post("/enrollment/integrity")
+def enrollment_integrity(request: EnrollmentIntegrityRequest):
+    """
+    Reports whether an enrolled voice profile survives telephone compression, or must be abstained from.
+    """
+    try:
+        result = enrolment_integrity.assess(clean=request.clean, compressed=request.compressed,
+                                            cohort=request.cohort, samples=request.samples,
+                                            duration_seconds=request.duration_seconds)
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error))
+    return {"status": "success", "data": result}
 
 
 @app.post("/risk/behaviour")
