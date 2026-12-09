@@ -15,17 +15,29 @@ function prepare({ name, kind, text }) {
   for (let i = 0; i <= tokens.length - windowSize; i++) hashes.add(hash(tokens.slice(i, i + windowSize).map(t => t.word)));
   return { name: name.trim(), kind, windowSize, hashes: [...hashes], fingerprintCount: hashes.size, isActive: true };
 }
+// Every matching window is counted, not just the first, so a hit can say which registered source the
+// passage came from and how much of that source it reproduces. `start` and `end` still point at the
+// first matching window, so existing redaction and highlighting keep working.
 function detect(text, rules) {
   const tokens = tokenize(text), hits = [];
   for (const rule of rules) {
     const signatures = new Set(rule.hashes), size = rule.windowSize;
     if (!rule.isActive || !Number.isInteger(size) || size < 1 || size > 20) continue;
+    const matched = new Set();
+    let first = -1;
     for (let i = 0; i <= tokens.length - size; i++) {
-      if (!signatures.has(hash(tokens.slice(i, i + size).map(t => t.word)))) continue;
-      hits.push({ ruleId: String(rule._id || ''), entity_type: rule.kind === 'DOCUMENT' ? 'CONFIDENTIAL_DOCUMENT' : 'CONFIDENTIAL_PHRASE', category: 'CONFIDENTIAL',
-        start: Array.from(text.slice(0, tokens[i].start)).length, end: Array.from(text.slice(0, tokens[i + size - 1].end)).length });
-      break;
+      const signature = hash(tokens.slice(i, i + size).map(t => t.word));
+      if (!signatures.has(signature)) continue;
+      matched.add(signature);
+      if (first < 0) first = i;
     }
+    if (first < 0) continue;
+    const total = Number.isInteger(rule.fingerprintCount) && rule.fingerprintCount > 0 ? rule.fingerprintCount : signatures.size;
+    hits.push({ ruleId: String(rule._id || ''), ruleName: rule.name || null, kind: rule.kind,
+      entity_type: rule.kind === 'DOCUMENT' ? 'CONFIDENTIAL_DOCUMENT' : 'CONFIDENTIAL_PHRASE', category: 'CONFIDENTIAL',
+      start: Array.from(text.slice(0, tokens[first].start)).length, end: Array.from(text.slice(0, tokens[first + size - 1].end)).length,
+      matchedWindows: matched.size, sourceWindows: total,
+      coverage: total > 0 ? Number((matched.size / total).toFixed(4)) : 0 });
   }
   return hits;
 }

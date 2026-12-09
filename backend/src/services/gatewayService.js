@@ -13,6 +13,12 @@ const documentClassification = require('./documentClassification');
 const destinationPolicy = require('./destinationPolicy');
 const injection = require('./promptInjection');
 
+// Name the registered source so the reader knows which document the passage came from.
+function describeSources(hits) {
+  const named = hits.filter(h => h.ruleName).map(h => `${h.ruleName}${h.coverage ? ` (${Math.round(h.coverage * 100)}% of it)` : ''}`);
+  return named.length ? ` from ${named.join(', ')}` : '';
+}
+
 class GatewayError extends Error {
   constructor(message, statusCode = 503) { super(message); this.statusCode = statusCode; }
 }
@@ -100,7 +106,9 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
       await emit('INPUT_BLOCKED', 'BLOCK', 'Registered confidential content cannot be shared', { entities: confidentialHits, sensitivity_score: 1 });
       return { requestId, action: 'BLOCK', forwarded: false, reply: null, policyName: matchedPolicy,
         inputEntityCount: confidentialHits.length, inputEntities: confidentialHits.map(h => ({ type: h.entity_type, start: h.start, end: h.end })),
-        entityTypes: [...new Set(confidentialHits.map(h => h.entity_type))], reason: 'Registered confidential content detected. Remove it before sharing.' };
+        entityTypes: [...new Set(confidentialHits.map(h => h.entity_type))],
+        sources: confidentialHits.map(h => ({ name: h.ruleName, kind: h.kind, coverage: h.coverage })),
+        reason: `Registered confidential content detected${describeSources(confidentialHits)}. Remove it before sharing.` };
     }
     const nlp = await ai.classifyNlp(message);
     if (!nlp.success || !contract.nlp(nlp.data)) throw new GatewayError('Threat analysis unavailable. Nothing was sent.');
@@ -192,7 +200,9 @@ async function chatCore({ message, user, ipAddress, preview = false, source = 'C
       matchedPolicy = 'Confidential content protection';
       assessment = { fusedRisk: 1, level: 'CRITICAL' };
       await emit('OUTPUT_BLOCKED', 'BLOCK', 'AI reply matched registered confidential content and was withheld', { entities: outputConfidential, sensitivity_score: 1 });
-      return { requestId, action: 'BLOCK', forwarded: true, reply: null, policyName: matchedPolicy, reason: 'AI reply withheld because it matched registered confidential content.' };
+      return { requestId, action: 'BLOCK', forwarded: true, reply: null, policyName: matchedPolicy,
+        sources: outputConfidential.map(h => ({ name: h.ruleName, kind: h.kind, coverage: h.coverage })),
+        reason: `AI reply withheld because it matched registered confidential content${describeSources(outputConfidential)}.` };
     }
     const action = input.has_sensitive_data || output.has_sensitive_data || decision.action === 'REDACT' ? 'REDACT' : 'ALLOW';
     await emit(output.has_sensitive_data ? 'OUTPUT_REDACTED' : 'COMPLETED', action,
