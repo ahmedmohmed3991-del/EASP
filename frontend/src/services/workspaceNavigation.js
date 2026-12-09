@@ -1,4 +1,4 @@
-const shared = new Set(['secure-chat', 'prompt-scanner', 'voice-deepfake', 'approvals', 'account-security', 'protection-scope', 'system-status']);
+const shared = new Set(['secure-chat', 'prompt-scanner', 'voice-deepfake', 'approvals', 'outbound-email', 'account-security', 'protection-scope', 'system-status']);
 const analyst = new Set(['endpoint-devices', 'detection-quality', 'evaluation-lab', 'live-activity', 'incident-desk', 'audit-chain', 'policy-engine', 'platform-metrics']);
 export function readRoute(hash, role, demoEnabled = false) {
   const params = new URLSearchParams((hash || '').replace(/^#/, ''));

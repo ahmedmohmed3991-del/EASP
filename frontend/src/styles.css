@@ -675,3 +675,10 @@ html[dir="rtl"] .conversational-workspace .user-message { border-radius:20px 20p
 .voice-transcript-box { padding: 14px 16px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-primary); line-height: 1.75; min-height: 84px; max-height: 180px; overflow-y: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
 .voice-model-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 12px; border: 1px solid var(--border-color); border-radius: 8px; background: var(--bg-primary); }
 @media (max-width: 600px) { .voice-kv-grid { grid-template-columns: 1fr; } .voice-profile-row { flex-direction: column; } }
+
+/* Outbound email check: decision tone, the receipt table, and the protected body. */
+.pill-warning { background: #3d3421; color: var(--warning-color); }
+.receipt-list { display: grid; grid-template-columns: max-content 1fr; gap: 6px 18px; margin: 0; font-size: 13px; }
+.receipt-list dt { color: var(--text-secondary); }
+.receipt-list dd { margin: 0; }
+.protected-text { white-space: pre-wrap; word-break: break-word; background: var(--bg-surface-elevated); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 12px; font-size: 13px; margin: 0; }

@@ -18,6 +18,7 @@ import AcceptInvitePage from './pages/AcceptInvitePage.jsx';
 import EndpointDevicesPage from './pages/EndpointDevicesPage.jsx';
 import DetectionQualityPage from './pages/DetectionQualityPage.jsx';
 import ApprovalsPage from './pages/ApprovalsPage.jsx';
+import OutboundEmailPage from './pages/OutboundEmailPage.jsx';
 import EvaluationLabPage from './pages/EvaluationLabPage.jsx';
 import AccountSecurityPage from './pages/AccountSecurityPage.jsx';
 import DemoPage from './pages/DemoPage.jsx';
@@ -92,6 +93,7 @@ function Workspace() {
     'protection-scope': ['Protection coverage', 'Understand what each channel protects and where review is still needed.', 'shield'],
     'demo': ['Graduation demo', 'Present four guided security scenarios using fictional data.', 'shield'],
     'approvals': ['Submission reviews', 'Review policy exceptions and use approved submissions.', 'policy'],
+    'outbound-email': ['Outbound email', 'Check a message you are about to send for sensitive content before it leaves.', 'shield'],
     'evaluation-lab': ['Evaluation lab', 'Measure detection quality with repeatable security tests.', 'chart'],
     'account-security': ['Account security', 'Protect sign-in and sensitive actions with an authenticator.', 'lock'],
     'endpoint-devices': ['Devices and files', 'Follow automatic file inspections and device health.', 'shield'],
@@ -133,6 +135,7 @@ function Workspace() {
           {navItem('prompt-scanner', 'Prompt security')}
           {navItem('voice-deepfake', 'Voice intelligence')}
           {navItem('approvals', 'Submission reviews')}
+          {navItem('outbound-email', 'Outbound email')}
           {isAnalystOrAdmin && <>
             <div className="nav-section-label">{t("Security operations")}</div>
             {navItem('live-activity', 'Live activity')}
@@ -168,6 +171,7 @@ function Workspace() {
         <PageBoundary key={activeTab}>
         {activeTab === 'protection-scope' && <ProtectionScopePage />}
         {activeTab === 'approvals' && <ApprovalsPage currentUser={currentUser} />}
+        {activeTab === 'outbound-email' && <OutboundEmailPage />}
         {activeTab === 'evaluation-lab' && isAnalystOrAdmin && <EvaluationLabPage />}
         {activeTab === 'account-security' && <AccountSecurityPage onUserChanged={setLocalCurrentUser} />}
         {activeTab === 'prompt-scanner' && <PromptScannerPage currentUser={currentUser} />}

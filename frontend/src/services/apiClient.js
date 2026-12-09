@@ -95,6 +95,11 @@ export const approvalApi = {
   review: (id, decision, minutes) => request(`/api/v1/approvals/${id}/review`, { method: 'POST', body: { decision, minutes } }),
   use: id => request(`/api/v1/approvals/${id}/use`, { method: 'POST', body: {} })
 };
+export const outboundEmailApi = {
+  info: signal => request('/api/v1/outbound-email', { signal }),
+  submit: body => request('/api/v1/outbound-email/submissions', { method: 'POST', body }),
+  list: signal => request('/api/v1/outbound-email/submissions', { signal })
+};
 export const evaluationApi = {
   voiceBatch: body => request('/api/v1/evaluation/voice-batch', { method: 'POST', body }),
   list: signal => request('/api/v1/evaluation', { signal }),
