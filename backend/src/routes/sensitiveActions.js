@@ -5,6 +5,7 @@ const { rateLimit } = require('express-rate-limit');
 const SensitiveAction = require('../models/SensitiveAction');
 const Audit = require('../models/AuditLog');
 const rules = require('../services/sensitiveAction');
+const adaptiveMfa = require('../services/adaptiveMfa');
 const { authenticateJWT } = require('../middleware/auth');
 const { authorizeRoles } = require('../middleware/rbac');
 
@@ -32,6 +33,7 @@ router.post('/', async (req, res) => {
     if (body.reference !== undefined && (typeof body.reference !== 'string' || body.reference.length > 120)) return res.status(400).json({ error: 'Keep the reference under 120 characters' });
     if (body.voiceScore !== undefined && (!Number.isFinite(body.voiceScore) || body.voiceScore < 0 || body.voiceScore > 1)) return res.status(400).json({ error: 'Voice score must be between 0 and 1' });
     const protection = rules.lockRequest({ action: body.action, voice: { verdict: body.voiceVerdict, score: body.voiceScore } });
+    const mfaRequirement = adaptiveMfa.requirementFor({ voiceScore: protection.voiceScore, verdict: protection.voiceVerdict });
     const row = new SensitiveAction({ requesterId: req.user.id, requester: req.user.username, action: body.action,
       reference: body.reference || '', voiceVerdict: protection.voiceVerdict, voiceScore: protection.voiceScore,
       status: protection.status, expiresAt: new Date(Date.now() + 24 * 3600000) });
@@ -39,7 +41,7 @@ router.post('/', async (req, res) => {
     await Audit.logEvent({ eventType: 'SENSITIVE_ACTION', userId: req.user.id, username: req.user.username,
       userRole: req.user.role, ipAddress: req.ip, actionTaken: 'BLOCK', riskScore: protection.voiceScore || 0,
       details: { step: 'LOCKED', actionId: String(row._id), action: body.action, voiceVerdict: protection.voiceVerdict } });
-    res.status(201).json({ data: view(row), protection });
+    res.status(201).json({ data: view(row), protection, mfaRequirement });
   } catch { res.status(503).json({ error: 'Protected action unavailable. Nothing was executed.' }); }
 });
 
@@ -61,6 +63,9 @@ router.post('/:id/authorize', authorizeRoles('Analyst', 'Administrator'), async 
         ipAddress: req.ip, actionTaken: 'BLOCK', details: { step: 'REJECTED', actionId: String(row._id), action: row.action } });
       return res.json({ data: view(row) });
     }
+    const requirement = adaptiveMfa.requirementFor({ voiceScore: row.voiceScore, verdict: row.voiceVerdict });
+    const stepUp = adaptiveMfa.satisfied({ requirement, mfaEnabled: req.user.mfaEnabled, mfaAt: req.user.mfaAt });
+    if (!stepUp.ok) return res.status(403).json({ error: stepUp.reason, code: stepUp.code, requirement });
     const decision = rules.authorize({ requester: { id: row.requesterId }, authorizer: { id: req.user.id, role: req.user.role }, minutes: body.minutes });
     if (!decision.ok) return res.status(403).json({ error: decision.reason });
     row.status = 'AUTHORIZED'; row.authorizerId = req.user.id; row.authorizer = req.user.username;

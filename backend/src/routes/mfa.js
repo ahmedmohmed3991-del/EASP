@@ -8,10 +8,18 @@ const { generateTokens } = require('../controllers/authController');
 const totp = require('../services/totp');
 const sealed = require('../services/sealedValue');
 const { consume } = require('../services/mfaService');
+const adaptiveMfa = require('../services/adaptiveMfa');
 const router = express.Router();
 router.use(authenticateJWT, rateLimit({ windowMs: 15 * 60000, limit: 15, keyGenerator: req => req.user.id, standardHeaders: 'draft-8', legacyHeaders: false }));
 router.use((req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
 router.get('/', async (req, res) => res.json({ data: { enabled: req.user.mfaEnabled, fresh: req.user.mfaEnabled && Date.now() - req.user.mfaAt < 300000 } }));
+router.get('/requirement', (req, res) => {
+  const score = req.query.voiceScore === undefined ? null : Number(req.query.voiceScore);
+  const verdict = typeof req.query.verdict === 'string' ? req.query.verdict : null;
+  if (score !== null && (!Number.isFinite(score) || score < 0 || score > 1)) return res.status(400).json({ error: 'Voice score must be between 0 and 1' });
+  const requirement = adaptiveMfa.requirementFor({ voiceScore: score, verdict });
+  res.json({ data: { requirement, satisfied: adaptiveMfa.satisfied({ requirement, mfaEnabled: req.user.mfaEnabled, mfaAt: req.user.mfaAt }) } });
+});
 router.post('/:action', async (req, res) => {
   try {
     const { action } = req.params;
