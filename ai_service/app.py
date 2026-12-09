@@ -71,6 +71,7 @@ transcriber = _init_engine(
 )
 social_detector = SocialEngineeringDetector()
 xgb_risk_engine = _init_engine("risk_engine", "XGBoostRiskEngine")
+caller_behaviour = importlib.import_module("risk_engine.behaviour")
 gemini_engine = GeminiAudioDefenseEngine()
 
 # Prevent concurrent heavy audio inference from starving event loop / OOMing CPU
@@ -135,6 +136,16 @@ class MLRiskEvaluateRequest(BaseModel):
     credential_score: float = Field(0.0, ge=0.0, le=1.0)
     payment_score: float = Field(0.0, ge=0.0, le=1.0)
     dlp_entity_count: int = Field(0, ge=0)
+    # Caller behaviour: what was asked for, how it was asked, and how far it sits from this caller's history.
+    transfer_amount: Optional[float] = Field(None, ge=0.0)
+    amount_history: List[float] = Field(default_factory=list)
+    payee_known: Optional[bool] = None
+    payee_seen_count: int = Field(0, ge=0)
+    transcript: str = ""
+    deadline_minutes: Optional[float] = Field(None, ge=0.0)
+    call_hour: Optional[float] = Field(None, ge=0.0, le=24.0)
+    usual_hour_start: float = Field(8.0, ge=0.0, le=24.0)
+    usual_hour_end: float = Field(18.0, ge=0.0, le=24.0)
 
 
 class HealthResponse(BaseModel):
@@ -729,13 +740,31 @@ def risk_evaluate_ml(request: MLRiskEvaluateRequest):
     and generates local SHAP feature attribution vectors for complete explainability.
     """
     try:
-        result = xgb_risk_engine.predict_and_explain(request.dict())
+        # The caller's behaviour fills the urgency, authority and payment features before inference.
+        features = caller_behaviour.build_behaviour_features(request.dict())
+        payload = {**request.dict(), **features["feature_vector"]}
+        result = xgb_risk_engine.predict_and_explain(payload)
         return {
             "status": "success",
-            "data": result
+            "data": {**result, "behaviour": features,
+                     "behaviour_score": caller_behaviour.behaviour_score(features)}
         }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"XGBoost risk inference failed: {str(e)}")
+
+
+@app.post("/risk/behaviour")
+def risk_behaviour(request: MLRiskEvaluateRequest):
+    """
+    Returns the caller-behaviour signals and their explainable score without loading the model,
+    so the same numbers are available when the ML engine is not running.
+    """
+    features = caller_behaviour.build_behaviour_features(request.dict())
+    return {
+        "status": "success",
+        "data": {**features, "behaviour_score": caller_behaviour.behaviour_score(features),
+                 "engine": "CALLER_BEHAVIOUR"}
+    }
 
 
 if __name__ == "__main__":
