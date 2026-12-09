@@ -15,6 +15,7 @@ const destinationPolicy = require('../services/destinationPolicy');
 const riskEngine = require('../services/riskEngine');
 const policyEngine = require('../services/policyEngine');
 const outbound = require('../services/outboundEmail');
+const coaching = require('../services/coaching');
 const Submission = require('../models/OutboundSubmission');
 const Audit = require('../models/AuditLog');
 
@@ -52,6 +53,9 @@ router.post('/submissions', async (req, res) => {
       dlpFindings: entities, contributingFactors: risk.contributingFactors, source: 'OUTBOUND_EMAIL',
       destination: 'external', classification: { action: floor } });
     const decision = outbound.assess({ entities, confidentialHits, floor });
+    if (message.justification !== undefined && decision.action === 'ALLOW') {
+      return res.status(400).json({ error: 'A justification only applies to a message that was redacted, escalated or blocked' });
+    }
     const submissionId = randomUUID();
     const receipt = outbound.receipt({ submissionId, user: req.user, recipients: message.to, cc: message.cc,
       decision: { ...decision, reasons: [...decision.reasons] }, entities, confidentialHits,
@@ -67,8 +71,21 @@ router.post('/submissions', async (req, res) => {
       userRole: req.user.role, ipAddress: req.ip, actionTaken: decision.action, riskScore: risk.fusedRisk,
       details: { step: 'SUBMITTED', submissionId, decision: decision.action, entityCount: receipt.entityCount,
         entityTypes: receipt.entityTypes, recipientDomains: receipt.recipientDomains } });
+    const advice = coaching.plan({ decision: decision.action, reasons: decision.reasons,
+      entityTypes: receipt.entityTypes, confidentialSources: receipt.confidentialSources, channel: 'email' });
+    let justification = null;
+    if (message.justification !== undefined) {
+      try {
+        justification = await coaching.record({ user: req.user, ipAddress: req.ip, submissionType: 'OUTBOUND_EMAIL',
+          submissionId, decision: decision.action, justification: message.justification, riskScore: risk.fusedRisk });
+      } catch (error) {
+        if (/justification/i.test(error.message)) return res.status(400).json({ error: error.message });
+        throw error;
+      }
+    }
     res.status(201).json({ status: 'success', data: { receipt, decision: decision.action, reasons: decision.reasons,
-      policyName: policy.policyName, redactedBody: decision.action === 'BLOCK' ? null : scan.data.redacted_text } });
+      policyName: policy.policyName, redactedBody: decision.action === 'BLOCK' ? null : scan.data.redacted_text,
+      coaching: advice, justification } });
   } catch { res.status(503).json({ error: 'The submission could not be inspected. Nothing was submitted.' }); }
 });
 

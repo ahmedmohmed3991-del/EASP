@@ -23,14 +23,14 @@ function addresses(value, field) {
 
 function validate(input = {}) {
   const keys = Object.keys(input);
-  if (keys.some(key => !['to', 'cc', 'subject', 'body'].includes(key))) throw new Error('Unsupported field in the submission');
+  if (keys.some(key => !['to', 'cc', 'subject', 'body', 'justification'].includes(key))) throw new Error('Unsupported field in the submission');
   const to = addresses(input.to, 'to');
   if (!to.length) throw new Error('Add at least one recipient');
   const cc = addresses(input.cc, 'cc');
   if (typeof input.subject !== 'string' || input.subject.length > MAX_SUBJECT) throw new Error(`Use a subject up to ${MAX_SUBJECT} characters`);
   if (typeof input.body !== 'string' || !input.body.trim()) throw new Error('Add the message body');
   if (input.body.length > MAX_BODY) throw new Error(`Keep the body under ${MAX_BODY} characters`);
-  return { to, cc, subject: input.subject, body: input.body };
+  return { to, cc, subject: input.subject, body: input.body, justification: input.justification };
 }
 
 function domains(addresses) {

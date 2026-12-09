@@ -59,6 +59,7 @@ app.use('/api/v1/mfa', require('./routes/mfa'));
 app.use('/api/v1/approvals', require('./routes/approvals'));
 app.use('/api/v1/sensitive-actions', require('./routes/sensitiveActions'));
 app.use('/api/v1/outbound-email', require('./routes/outboundEmail'));
+app.use('/api/v1/coaching', require('./routes/coaching'));
 app.use('/api/v1/evaluation', require('./routes/evaluation'));
 
 app.get('/', (req, res) => {
